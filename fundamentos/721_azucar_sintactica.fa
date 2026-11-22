@@ -1,0 +1,57 @@
+/// Ternario, desestructuración, mapas con punto y struct-literal
+/// Conceptos: azúcar sintáctica del lenguaje
+/// Nivel: básico
+importar "std/io"
+
+// Sin constructor: se inicializa con llaves.
+clase Persona {
+    nombre
+    edad
+}
+
+// Con constructor: se inicializa posicionalmente.
+clase PersonaConConstructor {
+    nombre
+    edad
+    constructor(nombre, edad) {
+        este.nombre = nombre
+        este.edad = edad
+    }
+}
+
+funcion main() {
+    escribir("=== AZÚCAR SINTÁCTICA ===")
+
+    // Operador ternario: condición ? valor_si_verdadero : valor_si_falso
+    variable edad = 20
+    variable acceso = (edad >= 18) ? "permitido" : "denegado"
+    escribir("acceso = " + acceso)
+
+    // Desestructuración de un arreglo/tupla
+    variable par = [10, 20]
+    variable a, b = par
+    escribir("a = " + a + ", b = " + b)
+
+    // Intercambio con una variable temporal
+    variable x = 1
+    variable y = 2
+    variable temporal = x
+    x = y
+    y = temporal
+    escribir("intercambio: x = " + x + ", y = " + y)
+
+    // Acceso a mapas con sintaxis de punto
+    variable config = {"host": "localhost", "puerto": 8080}
+    escribir("host   = " + config.host)
+    escribir("puerto = " + config.puerto)
+
+    // Inicialización de clase con llaves (sin constructor)
+    variable p = nuevo Persona { nombre: "Ana", edad: 25 }
+    escribir("persona = " + p.nombre + " (" + p.edad + ")")
+
+    // También funciona el constructor posicional clásico.
+    variable q = nuevo PersonaConConstructor("Luis", 30)
+    escribir("persona = " + q.nombre + " (" + q.edad + ")")
+}
+
+main()

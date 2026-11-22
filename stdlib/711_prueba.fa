@@ -1,0 +1,25 @@
+/// @test — tests unitarios escritos en Forja
+/// Conceptos: @test, asegurar, ejecución con `forja test`
+/// Nivel: básico
+///
+/// Ejecutar con: forja test ejemplos/stdlib/711_prueba.fa
+
+funcion sumar(a, b) {
+    retornar a + b
+}
+
+funcion es_par(n) -> Booleano {
+    retornar n % 2 == 0
+}
+
+@test
+funcion prueba_suma() {
+    asegurar(sumar(2, 2) == 4)
+    asegurar(sumar(-3, 1) == -2)
+}
+
+@test
+funcion prueba_par() {
+    asegurar(es_par(4))
+    asegurar(!es_par(7))
+}

@@ -1,0 +1,44 @@
+/// std/binario — empaquetar y desempaquetar datos binarios
+/// Conceptos: endianness, hex, Resultado, bytes
+/// Nivel: avanzado
+importar "std/io"
+importar "std/binario"
+
+funcion main() {
+    escribir("=== BINARIO ===")
+
+    // Formato: 'b' byte, 'h' 16 bits, 'i' 32 bits, 'q' 64 bits.
+    // Prefijo 'le' (little endian) o 'be' (big endian) por campo.
+    variable empaquetado = binario.empaquetar("blei", [65, 100])
+    coincidir (empaquetado) {
+        caso Ok(datos) -> {
+            escribir("Bytes:      " + (longitud(datos) / 2) + " (tamaño esperado " + binario.tamano("blei") + ")")
+            escribir("Hex:        " + binario.a_hex(datos))
+
+            variable vuelta = binario.desempaquetar("blei", datos)
+            coincidir (vuelta) {
+                caso Ok(valores) -> escribir("Desempaquetado: " + a_texto(valores))
+                caso Error(e) -> escribir("Error: " + e.mensaje)
+            }
+
+            variable desde = binario.desde_hex(binario.a_hex(datos))
+            coincidir (desde) {
+                caso Ok(otra_vez) -> escribir("Roundtrip hex: " + (otra_vez == datos))
+                caso Error(e) -> escribir("Error: " + e.mensaje)
+            }
+        }
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+
+    // Big endian vs little endian producen bytes distintos
+    coincidir (binario.empaquetar("bei", [1])) {
+        caso Ok(be) -> escribir("be i=1: " + binario.a_hex(be))
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+    coincidir (binario.empaquetar("lei", [1])) {
+        caso Ok(le) -> escribir("le i=1: " + binario.a_hex(le))
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+}
+
+main()

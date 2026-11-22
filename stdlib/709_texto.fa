@@ -1,0 +1,29 @@
+/// std/texto — utilidades de texto que complementan los builtins
+/// Conceptos: manipulación de cadenas, normalización, relleno, enmascarado
+/// Nivel: básico
+importar "std/io"
+importar "std/texto"
+
+funcion main() {
+    escribir("=== TEXTO ===")
+    escribir("capitalizar:      " + texto.capitalizar("hola mundo"))
+    escribir("a_titulo:         " + texto.a_titulo("hola MUNDO"))
+    escribir("normalizar:       '" + texto.normalizar_espacios("  hola   mundo  ") + "'")
+    escribir("repetir_texto:    " + texto.repetir_texto("ab", 3))
+    escribir("contar_ocurrencias: " + texto.contar_ocurrencias("a-a-a", "-"))
+    escribir("contar_palabras:  " + texto.contar_palabras("uno dos  tres"))
+    escribir("palabras:         " + a_texto(texto.palabras(" uno dos   tres ")))
+    escribir("rellenar_izq:     " + texto.rellenar_izquierda("7", 3, "0"))
+    escribir("rellenar_der:     " + texto.rellenar_derecha("ab", 4, "."))
+    escribir("centrar:          '" + texto.centrar("ab", 6) + "'")
+    escribir("quitar_prefijo:   " + texto.quitar_prefijo("std/io", "std/"))
+    escribir("quitar_sufijo:    " + texto.quitar_sufijo("main.fa", ".fa"))
+    escribir("abreviar:         " + texto.abreviar("abcdefgh", 5, "..."))
+    escribir("enmascarar:       " + texto.enmascarar("secreto123", 3))
+    escribir("es_numero:        " + texto.es_numero("-3.5"))
+    escribir("es_solo_digitos:  " + texto.es_solo_digitos("0123"))
+    escribir("envolver:")
+    escribir(texto.envolver("Forja es un lenguaje educativo moderno con sintaxis en español.", 24))
+}
+
+main()

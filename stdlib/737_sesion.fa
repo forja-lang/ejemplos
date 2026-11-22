@@ -1,0 +1,38 @@
+/// std/sesion — sesiones con cookie firmada y CSRF
+/// Conceptos: sesiones, cookies firmadas, expiración, CSRF
+/// Nivel: avanzado
+importar "std/io"
+importar "std/sesion"
+
+funcion main() {
+    escribir("=== SESIÓN ===")
+
+    variable almacen = sesion.almacen("secreto-de-32-bytes-para-firmar!!", 3600, falso)
+    escribir("almacenes creados: " + (almacen != nulo))
+
+    variable s = sesion.crear(almacen, {"usuario": 7, "rol": "admin"})
+    escribir("sesión creada:     " + (s != nulo))
+    escribir("cantidad:          " + sesion.cantidad(almacen))
+
+    // El id se firma; un token manipulado no verifica.
+    escribir("firmar/verificar:  " + (sesion.verificar(sesion.firmar("abc", "secreto-de-32-bytes-para-firmar!!"), "secreto-de-32-bytes-para-firmar!!") != nulo))
+    escribir("firma inválida:    " + (sesion.verificar("abc.firma-falsa", "secreto-de-32-bytes-para-firmar!!") == nulo))
+
+    // CSRF por sesión.
+    variable token = sesion.token_csrf(almacen, s)
+    escribir("csrf correcto:     " + sesion.csrf_valido(almacen, s, token))
+    escribir("csrf incorrecto:   " + sesion.csrf_valido(almacen, s, "otro"))
+
+    // Renovar y rotar mantienen la sesión viva.
+    variable renovada = sesion.renovar(almacen, s)
+    escribir("renovar:           " + (renovada != nulo))
+    variable rotada = sesion.rotar(almacen, renovada)
+    escribir("rotar:             " + (rotada != nulo))
+
+    // Invalidar la original (la rotada sigue existiendo).
+    sesion.invalidar(almacen, rotada)
+    escribir("tras invalidar:    " + sesion.cantidad(almacen))
+    escribir("expiradas limpiadas: " + sesion.limpiar_expiradas(almacen))
+}
+
+main()

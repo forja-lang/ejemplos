@@ -1,0 +1,38 @@
+/// std/hex — conversiones entre bases y aritmética hexadecimal
+/// Conceptos: Resultado, bases numéricas, operaciones bit a bit
+/// Nivel: intermedio
+importar "std/io"
+importar "std/hex"
+
+funcion mostrar(nombre, resultado) {
+    coincidir (resultado) {
+        caso Ok(valor) -> escribir(nombre + " = " + valor)
+        caso Error(e) -> escribir(nombre + " → Error: " + e.mensaje)
+    }
+}
+
+funcion main() {
+    escribir("=== HEX ===")
+
+    mostrar("decimal_a_hex(255)", hex.decimal_a_hex(255))
+    mostrar("decimal_a_binario(10)", hex.decimal_a_binario(10))
+    mostrar("decimal_a_octal(64)", hex.decimal_a_octal(64))
+    mostrar("hex_a_decimal('ff')", hex.hex_a_decimal("ff"))
+    mostrar("binario_a_decimal('1010')", hex.binario_a_decimal("1010"))
+    mostrar("octal_a_decimal('100')", hex.octal_a_decimal("100"))
+
+    // Bit a bit sobre cadenas hexadecimales
+    mostrar("y_bits('f0','3c')", hex.y_bits("f0", "3c"))
+    mostrar("o_bits('f0','0f')", hex.o_bits("f0", "0f"))
+    mostrar("xor_bits('ff','0f')", hex.xor_bits("ff", "0f"))
+
+    // Texto ↔ hex
+    variable codificado = hex.texto_a_hex("Forja")
+    escribir("texto_a_hex('Forja') = " + codificado)
+    mostrar("hex_a_texto", hex.hex_a_texto(codificado))
+
+    // Errores controlados
+    mostrar("hex_a_decimal('zz')", hex.hex_a_decimal("zz"))
+}
+
+main()

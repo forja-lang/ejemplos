@@ -1,0 +1,41 @@
+/// std/plantillas — plantillas HTML con escape automático
+/// Conceptos: SSR, escape de HTML, condicionales y bucles en plantillas
+/// Nivel: intermedio
+importar "std/io"
+importar "std/plantillas"
+
+funcion main() {
+    escribir("=== PLANTILLAS ===")
+
+    // 1. Interpolación simple (los valores se escapan)
+    variable saludo = plantillas.interpolar("<h1>Hola {{nombre}}</h1>", {"nombre": "Ana"})
+    escribir(saludo)
+
+    // 2. Un valor con HTML se escapa
+    variable seguro = plantillas.interpolar("<p>{{mensaje}}</p>", {"mensaje": "<script>alert(1)</script>"})
+    escribir(seguro)
+
+    // 3. Contenido crudo de confianza con triple llave
+    variable crudo = plantillas.interpolar("<div>{{{html}}}</div>", {"html": "<b>negrita</b>"})
+    escribir(crudo)
+
+    // 4. Condicional
+    variable estado = plantillas.interpolar(
+        "{% si activo %}Cuenta activa{% sino %}Cuenta bloqueada{% fin %}",
+        {"activo": falso}
+    )
+    escribir(estado)
+
+    // 5. Filas (un bloque por elemento)
+    variable lista = plantillas.interpolar_filas("<li>{{n}}</li>", [{"n": 1}, {"n": 2}, {"n": 3}])
+    escribir("<ul>" + lista + "</ul>")
+
+    // 6. Bucle sobre una lista dentro de la plantilla
+    variable tareas = plantillas.interpolar(
+        "<ul>{% para t en tareas %}<li>{{t}}</li>{% fin %}</ul>",
+        {"tareas": ["comprar", "estudiar", "descansar"]}
+    )
+    escribir(tareas)
+}
+
+main()

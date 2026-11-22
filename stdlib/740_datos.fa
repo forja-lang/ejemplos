@@ -1,0 +1,57 @@
+/// std/datos — SQLite con PRAGMAs sensatos y transacciones
+/// Conceptos: conexión, ejecutar/consultar, parámetros, transacción
+/// Nivel: avanzado
+importar "std/io"
+importar "std/datos"
+importar "std/resultado"
+
+funcion main() {
+    escribir("=== DATOS ===")
+
+    coincidir (datos.abrir(":memory:")) {
+        caso Ok(db) -> {
+            datos.ejecutar(db, "CREATE TABLE tareas (id INTEGER PRIMARY KEY, titulo TEXT, hecha INTEGER)")
+
+            datos.ejecutar_con(db, "INSERT INTO tareas (titulo, hecha) VALUES (?, ?)", ["comprar pan", 0])
+            datos.ejecutar_con(db, "INSERT INTO tareas (titulo, hecha) VALUES (?, ?)", ["estudiar", 1])
+
+            coincidir (datos.consultar(db, "SELECT id, titulo, hecha FROM tareas ORDER BY id")) {
+                caso Ok(filas) -> {
+                    escribir("filas: " + longitud(filas))
+                    variable i = 0
+                    mientras (i < longitud(filas)) {
+                        variable f = filas[i]
+                        escribir("  " + f["id"] + ": " + f["titulo"] + " (" + f["hecha"] + ")")
+                        i = i + 1
+                    }
+                }
+                caso Error(e) -> escribir("Error al consultar: " + e.mensaje)
+            }
+
+            // Transacción que confirma.
+            variable r = datos.con_transaccion(db, func(con) {
+                datos.ejecutar(con, "INSERT INTO tareas (titulo, hecha) VALUES ('nueva', 0)")
+                retornar Ok(nulo)
+            })
+            coincidir (r) {
+                caso Ok(_) -> escribir("transacción confirmada")
+                caso Error(e) -> escribir("transacción falló: " + e.mensaje)
+            }
+            escribir("total tras transacción: " + desenvolver(datos.consultar_una(db, "SELECT COUNT(*) AS n FROM tareas", []))["n"])
+
+            // Transacción que revierte.
+            variable r2 = datos.con_transaccion(db, func(con) {
+                datos.ejecutar(con, "INSERT INTO tareas (titulo, hecha) VALUES ('rollback', 0)")
+                retornar Error("cancelado a propósito")
+            })
+            escribir("revirtió: " + (r2 != nulo))
+            escribir("total tras rollback: " + desenvolver(datos.consultar_una(db, "SELECT COUNT(*) AS n FROM tareas", []))["n"])
+
+            escribir("existe tareas: " + datos.existe_tabla(db, "tareas"))
+            datos.cerrar(db)
+        }
+        caso Error(e) -> escribir("No se pudo abrir: " + e.mensaje)
+    }
+}
+
+main()

@@ -1,0 +1,35 @@
+/// std/proceso — lanzar comandos del sistema y leer su salida
+/// Conceptos: subprocesos, stdout/stderr, código de salida, PID
+/// Nivel: intermedio
+importar "std/io"
+importar "std/proceso"
+
+funcion main() {
+    escribir("=== PROCESO ===")
+
+    variable pid = proceso.pid_actual()
+    escribir("PID válido:        " + (pid > 0))
+    escribir("sigue vivo:        " + proceso.esta_ejecutando(pid))
+
+    // Comando multiplataforma simple.
+    coincidir (proceso.ejecutar("echo forja")) {
+        caso Ok(salida) -> {
+            escribir("stdout:            " + salida.stdout)
+            escribir("stderr:            '" + salida.stderr + "'")
+            escribir("código de salida:  " + salida.codigo_salida)
+        }
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+
+    escribir("tuvo_exito(echo):  " + proceso.tuvo_exito("echo ok"))
+    escribir("codigo_salida:     " + proceso.codigo_salida("echo ok"))
+    escribir("stdout directo:    " + proceso.stdout("echo directo"))
+
+    // stdin explícito.
+    coincidir (proceso.ejecutar_con_stdin("cat", "hola desde stdin")) {
+        caso Ok(salida) -> escribir("con stdin:         " + salida.stdout)
+        caso Error(e) -> escribir("(cat no disponible): " + e.mensaje)
+    }
+}
+
+main()

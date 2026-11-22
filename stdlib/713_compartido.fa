@@ -1,0 +1,40 @@
+/// std/compartido — estado compartido entre hilos
+/// Conceptos: concurrencia, celdas compartidas, hilos, escalares
+/// Nivel: avanzado
+importar "std/io"
+importar "std/compartido"
+
+funcion main() {
+    escribir("=== COMPARTIDO ===")
+
+    variable contador = compartido.nueva(0)
+    escribir("inicial = " + compartido.valor(contador))
+
+    // Cuatro hilos suman 1000 cada uno sobre la misma celda.
+    variable h1 = hilo { variable i = 0
+        mientras (i < 1000) { compartido.sumar(contador, 1); i = i + 1 }
+        retornar 0 }
+    variable h2 = hilo { variable i = 0
+        mientras (i < 1000) { compartido.sumar(contador, 1); i = i + 1 }
+        retornar 0 }
+    variable h3 = hilo { variable i = 0
+        mientras (i < 1000) { compartido.sumar(contador, 1); i = i + 1 }
+        retornar 0 }
+    variable h4 = hilo { variable i = 0
+        mientras (i < 1000) { compartido.sumar(contador, 1); i = i + 1 }
+        retornar 0 }
+
+    h1.unir()
+    h2.unir()
+    h3.unir()
+    h4.unir()
+
+    escribir("después de 4 x 1000 = " + compartido.valor(contador))
+
+    compartido.fijar(contador, 42)
+    escribir("fijar(42)  = " + compartido.valor(contador))
+    escribir("intercambiar(7) devuelve " + compartido.intercambiar(contador, 7))
+    escribir("valor final = " + compartido.valor(contador))
+}
+
+main()

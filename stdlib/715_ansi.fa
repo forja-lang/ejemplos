@@ -1,0 +1,23 @@
+/// std/ansi — color y control de la terminal
+/// Conceptos: secuencias ANSI, colores, cursor
+/// Nivel: básico
+importar "std/io"
+importar "std/ansi"
+
+funcion main() {
+    escribir("=== ANSI ===")
+    escribir(ansi.rojo("texto rojo"))
+    escribir(ansi.verde("texto verde"))
+    escribir(ansi.amarillo("texto amarillo"))
+    escribir(ansi.azul("texto azul"))
+    escribir(ansi.magenta("texto magenta"))
+    escribir(ansi.cyan("texto cyan"))
+    escribir(ansi.negrita("negrita"))
+    escribir(ansi.color(255, 128, 0, "color true-color (naranja)"))
+    escribir(ansi.color_fondo(0, 128, 255, "fondo azul"))
+    escribir(ansi.titulo("Título de terminal"))
+    escribir("mover_cursor(1, 1) = " + (longitud(ansi.mover_cursor(1, 1)) > 0))
+    escribir("limpiar_linea()    = " + (longitud(ansi.limpiar_linea()) > 0))
+}
+
+main()

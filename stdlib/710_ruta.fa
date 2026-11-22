@@ -1,0 +1,26 @@
+/// std/ruta — manipulación de rutas de archivos
+/// Conceptos: rutas, extensiones, separadores, Resultado
+/// Nivel: básico
+importar "std/io"
+importar "std/ruta"
+
+funcion main() {
+    escribir("=== RUTA ===")
+    escribir("separador:      '" + ruta.sep() + "'")
+    escribir("unir:           " + ruta.unir("a", "b"))
+    escribir("normalizar:     " + ruta.normalizar("a/./b/../c"))
+    escribir("nombre_archivo: " + ruta.nombre_archivo("src/app/main.fa"))
+    escribir("extension:      " + ruta.extension("src/app/main.fa"))
+    escribir("sin_extension:  " + ruta.sin_extension("src/app/main.fa"))
+    escribir("dir_padre:      " + ruta.dir_padre("src/app/main.fa"))
+    escribir("es_absoluta:    " + ruta.es_absoluta("src/main.fa"))
+    escribir("es_absoluta:    " + ruta.es_absoluta(ruta.unir(ruta.sep(), "tmp")))
+
+    variable abs = ruta.absoluta("main.fa")
+    coincidir (abs) {
+        caso Ok(ruta_abs) -> escribir("absoluta:       " + ruta_abs)
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+}
+
+main()

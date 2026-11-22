@@ -1,0 +1,36 @@
+/// std/url — parsear, construir y codificar URLs
+/// Conceptos: Resultado, mapas, query string, codificación porcentual
+/// Nivel: intermedio
+importar "std/io"
+importar "std/url"
+
+funcion main() {
+    escribir("=== URL ===")
+
+    variable u = url.parsear("https://api.ejemplo.com:8080/a/b?x=1")
+    coincidir (u) {
+        caso Ok(partes) -> {
+            escribir("esquema = " + partes["esquema"])
+            escribir("host    = " + partes["host"])
+            escribir("puerto  = " + partes["puerto"])
+            escribir("ruta    = " + partes["ruta"])
+            escribir("query   = " + partes["query"])
+        }
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+
+    variable q = url.query_parsear("a=1&b=hola%20mundo")
+    coincidir (q) {
+        caso Ok(params) -> {
+            escribir("a = " + params["a"])
+            escribir("b = " + params["b"])
+        }
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+
+    escribir("codificar('a b')        = " + url.codificar("a b"))
+    escribir("decodificar('a%20b')    = " + url.decodificar("a%20b"))
+    escribir("construir               = " + url.construir("https", "ejemplo.com", 443, "/a", "x=1"))
+}
+
+main()

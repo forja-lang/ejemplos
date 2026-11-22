@@ -1,0 +1,31 @@
+/// std/temporizador — medir tiempo y esperar
+/// Conceptos: temporizadores, medición, latencia
+/// Nivel: intermedio
+importar "std/io"
+importar "std/temporizador"
+importar "std/sistema"
+
+funcion main() {
+    escribir("=== TEMPORIZADOR ===")
+
+    variable inicio = sistema.tiempo_ms()
+    temporizador.dormir(10)
+    variable fin = sistema.tiempo_ms()
+    escribir("dormir(10) tomó " + (fin - inicio) + " ms")
+
+    // Medición con la clase Medicion
+    variable m = temporizador.medir(inicio)
+    escribir("medir(inicio).duracion() = " + m.duracion() + " ms")
+
+    // Temporizador: esperar a que venza
+    variable t = temporizador.nuevo(50)
+    t.esperar()
+    escribir("temporizador de 50 ms vencido")
+
+    // Cancelar antes de que venza
+    variable t2 = temporizador.nuevo(10000)
+    t2.cancelar()
+    escribir("temporizador cancelado")
+}
+
+main()

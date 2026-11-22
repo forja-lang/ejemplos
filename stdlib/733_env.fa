@@ -1,0 +1,44 @@
+/// std/env — variables de entorno
+/// Conceptos: Opcion, Resultado, leer/escribir/expandir variables
+/// Nivel: básico
+importar "std/io"
+importar "std/env"
+importar "std/resultado"
+
+funcion main() {
+    escribir("=== ENV ===")
+
+    // Escribir y leer una variable propia del proceso.
+    env.establecer("FORJA_EJEMPLO", "hola")
+    escribir("FORJA_EJEMPLO = " + desenvolver(env.obtener_variable("FORJA_EJEMPLO")))
+    escribir("existe:         " + env.existe_variable("FORJA_EJEMPLO"))
+    escribir("obtener_entero (con default): " + env.obtener_entero("FORJA_EJEMPLO", 42))
+    escribir("obtener_booleano (con default): " + env.obtener_booleano("FORJA_EJEMPLO", falso))
+
+    env.establecer("FORJA_NUMERO", "7")
+    escribir("FORJA_NUMERO + 1 = " + (env.obtener_entero("FORJA_NUMERO", 0) + 1))
+
+    env.establecer("FORJA_LISTA", "uno,dos,tres")
+    escribir("lista:          " + a_texto(env.obtener_lista("FORJA_LISTA", ",")))
+
+    // Expandir referencias ${VAR} dentro de un texto.
+    env.establecer("FORJA_NOMBRE", "Forja")
+    escribir("expandir:       " + env.expandir("Hola \${FORJA_NOMBRE}!"))
+
+    // Una variable inexistente es Ninguno.
+    coincidir (env.obtener_variable("FORJA_QUE_NO_EXISTE_12345")) {
+        caso Alguno(v) -> escribir("inesperado: " + v)
+        caso Ninguno -> escribir("inexistente:    Ninguno")
+    }
+
+    // `requerir` fuerza un Resultado.
+    coincidir (env.requerir("FORJA_QUE_NO_EXISTE_12345")) {
+        caso Ok(v) -> escribir("inesperado: " + v)
+        caso Error(e) -> escribir("requerir falla: " + e.mensaje)
+    }
+
+    env.eliminar("FORJA_EJEMPLO")
+    escribir("tras eliminar:  " + env.existe_variable("FORJA_EJEMPLO"))
+}
+
+main()

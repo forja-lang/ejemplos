@@ -1,0 +1,47 @@
+/// std/fecha — formateo, parseo y aritmética de fechas
+/// Conceptos: timestamps, formatos, sumas, componentes, ISO
+/// Nivel: intermedio
+importar "std/io"
+importar "std/fecha"
+
+funcion main() {
+    escribir("=== FECHA ===")
+
+    // Timestamp fijo: 2024-02-29 12:34:56 UTC.
+    variable ts = 1709210096
+
+    escribir("formatear:      " + fecha.formatear(ts, "%Y-%m-%d %H:%M:%S"))
+    escribir("formato_corto:  " + fecha.formato_corto(ts))
+    escribir("formato_largo:  " + fecha.formato_largo(ts))
+    escribir("iso:            " + fecha.iso(ts))
+    escribir("es_bisiesto(2024): " + fecha.es_bisiesto(2024))
+    escribir("es_bisiesto(2023): " + fecha.es_bisiesto(2023))
+    escribir("dias_del_mes(2024, 2): " + fecha.dias_del_mes(2024, 2))
+    escribir("es_fin_de_semana: " + fecha.es_fin_de_semana(ts))
+
+    variable componentes = fecha.componentes(ts)
+    escribir("componentes:    año=" + componentes["anio"] + " mes=" + componentes["mes"] + " dia=" + componentes["dia"])
+    escribir("hora:           " + componentes["hora"] + ":" + componentes["minuto"])
+
+    escribir("sumar_dias(1):  " + fecha.formatear(fecha.sumar_dias(ts, 1), "%Y-%m-%d"))
+    escribir("sumar_horas(2): " + fecha.formatear(fecha.sumar_horas(ts, 2), "%H:%M"))
+    escribir("diferencia_dias(ts, ts + 86400 * 7): " + fecha.diferencia_dias(ts, ts + 86400 * 7))
+    escribir("inicio_del_dia: " + fecha.formatear(fecha.inicio_del_dia(ts), "%H:%M:%S"))
+
+    // Parsear y volver a formatear.
+    coincidir (fecha.parsear("2024-02-29 12:34:56", "%Y-%m-%d %H:%M:%S")) {
+        caso Ok(parseado) -> {
+            escribir("parsear:        " + parseado)
+            escribir("mismo momento:  " + (parseado == ts))
+        }
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+
+    // Un texto inválido devuelve Error.
+    coincidir (fecha.parsear("no es fecha", "%Y-%m-%d")) {
+        caso Ok(v) -> escribir("inesperado: " + v)
+        caso Error(e) -> escribir("inválida:       " + e.mensaje)
+    }
+}
+
+main()

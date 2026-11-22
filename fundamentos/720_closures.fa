@@ -1,0 +1,40 @@
+/// Closures y funciones de alto orden
+/// Conceptos: closures, captura de entorno, map/filter/reduce
+/// Nivel: intermedio
+importar "std/io"
+importar "std/colecciones"
+
+funcion main() {
+    escribir("=== CLOSURES ===")
+
+    // Una closure guarda el entorno donde se creó.
+    variable base = 10
+    variable sumar_base = func(x) {
+        retornar x + base
+    }
+    escribir("sumar_base(5)  = " + sumar_base(5))
+
+    // Una función también puede guardarse en una variable.
+    variable doblar = func(x) { retornar x * 2 }
+    escribir("doblar(21)     = " + doblar(21))
+
+    variable numeros = [1, 2, 3, 4, 5, 6]
+
+    // Pasar closures a funciones de alto orden.
+    escribir("mapa           = " + a_texto(mapa(numeros, doblar)))
+    escribir("filtrar pares  = " + a_texto(filtrar(numeros, func(x) { retornar x % 2 == 0 })))
+    escribir("reducir suma   = " + reducir(numeros, func(acc, x) { retornar acc + x }, 0))
+
+    // Composición: aplicar una closure dentro de otra.
+    variable sumar_uno = func(x) { retornar x + 1 }
+    variable cuadrado = func(x) { retornar x * x }
+    variable compuesta = func(x) { retornar cuadrado(sumar_uno(x)) }
+    escribir("(x+1)^2 para 4 = " + compuesta(4))
+
+    // Closures sobre mapas y objetos.
+    variable personas = [{"nombre": "Ana", "edad": 30}, {"nombre": "Luis", "edad": 17}]
+    escribir("mayores        = " + a_texto(mapa(filtrar(personas, func(p) { retornar p["edad"] >= 18 }), func(p) { retornar p["nombre"] })))
+    escribir("nombres        = " + a_texto(mapa(personas, func(p) { retornar p["nombre"] })))
+}
+
+main()

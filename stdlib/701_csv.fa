@@ -1,0 +1,46 @@
+/// std/csv — leer y escribir CSV
+/// Conceptos: Resultado, mapas, arreglos, parseo de texto
+/// Nivel: intermedio
+importar "std/io"
+importar "std/csv"
+
+funcion main() {
+    escribir("=== CSV ===")
+
+    // ── 1. Filas crudas ──
+    variable crudo = csv.parsear("nombre,edad\nana,30\nluis,25\n")
+    coincidir (crudo) {
+        caso Ok(filas) -> {
+            escribir("Filas: " + longitud(filas))
+            variable i = 0
+            mientras (i < longitud(filas)) {
+                escribir("  " + unir_elementos(filas[i], " | "))
+                i = i + 1
+            }
+        }
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+
+    // ── 2. Con cabeceras: cada fila es un mapa ──
+    variable con_cabeceras = csv.parsear_con_cabeceras("nombre,edad\nana,30\nluis,25\n")
+    coincidir (con_cabeceras) {
+        caso Ok(filas) -> {
+            variable i = 0
+            mientras (i < longitud(filas)) {
+                escribir("  " + filas[i]["nombre"] + " tiene " + filas[i]["edad"])
+                i = i + 1
+            }
+        }
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+
+    // ── 3. Generar CSV desde arreglos ──
+    variable texto = csv.generar([["producto", "precio"], ["pan", "2"], ["leche", "3"]])
+    escribir("Generado:")
+    escribir(texto)
+
+    // ── 4. Generar con cabeceras ──
+    escribir(csv.generar_con_cabeceras(["id", "nombre"], [["1", "Ana"], ["2", "Luis"]]))
+}
+
+main()

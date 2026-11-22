@@ -1,0 +1,33 @@
+/// std/aleatorio — números pseudoaleatorios reproducibles
+/// Conceptos: semilla, rangos, elección, mezcla, muestreo
+/// Nivel: básico
+importar "std/io"
+importar "std/aleatorio"
+
+funcion main() {
+    escribir("=== ALEATORIO ===")
+
+    // La misma semilla produce la misma secuencia.
+    aleatorio.semilla(1234)
+    variable a = aleatorio.entero(100)
+    variable b = aleatorio.entero(100)
+    aleatorio.semilla(1234)
+    variable c = aleatorio.entero(100)
+    variable d = aleatorio.entero(100)
+    escribir("secuencia 1: " + a + ", " + b)
+    escribir("secuencia 2: " + c + ", " + d)
+    escribir("reproducible: " + (a == c && b == d))
+
+    escribir("entero(10)         = " + aleatorio.entero(10))
+    escribir("entero_entre(5, 7) = " + aleatorio.entero_entre(5, 7))
+    escribir("decimal()          = " + aleatorio.decimal())
+    escribir("decimal_entre(1,2) = " + aleatorio.decimal_entre(1.0, 2.0))
+    escribir("booleano_aleatorio = " + aleatorio.booleano_aleatorio())
+    escribir("elegir(nombres)    = " + aleatorio.elegir(["Ana", "Luis", "Eva"]))
+    escribir("elemento(nombres)  = " + aleatorio.elemento(["Ana", "Luis", "Eva"]))
+    escribir("mezclar([1..5])    = " + a_texto(aleatorio.mezclar([1, 2, 3, 4, 5])))
+    escribir("muestra([1..5], 2) = " + a_texto(aleatorio.muestra([1, 2, 3, 4, 5], 2)))
+    escribir("ponderado         = " + aleatorio.ponderado(["común", "raro"], [9, 1]))
+}
+
+main()

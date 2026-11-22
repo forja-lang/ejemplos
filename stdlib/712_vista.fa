@@ -1,0 +1,34 @@
+/// std/vista — HTML seguro con funciones
+/// Conceptos: SSR, escape, listas, tablas, formularios
+/// Nivel: intermedio
+importar "std/io"
+importar "std/vista"
+
+funcion main() {
+    escribir("=== VISTA ===")
+
+    variable html = vista.pagina(
+        "Tareas",
+        vista.contenedor([
+            vista.encabezado("Mis tareas", 1),
+            vista.parrafo("Un ejemplo de HTML generado sin inyección."),
+            vista.lista_textos(["comprar pan", "<script>alert(1)</script>"]),
+            vista.tabla_textos(["id", "tarea"], [["1", "estudiar"], ["2", "descansar"]]),
+            vista.formulario("/tareas", "post", [
+                vista.csrf("token-123"),
+                vista.campo("titulo", "", "text", "nueva tarea", verdadero),
+                vista.boton("Agregar", "submit")
+            ])
+        ]),
+        "/publico/estilo.css"
+    )
+
+    escribir(html)
+
+    escribir("--- Piezas sueltas ---")
+    escribir(vista.enlace("/a?b=1&c=2", "ir"))
+    escribir(vista.aviso("Guardado correctamente"))
+    escribir(vista.errores(["Falta el título", "Precio inválido"]))
+}
+
+main()

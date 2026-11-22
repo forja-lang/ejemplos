@@ -1,0 +1,40 @@
+/// std/codificacion — Base64, hex y URL encoding
+/// Conceptos: codificación de datos, Resultado, roundtrip
+/// Nivel: básico
+importar "std/io"
+importar "std/codificacion"
+
+funcion main() {
+    escribir("=== CODIFICACIÓN ===")
+
+    variable texto = "Forja"
+
+    variable b64 = codificacion.base64_codificar(texto)
+    escribir("base64:    " + b64)
+    coincidir (codificacion.base64_decodificar(b64)) {
+        caso Ok(vuelta) -> escribir("roundtrip: " + vuelta)
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+
+    variable hex = codificacion.hex_codificar(texto)
+    escribir("hex:       " + hex)
+    coincidir (codificacion.hex_decodificar(hex)) {
+        caso Ok(vuelta) -> escribir("roundtrip: " + vuelta)
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+
+    variable url = codificacion.url_codificar("hola mundo & mas")
+    escribir("url:       " + url)
+    coincidir (codificacion.url_decodificar(url)) {
+        caso Ok(vuelta) -> escribir("roundtrip: " + vuelta)
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+
+    // Un Base64 inválido devuelve Error, no un panic.
+    coincidir (codificacion.base64_decodificar("@@@")) {
+        caso Ok(v) -> escribir("inesperado: " + v)
+        caso Error(e) -> escribir("base64 inválido: " + e.mensaje)
+    }
+}
+
+main()

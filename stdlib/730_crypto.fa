@@ -1,0 +1,47 @@
+/// std/crypto — hashing de contraseñas y cifrado autenticado
+/// Conceptos: PBKDF2, hash de contraseña, ChaCha20-Poly1305, comparación segura
+/// Nivel: avanzado
+importar "std/io"
+importar "std/crypto"
+
+funcion main() {
+    escribir("=== CRYPTO ===")
+
+    // Derivación de clave determinista (sal fija sólo para el ejemplo).
+    variable clave = crypto.pbkdf2("contraseña", "sal-de-ejemplo", 1000, 32)
+    coincidir (clave) {
+        caso Ok(k) -> escribir("PBKDF2 (hex): " + k)
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+
+    // Hash de contraseña con sal automática + verificación.
+    variable hash = crypto.hash_password("secreto-123")
+    coincidir (hash) {
+        caso Ok(h) -> {
+            escribir("hash_password OK: " + (longitud(h) > 0))
+            escribir("verificar correcta: " + crypto.verificar_password("secreto-123", h))
+            escribir("verificar incorrecta: " + crypto.verificar_password("otra", h))
+        }
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+
+    // Comparación en tiempo constante.
+    escribir("igualdad_tiempo_constante: " + crypto.igualdad_tiempo_constante("abc", "abc"))
+    escribir("distintas: " + crypto.igualdad_tiempo_constante("abc", "abd"))
+
+    // Cifrado autenticado con clave/nonce fijos (en producción: aleatorios).
+    // El cifrado se devuelve en hex, así que se puede transportar como texto.
+    variable cifrado = crypto.aead_encriptar("clave-de-32-bytes-para-ejemplo!!", "nonce-12byte", "mensaje secreto", "contexto")
+    coincidir (cifrado) {
+        caso Ok(c) -> {
+            escribir("AEAD cifrado (hex): " + c)
+            coincidir (crypto.aead_desencriptar("clave-de-32-bytes-para-ejemplo!!", "nonce-12byte", c, "contexto")) {
+                caso Ok(m) -> escribir("AEAD descifrado: " + m)
+                caso Error(e) -> escribir("Error al descifrar: " + e.mensaje)
+            }
+        }
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+}
+
+main()

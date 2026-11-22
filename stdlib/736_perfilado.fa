@@ -1,0 +1,44 @@
+/// std/perfilado — medir bloques y generar reportes
+/// Conceptos: profiling, etiquetas, mediciones, reportes
+/// Nivel: intermedio
+importar "std/io"
+importar "std/perfilado"
+
+funcion trabajo_pesado(n) {
+    variable suma = 0
+    variable i = 0
+    mientras (i < n) {
+        suma = suma + i
+        i = i + 1
+    }
+    retornar suma
+}
+
+funcion main() {
+    escribir("=== PERFILADO ===")
+
+    perfilado.iniciar("trabajo")
+    variable resultado = trabajo_pesado(10000)
+    coincidir (perfilado.detener("trabajo")) {
+        caso Ok(reporte) -> escribir("trabajo: " + reporte.etiqueta + " (" + reporte.iteraciones + " iteraciones)")
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+    escribir("resultado: " + resultado)
+
+    // `medir` ejecuta el bloque N veces y devuelve un reporte.
+    coincidir (perfilado.medir("bloque", 3, func() {
+        variable s = 0
+        variable j = 0
+        mientras (j < 1000) {
+            s = s + j
+            j = j + 1
+        }
+    })) {
+        caso Ok(reporte) -> escribir("bloque: " + reporte.etiqueta + " (" + reporte.iteraciones + " iteraciones)")
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+
+    escribir("reportes: " + longitud(perfilado.reportes()))
+}
+
+main()

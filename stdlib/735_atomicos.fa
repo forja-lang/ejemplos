@@ -1,0 +1,33 @@
+/// std/atomicos — contadores y flags atómicos
+/// Conceptos: atomicidad, concurrencia, compare-and-swap
+/// Nivel: avanzado
+importar "std/io"
+importar "std/atomicos"
+
+funcion main() {
+    escribir("=== ATÓMICOS ===")
+
+    variable contador = atomicos.entero_nuevo(0)
+    escribir("inicial:        " + atomicos.entero_cargar(contador))
+
+    escribir("sumar(5):       " + atomicos.entero_sumar(contador, 5))
+    escribir("sumar(3):       " + atomicos.entero_sumar(contador, 3))
+    escribir("valor:          " + atomicos.entero_cargar(contador))
+
+    escribir("intercambiar(9):" + atomicos.entero_intercambiar(contador, 9))
+    escribir("valor:          " + atomicos.entero_cargar(contador))
+
+    // CAS: sólo cambia si el valor actual coincide con el esperado.
+    escribir("cas(9, 100):    " + atomicos.entero_comparar_intercambiar(contador, 9, 100))
+    escribir("valor:          " + atomicos.entero_cargar(contador))
+    escribir("cas(9, 200):    " + atomicos.entero_comparar_intercambiar(contador, 9, 200))
+    escribir("valor:          " + atomicos.entero_cargar(contador))
+
+    // Flag booleano atómico.
+    variable activo = atomicos.booleano_nuevo(verdadero)
+    escribir("booleano:       " + atomicos.booleano_cargar(activo))
+    atomicos.booleano_almacenar(activo, falso)
+    escribir("tras almacenar: " + atomicos.booleano_cargar(activo))
+}
+
+main()

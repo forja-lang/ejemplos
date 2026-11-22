@@ -1,0 +1,37 @@
+/// std/toml — configuración legible por humanos
+/// Conceptos: mapas, Resultado, roundtrip texto → mapa → texto
+/// Nivel: intermedio
+importar "std/io"
+importar "std/toml"
+
+funcion main() {
+    escribir("=== TOML ===")
+
+    variable texto = "nombre = \"forja\"\nversion = 3\nactivo = true\n"
+
+    variable mapa = toml.parsear(texto)
+    coincidir (mapa) {
+        caso Ok(datos) -> {
+            escribir("nombre  = " + datos["nombre"])
+            escribir("version = " + datos["version"])
+            escribir("activo  = " + datos["activo"])
+        }
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+
+    // Generar y volver a parsear (roundtrip)
+    variable generado = toml.generar({"nombre": "forja", "version": 4})
+    coincidir (generado) {
+        caso Ok(salida) -> {
+            escribir("Generado:")
+            escribir(salida)
+            coincidir (toml.parsear(salida)) {
+                caso Ok(vuelta) -> escribir("Roundtrip: " + vuelta["nombre"])
+                caso Error(e) -> escribir("Error: " + e.mensaje)
+            }
+        }
+        caso Error(e) -> escribir("Error: " + e.mensaje)
+    }
+}
+
+main()

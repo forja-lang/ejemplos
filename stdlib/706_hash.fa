@@ -1,0 +1,32 @@
+/// std/hash — hashes criptográficos y HMAC
+/// Conceptos: SHA-2, HMAC, Resultado, integridad de datos
+/// Nivel: intermedio
+importar "std/io"
+importar "std/hash"
+
+funcion mostrar(nombre, resultado) {
+    coincidir (resultado) {
+        caso Ok(digest) -> escribir(nombre + " = " + digest)
+        caso Error(e) -> escribir(nombre + " → Error: " + e.mensaje)
+    }
+}
+
+funcion main() {
+    escribir("=== HASH ===")
+    mostrar("sha1('Forja')", hash.sha1("Forja"))
+    mostrar("sha224('Forja')", hash.sha224("Forja"))
+    mostrar("sha256('Forja')", hash.sha256("Forja"))
+    mostrar("sha384('Forja')", hash.sha384("Forja"))
+    mostrar("sha512('Forja')", hash.sha512("Forja"))
+    mostrar("hmac_sha256('clave','mensaje')", hash.hmac_sha256("clave", "mensaje"))
+
+    // El mismo texto siempre da el mismo hash.
+    variable a = hash.sha256("hola")
+    variable b = hash.sha256("hola")
+    escribir("Determinista: " + (a == b))
+
+    // Un texto distinto da otro hash.
+    escribir("Distinto para otra entrada: " + (hash.sha256("hola") != hash.sha256("chau")))
+}
+
+main()

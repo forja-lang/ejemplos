@@ -1,0 +1,55 @@
+/// std/colecciones — operaciones funcionales sobre arreglos y mapas
+/// Conceptos: map, filter, reduce, agrupar, ordenar, particionar
+/// Nivel: intermedio
+importar "std/io"
+importar "std/colecciones"
+
+funcion main() {
+    escribir("=== COLECCIONES ===")
+
+    variable numeros = [5, 3, 8, 1, 9, 2, 7, 4, 6]
+    escribir("original:    " + a_texto(numeros))
+    escribir("ordenar:     " + a_texto(ordenar(numeros)))
+    escribir("invertir:    " + a_texto(invertir_arreglo(numeros)))
+    escribir("unico:       " + a_texto(unico([1, 1, 2, 2, 3])))
+    escribir("segmento:    " + a_texto(segmento(numeros, 2, 5)))
+    escribir("tomar(3):    " + a_texto(tomar(numeros, 3)))
+    escribir("saltar(6):   " + a_texto(saltar(numeros, 6)))
+    escribir("trocear(2):  " + a_texto(trocear(numeros, 2)))
+    escribir("rango:       " + a_texto(rango(0, 10, 2)))
+    escribir("aplanar:     " + a_texto(aplanar([[1, 2], [3], [4, 5]])))
+
+    variable personas = [
+        {"nombre": "Ana", "edad": 30, "ciudad": "Córdoba"},
+        {"nombre": "Luis", "edad": 17, "ciudad": "Rosario"},
+        {"nombre": "Eva", "edad": 25, "ciudad": "Córdoba"},
+        {"nombre": "Tom", "edad": 40, "ciudad": "Mendoza"}
+    ]
+
+    escribir("nombres:     " + a_texto(mapa(personas, func(p) { retornar p["nombre"] })))
+    escribir("mayores:     " + a_texto(mapa(filtrar(personas, func(p) { retornar p["edad"] >= 18 }), func(p) { retornar p["nombre"] })))
+    escribir("ordenar_por: " + a_texto(mapa(ordenar_por(personas, func(p) { retornar p["edad"] }), func(p) { retornar p["nombre"] })))
+    variable por_ciudad = agrupar_por(personas, func(p) { retornar p["ciudad"] })
+    escribir("Córdoba:     " + longitud(por_ciudad["Córdoba"]) + " personas")
+    variable conteo = contar_por(personas, func(p) { retornar p["ciudad"] })
+    escribir("Córdoba:     " + conteo["Córdoba"])
+    variable partes = particionar(personas, func(p) { retornar p["edad"] >= 18 })
+    escribir("particionar: " + longitud(partes[0]) + " mayores, " + longitud(partes[1]) + " menores")
+
+    variable total = reducir(numeros, func(acc, n) { retornar acc + n }, 0)
+    escribir("suma:        " + total)
+    escribir("alguno > 8:  " + alguno(numeros, func(n) { retornar n > 8 }))
+    escribir("todos > 0:   " + todos(numeros, func(n) { retornar n > 0 }))
+    escribir("encontrar 9: " + encontrar(numeros, func(n) { retornar n == 9 }))
+
+    // Mapas
+    variable m1 = {"a": 1, "b": 2}
+    variable m2 = {"b": 20, "c": 30}
+    variable fusion = fusionar(m1, m2)
+    escribir("fusionar b:  " + fusion["b"])
+    escribir("fusionar c:  " + fusion["c"])
+    escribir("claves:      " + a_texto(ordenar(claves(m1))))
+    escribir("m1[a] / m1[b]: " + m1["a"] + " / " + m1["b"])
+}
+
+main()

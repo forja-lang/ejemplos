@@ -1,0 +1,33 @@
+/// std/limitador — limitar intentos por clave y ventana de tiempo
+/// Conceptos: rate limiting, ventanas, claves, seguridad
+/// Nivel: intermedio
+importar "std/io"
+importar "std/limitador"
+
+funcion main() {
+    escribir("=== LIMITADOR ===")
+
+    // 3 intentos por ventana de 60 segundos.
+    variable l = limitador.limitador(3, 60)
+
+    variable i = 0
+    mientras (i < 5) {
+        variable permitido = limitador.permitir(l, "login:ana")
+        escribir("intento " + (i + 1) + ": " + permitido + " (restantes " + limitador.restantes(l, "login:ana") + ")")
+        i = i + 1
+    }
+
+    escribir("espera_ms = " + limitador.espera_ms(l, "login:ana"))
+
+    // Reiniciar tras un login exitoso.
+    limitador.reiniciar(l, "login:ana")
+    escribir("tras reiniciar: " + limitador.permitir(l, "login:ana"))
+
+    // Otra clave tiene su propio contador.
+    escribir("otra clave:     " + limitador.permitir(l, "login:luis"))
+
+    // limpiar devuelve cuántas claves había.
+    escribir("claves limpiadas = " + limitador.limpiar(l))
+}
+
+main()

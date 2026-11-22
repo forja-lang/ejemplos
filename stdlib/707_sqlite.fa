@@ -1,0 +1,53 @@
+/// std/sqlite — base de datos SQL embebida
+/// Conceptos: SQL, conexiones, Resultado, parámetros, transacciones
+/// Nivel: avanzado
+importar "std/io"
+importar "std/sqlite"
+
+funcion main() {
+    escribir("=== SQLITE (en memoria) ===")
+
+    variable db = sqlite.abrir(":memory:")
+    coincidir (db) {
+        caso Ok(con) -> {
+            // Crear tabla e insertar
+            sqlite.ejecutar(con, "CREATE TABLE usuarios (id INTEGER PRIMARY KEY, nombre TEXT, edad INTEGER)")
+            sqlite.ejecutar(con, "INSERT INTO usuarios (nombre, edad) VALUES ('Ana', 30)")
+            sqlite.ejecutar(con, "INSERT INTO usuarios (nombre, edad) VALUES ('Luis', 25)")
+            sqlite.ejecutar_con_parametros(con, "INSERT INTO usuarios (nombre, edad) VALUES (?, ?)", ["Eva", 41])
+
+            // Consultar
+            variable filas = sqlite.consultar(con, "SELECT id, nombre, edad FROM usuarios ORDER BY id")
+            coincidir (filas) {
+                caso Ok(lista) -> {
+                    escribir("Filas: " + longitud(lista))
+                    variable i = 0
+                    mientras (i < longitud(lista)) {
+                        variable f = lista[i]
+                        escribir("  " + f["id"] + ": " + f["nombre"] + " (" + f["edad"] + ")")
+                        i = i + 1
+                    }
+                }
+                caso Error(e) -> escribir("Error: " + e.mensaje)
+            }
+
+            // Una sola fila
+            variable una = sqlite.consultar_una(con, "SELECT nombre FROM usuarios WHERE edad > 30")
+            coincidir (una) {
+                caso Ok(fila) -> escribir("Mayor de 30: " + fila["nombre"])
+                caso Error(e) -> escribir("Error: " + e.mensaje)
+            }
+
+            // Tablas y columnas
+            coincidir (sqlite.tablas(con)) {
+                caso Ok(tablas) -> escribir("Tablas: " + a_texto(tablas))
+                caso Error(e) -> escribir("Error: " + e.mensaje)
+            }
+
+            sqlite.cerrar(con)
+        }
+        caso Error(e) -> escribir("No se pudo abrir: " + e.mensaje)
+    }
+}
+
+main()

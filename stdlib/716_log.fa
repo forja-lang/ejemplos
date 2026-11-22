@@ -1,0 +1,26 @@
+/// std/log — logging estructurado por niveles
+/// Conceptos: niveles, campos, configuración, diagnóstico
+/// Nivel: intermedio
+importar "std/io"
+importar "std/log"
+
+funcion main() {
+    escribir("=== LOG ===")
+
+    // Nivel mínimo: los mensajes por debajo no se emiten.
+    log.configurar("depuracion", "")
+
+    log.depurar("mensaje de depuración")
+    log.informacion("arranque completado")
+    log.advertencia("poco espacio en disco")
+    log.error("no se pudo conectar")
+    log.critico("apagado inminente")
+
+    // Con campos estructurados (clave=valor)
+    log.informacion_con("request", {"metodo": "GET", "ruta": "/tareas", "estado": 200})
+    log.error_con("fallo de cobro", {"usuario": 7, "codigo": "tarjeta_rechazada"})
+
+    escribir("(los logs van a stderr; esta línea es stdout)")
+}
+
+main()
