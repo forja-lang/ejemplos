@@ -1,8 +1,17 @@
 importar "std/sockets"
 
+# `conectar` devuelve `Resultado`: hay que desenvolverlo antes de usarlo.
+funcion abrir(host: Texto, puerto: Entero) {
+    variable r = conectar(host, puerto)
+    coincidir (r) {
+        caso Ok(s) -> retornar s
+        caso Error(e) -> retornar nulo
+    }
+}
+
 funcion probar_conexion_http() {
     imprimir("Conectando a httpbin.org:80...")
-    variable socket = conectar("httpbin.org", 80)
+    variable socket = abrir("httpbin.org", 80)
     imprimir("¡Conectado!")
     variable solicitud = "GET /get HTTP/1.1\r\nHost: httpbin.org\r\nConnection: close\r\n\r\n"
     variable bytes = enviar(socket, solicitud)
@@ -17,7 +26,7 @@ funcion probar_conexion_http() {
 funcion probar_info_socket() {
     imprimir("")
     imprimir("--- Información del socket ---")
-    variable socket = conectar("httpbin.org", 80)
+    variable socket = abrir("httpbin.org", 80)
     variable local = direccion_local(socket)
     variable remota = direccion_remota(socket)
     imprimir("Local: " + local)
