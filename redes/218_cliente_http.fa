@@ -7,7 +7,6 @@ funcion main() {
     variable respuesta = obtener_recurso("http://httpbin.org/get")
     si (respuesta.exito) {
         imprimir("Exito! Codigo: " + a_texto(respuesta.codigo))
-        100
     } sino {
         imprimir("Error: " + respuesta.error)
     }

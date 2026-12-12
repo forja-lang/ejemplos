@@ -20,7 +20,7 @@ funcion mostrar_menu_categoria() -> Entero {
 
 funcion convertir_longitud(valor, origen, destino) -> Decimal {
     // Convertir todo a metros como base
-    variable en_metros = 0
+    variable en_metros = 0.0
     si (origen == 1) {
         en_metros = valor
     }
@@ -53,7 +53,7 @@ funcion convertir_longitud(valor, origen, destino) -> Decimal {
 }
 
 funcion convertir_masa(valor, origen, destino) -> Decimal {
-    variable en_kg = 0
+    variable en_kg = 0.0
     si (origen == 1) {
         en_kg = valor
     }
@@ -87,7 +87,7 @@ funcion convertir_masa(valor, origen, destino) -> Decimal {
 
 funcion convertir_temperatura(valor, origen, destino) -> Decimal {
     // Convertir a Celsius como base
-    variable en_c = 0
+    variable en_c = 0.0
     si (origen == 1) {
         en_c = valor
     }
@@ -113,7 +113,7 @@ funcion convertir_temperatura(valor, origen, destino) -> Decimal {
 }
 
 funcion convertir_volumen(valor, origen, destino) -> Decimal {
-    variable en_litros = 0
+    variable en_litros = 0.0
     si (origen == 1) {
         en_litros = valor
     }
@@ -139,7 +139,7 @@ funcion convertir_volumen(valor, origen, destino) -> Decimal {
 }
 
 funcion convertir_velocidad(valor, origen, destino) -> Decimal {
-    variable en_kmh = 0
+    variable en_kmh = 0.0
     si (origen == 1) {
         en_kmh = valor
     }
@@ -196,26 +196,21 @@ funcion main() {
             variable origen = pedir_numero("Unidad de origen: ")
             variable destino = pedir_numero("Unidad de destino: ")
             variable valor = pedir_numero("Valor a convertir: ")
-            variable resultado = 0
+            variable resultado = 0.0
             si (opcion == 1) {
-                resultado
-                convertir_longitud(valor, origen, destino)
+                resultado = convertir_longitud(valor, origen, destino)
             }
             si (opcion == 2) {
-                resultado
-                convertir_masa(valor, origen, destino)
+                resultado = convertir_masa(valor, origen, destino)
             }
             si (opcion == 3) {
-                resultado
-                convertir_temperatura(valor, origen, destino)
+                resultado = convertir_temperatura(valor, origen, destino)
             }
             si (opcion == 4) {
-                resultado
-                convertir_volumen(valor, origen, destino)
+                resultado = convertir_volumen(valor, origen, destino)
             }
             si (opcion == 5) {
-                resultado
-                convertir_velocidad(valor, origen, destino)
+                resultado = convertir_velocidad(valor, origen, destino)
             }
             escribir("  Resultado: " + resultado + "")
         } sino {

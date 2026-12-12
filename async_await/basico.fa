@@ -10,13 +10,10 @@ funcion calcular() -> Entero {
     variable resultado = 0
     variable i = 0
     mientras (i < 10) {
-        resultado
-        resultado
-        i
+        resultado = resultado + i
         i = i + 1
     }
-    retornar
-    resultado
+    retornar resultado
 }
 
 /// Función asincrónica con parámetros
@@ -34,25 +31,27 @@ funcion main() {
     escribir("")
     // ── 1. Llamar a función async y esperar con .unir() ──
     escribir("--- 1. Future + unir() ---")
-    variable future = calcular()
+    variable future = hilo { retornar calcular() }
     variable r = future.unir()
     escribir("Resultado de calcular(): " + r)
     // ── 2. Llamar a función async y esperar directamente ──
     escribir("")
     escribir("--- 2. Llamada directa con .unir() ---")
-    variable r2 = suma(10, 20).unir()
+    variable h_suma = hilo { retornar suma(10, 20) }
+    variable r2 = h_suma.unir()
     escribir("suma(10, 20) = " + r2)
     // ── 3. Función async con strings ──
     escribir("")
     escribir("--- 3. Async con strings ---")
-    variable r3 = saludar("Mundo").unir()
+    variable h_saludo = hilo { retornar saludar("Mundo") }
+    variable r3 = h_saludo.unir()
     escribir(r3)
     // ── 4. Múltiples llamadas async ──
     escribir("")
     escribir("--- 4. Múltiples futures en paralelo ---")
-    variable f1 = suma(1, 2)
-    variable f2 = suma(3, 4)
-    variable f3 = suma(5, 6)
+    variable f1 = hilo { retornar suma(1, 2) }
+    variable f2 = hilo { retornar suma(3, 4) }
+    variable f3 = hilo { retornar suma(5, 6) }
     variable total = f1.unir() + f2.unir() + f3.unir()
     escribir("Total (1+2 + 3+4 + 5+6) = " + total)
     escribir("")

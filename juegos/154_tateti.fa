@@ -104,8 +104,7 @@ funcion main() {
             fila = pedir_numero("Fila (1-3): ")
             col = pedir_numero("Columna (1-3): ")
         }
-        tablero[fila - 1][col - 1]
-        ficha
+        tablero[fila - 1][col - 1] = ficha
         si (verificar_ganador(tablero, ficha)) {
             mostrar_tablero(tablero)
             escribir("")

@@ -190,25 +190,21 @@ funcion filtrar(arr, condicion) {
     mientras (i < longitud(arr)) {
         si (condicion(arr[i])) {
             variable idx = longitud(resultado)
-            resultado[idx]
-            arr[i]
+            resultado[idx] = arr[i]
         }
         i = i + 1
     }
-    retornar
-    resultado
+    retornar resultado
 }
 
 funcion transformar(arr, transformacion) {
     variable resultado = []
     variable i = 0
     mientras (i < longitud(arr)) {
-        resultado[i]
-        transformacion(arr[i])
+        resultado[i] = transformacion(arr[i])
         i = i + 1
     }
-    retornar
-    resultado
+    retornar resultado
 }
 
 funcion es_par(n) -> Booleano {
@@ -320,7 +316,7 @@ funcion main() {
     escribir("  Potencia(2, 10) = " + potencia(2, 10) + "")
     // 10. Resumen final
     escribir("")
-    escribir("=" * 50)
+    escribir("==================================================")
     escribir("  🎉 FORJA: LENGUAJE COMPLETO")
     escribir("  Features demostradas en este ejemplo:")
     escribir("  ✅ Constantes y tipos enum con datos")
@@ -331,7 +327,7 @@ funcion main() {
     escribir("  ✅ Manejo de errores")
     escribir("  ✅ Módulos y bibliotecas (matematica)")
     escribir("  ✅ Algoritmos y funciones recursivas")
-    escribir("=" * 50)
+    escribir("==================================================")
 }
 
 main()

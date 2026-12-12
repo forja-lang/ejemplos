@@ -17,7 +17,10 @@ funcion main() {
         i = i + 1
     }
 
-    escribir("espera_ms = " + limitador.espera_ms(l, "login:ana"))
+    # `espera_ms` sale del reloj: el valor exacto baila 1 ms entre corridas.
+    # Se publica el rango, que es lo que el ejemplo quiere mostrar.
+    variable espera = limitador.espera_ms(l, "login:ana")
+    escribir("espera_ms en (0, 60000] = " + (espera > 0 && espera <= 60000))
 
     // Reiniciar tras un login exitoso.
     limitador.reiniciar(l, "login:ana")

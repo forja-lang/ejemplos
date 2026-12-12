@@ -8,7 +8,6 @@ variable nombre = "Ana"
 
 variable idioma = "español"
 
-"\""
 
 // Selección dinámica con operador ternario simulado:
 variable edad = 17

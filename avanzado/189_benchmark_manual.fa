@@ -40,9 +40,7 @@ funcion multiplicacion_lenta() {
     variable resultado = 1
     variable i = 1
     mientras (i <= 50) {
-        resultado
-        resultado
-        i
+        resultado = resultado * i
         i = i + 1
     }
 }
@@ -70,16 +68,14 @@ clase BenchmarkSuite {
         variable inicio = tiempo_actual()
         variable i = 0
         mientras (i < iteraciones) {
-            i
-            1
+            i = i + 1
         }
         variable fin = tiempo_actual()
         variable tiempo = fin - inicio
         este.resultados[este.contador] = tiempo
         este.contador = este.contador + 1
         escribir("  Total: " + tiempo + " ms para " + iteraciones + " iteraciones")
-        retornar
-        tiempo
+        retornar tiempo
     }
     funcion mostrar_resumen() {
         escribir("")

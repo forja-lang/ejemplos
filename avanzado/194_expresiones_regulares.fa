@@ -104,19 +104,14 @@ funcion reemplazar_patron(texto, buscar, reemplazo) -> Texto {
             j = j + 1
         }
         si (coincide) {
-            resultado
-            resultado
-            reemplazo
+            resultado = resultado + reemplazo
             i = i + longitud(buscar)
         } sino {
-            resultado
-            resultado
-            texto[i]
+            resultado = resultado + texto[i]
             i = i + 1
         }
     }
-    retornar
-    resultado
+    retornar resultado
 }
 
 funcion main() {
@@ -167,10 +162,8 @@ funcion main() {
     escribir("--- 5. Reemplazar patrones ---")
     variable frase = "El gato y el perro y el ratón"
     variable resultado = reemplazar_patron(frase, "gato", "🦁")
-    resultado
-    reemplazar_patron(resultado, "perro", "🐶")
-    resultado
-    reemplazar_patron(resultado, "ratón", "🐭")
+    resultado = reemplazar_patron(resultado, "perro", "🐶")
+    resultado = reemplazar_patron(resultado, "ratón", "🐭")
     escribir("  Original:  '" + frase + "'")
     escribir("  Reemplazo: '" + resultado + "'")
     escribir("")

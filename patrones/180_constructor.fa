@@ -28,16 +28,12 @@ clase Computadora {
     }
     funcion describir() -> Texto {
         variable desc = "Computadora:\n"
-        desc
-        "  RAM: "
-        este.ram_gb
-        " GB\n"
+        desc = desc + "  RAM: " + este.ram_gb + " GB\n"
         desc = desc + "  Almacenamiento: " + este.almacenamiento_gb + " GB\n"
         si (este.tarjeta_grafica != "") {
             desc = desc + "  GPU: " + este.tarjeta_grafica + "\n"
         }
-        desc
-        "  Incluye:"
+        desc = desc + "  Incluye:"
         si (este.incluye_monitor) {
             desc = desc + " monitor"
         }
@@ -61,43 +57,35 @@ clase BuilderComputadora {
         este.computadora = nuevo Computadora()
     }
     funcion con_procesador(procesador) {
-        este.computadora.procesador
-        procesador
+        este.computadora.procesador = procesador
         retornar este
     }
     funcion con_ram(gb) {
-        este.computadora.ram_gb
-        gb
+        este.computadora.ram_gb = gb
         retornar este
     }
     funcion con_almacenamiento(gb) {
-        este.computadora.almacenamiento_gb
-        gb
+        este.computadora.almacenamiento_gb = gb
         retornar este
     }
     funcion con_tarjeta_grafica(gpu) {
-        este.computadora.tarjeta_grafica
-        gpu
+        este.computadora.tarjeta_grafica = gpu
         retornar este
     }
     funcion con_sistema_operativo(so) {
-        este.computadora.sistema_operativo
-        so
+        este.computadora.sistema_operativo = so
         retornar este
     }
     funcion con_monitor() {
-        este.computadora.incluye_monitor
-        verdadero
+        este.computadora.incluye_monitor = verdadero
         retornar este
     }
     funcion con_teclado() {
-        este.computadora.incluye_teclado
-        verdadero
+        este.computadora.incluye_teclado = verdadero
         retornar este
     }
     funcion con_mouse() {
-        este.computadora.incluye_mouse
-        verdadero
+        este.computadora.incluye_mouse = verdadero
         retornar este
     }
     funcion construir() {

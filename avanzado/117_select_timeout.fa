@@ -9,7 +9,7 @@ funcion main() {
     variable tx, rx = canal()
     // Hilo lento: tarda 3 segundos en enviar
     variable h = hilo {
-        esperar(3)
+        esperar(3.0)
         // espera 3 segundos
         tx.enviar("Llegué tarde!")
         retornar 0
@@ -17,7 +17,7 @@ funcion main() {
     // Canal de timeout que se activa en 1 segundo
     variable tx_timeout, rx_timeout = canal()
     variable t = hilo {
-        esperar(1)
+        esperar(1.0)
         // timeout de 1 segundo
         tx_timeout.enviar(verdadero)
         retornar 0

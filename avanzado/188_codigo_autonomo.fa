@@ -48,9 +48,7 @@ funcion ejecutar_pruebas_rapidas() {
     variable resultado = 0
     variable i = 0
     mientras (i < 1000) {
-        resultado
-        resultado
-        i
+        resultado = resultado + i
         i = i + 1
     }
     si (resultado == 499500) {
