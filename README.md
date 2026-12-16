@@ -19,7 +19,7 @@ Los ejemplos están agrupados por tema:
 - `ffi/` — interoperabilidad.
 - `redes/` — sockets, HTTP y servidores.
 - `sistema/` — archivos, entorno y utilidades.
-- `gui/` — interfaces gráficas.
+- `gui/` — ejemplos de la GUI anterior (`importar gui`, Xilem/Masonry), eliminada del compilador; se conservan como archivo histórico. La UI actual es `std/ui` (ver `demos/ui/` en el repo principal).
 - `exactitud/` — decimal exacto.
 - `contratos/` — `requiere`/`asegura`/`siempre`.
 - `async_await/` — ejemplos de `async`/`await`.
