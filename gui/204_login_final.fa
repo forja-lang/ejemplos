@@ -1,42 +1,69 @@
-// Login App — GUI real con Forja + Xilem
-// Formulario de login completo con validación.
-//
-// Los callbacks de botón no reciben argumentos: leen y escriben variables
-// globales (así los comparte el estado de la GUI).
-importar "gui"
+// Login completo
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
 
-variable usuario = ""
-variable contrasena = ""
-variable resultado = ""
-
-funcion validar() {
-    si (usuario == "") {
-        resultado = "El usuario es obligatorio"
-    } sino si (contrasena == "") {
-        resultado = "La contraseña es obligatoria"
-    } sino {
-        resultado = "Bienvenido " + usuario
-    }
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
 }
 
+variable usuario = "admin"
+variable clave = "1234"
+variable resultado = "Ingresá tus credenciales"
+variable tipo = 0
+variable recordar = verdadero
+
 funcion main() {
-    columna(
-        escribir("=================================="),
-        escribir("      INICIAR SESION"),
-        escribir("=================================="),
-        escribir(""),
-        escribir("Usuario:"),
-        entrada_texto("usuario"),
-        escribir(""),
-        escribir("Contraseña:"),
-        entrada_texto("contrasena"),
-        escribir(""),
-        boton("Ingresar", &validar),
-        escribir(""),
-        escribir(resultado),
-        escribir(""),
-        escribir("==================================")
-    )
+    si (!ui.iniciar("Login completo", 820, 600)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
+    }
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        ui.centrar_columna(560.0)
+        ui.titulo_ventana("Iniciar sesión")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms")
+        ui.separador()
+        ui.tarjeta("Cuenta", 0)
+        usuario = ui.campo_texto("Usuario", usuario)
+        clave = ui.contrasena("Contraseña", clave)
+        recordar = ui.casilla("Recordar sesión", recordar)
+        ui.fila()
+        si (ui.boton_clic("Ingresar")) {
+            si (usuario == "") {
+                resultado = "El usuario es obligatorio"
+                tipo = 3
+            } sino {
+                si (clave == "") {
+                    resultado = "La contraseña es obligatoria"
+                    tipo = 3
+                } sino {
+                    si (usuario == "admin" && clave == "1234") {
+                        resultado = "Bienvenido, " + usuario + "!"
+                        tipo = 1
+                    } sino {
+                        resultado = "Usuario o contraseña incorrectos"
+                        tipo = 3
+                    }
+                }
+            }
+        }
+        si (ui.boton_clic("Limpiar")) {
+            usuario = ""
+            clave = ""
+            resultado = "Ingresá tus credenciales"
+            tipo = 0
+        }
+        ui.fin_fila()
+        ui.alerta(resultado, tipo)
+        ui.etiqueta("Recordar sesión: " + a_texto(recordar))
+        ui.fin_tarjeta()
+        ui.fin_cuadro()
+    }
+    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    ui.cerrar()
 }
 
 main()

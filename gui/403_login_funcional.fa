@@ -1,71 +1,73 @@
-// ─────────────────────────────────────────────────
-//  Login App Funcional — Anda en VM y en GUI nativa
-//
-//  - En la VM: muestra todo por consola con escribir()
-//  - Con `destino: nativo`: abre ventana GUI con Xilem
-//
-//  Ejecutar:
-//    forja ejecutar ejemplos/403_login_funcional.fa       ← consola
-//    forja ejecutar ejemplos/403_login_funcional.fa  ← ventana GUI
-// ─────────────────────────────────────────────────
-importar "gui"
+// Login funcional
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
 
-// ══════════════════════════════════════════════════
-//  Base de datos de usuarios
-// ══════════════════════════════════════════════════
-funcion buscar_usuario(usr, pass) -> Resultado {
-    si (usr == "admin" && pass == "1234") {
-        retornar Ok("Bienvenido Administrador")
-    }
-    si (usr == "user" && pass == "pass") {
-        retornar Ok("Bienvenido Usuario")
-    }
-    si (usr == "forja" && pass == "lang") {
-        retornar Ok("Bienvenido a Forja!")
-    }
-    si (usr == "") {
-        retornar Error("Usuario vacío")
-    }
-    si (pass == "") {
-        retornar Error("Contraseña vacía")
-    }
-    retornar Error("Usuario o contraseña incorrectos")
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
 }
 
-// ══════════════════════════════════════════════════
-//  Función de login con usuarios hardcodeados
-// ══════════════════════════════════════════════════
+variable usuario = "admin"
+variable clave = "1234"
+variable sesion = falso
+variable mensaje = "Ingresá con admin / 1234"
+variable tipo = 0
+variable pestana = 0
+
 funcion main() {
-    variable usuario = ""
-    variable contrasena = ""
-    escribir("==================================")
-    escribir("         🔐 INICIAR SESIÓN")
-    escribir("==================================")
-    escribir("")
-    escribir("Usuarios: admin/1234, user/pass, forja/lang")
-    escribir("")
-    escribir("Ingresá tus datos:")
-    escribir("")
-    // En VM: pedimos input por consola
-    // En GUI: entrada_texto() captura desde el campo
-    usuario = pedir_texto("👤 Usuario: ")
-    contrasena = pedir_texto("🔒 Contraseña: ")
-    escribir("")
-    escribir("Validando...")
-    escribir("")
-    // Validar
-    variable resultado = buscar_usuario(usuario, contrasena)
-    coincidir (resultado) {
-        caso Ok(valor) -> {
-            escribir("✅ " + valor)
-        }
-        caso Error(err) -> {
-            escribir("❌ " + err)
-        }
+    si (!ui.iniciar("Login funcional", 900, 700)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
     }
-    escribir("")
-    escribir("==================================")
-    // ─── En modo GUI (destino: nativo): mostrar ventana con los mismos datos ───
-    tema_material("#1565C0", columna(etiqueta("🔐 Login Forja"), entrada_texto("usuario"), entrada_texto("contrasena"), boton_tonal("Ingresar", &main)))
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        ui.centrar_columna(760.0)
+        ui.titulo_ventana("Login funcional")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms")
+        ui.separador()
+        si (!sesion) {
+            ui.tarjeta("Iniciar sesión", 0)
+            usuario = ui.campo_texto("Usuario", usuario)
+            clave = ui.contrasena("Contraseña", clave)
+            si (ui.boton_clic("Ingresar")) {
+                si (usuario == "admin" && clave == "1234") {
+                    sesion = verdadero
+                    mensaje = "Bienvenido, " + usuario + "!"
+                    tipo = 1
+                } sino {
+                    mensaje = "Credenciales incorrectas"
+                    tipo = 3
+                }
+            }
+            ui.alerta(mensaje, tipo)
+            ui.fin_tarjeta()
+        } sino {
+            ui.alerta("Sesión iniciada como " + usuario, 1)
+            pestana = ui.pestanas(["Panel", "Perfil"], pestana)
+            si (pestana == 0) {
+                ui.tarjeta("Panel", 0)
+                ui.etiqueta("Tareas de ejemplo: 3")
+                ui.progreso(0.66)
+                ui.fin_tarjeta()
+            } sino {
+                ui.tarjeta("Perfil", 0)
+                ui.etiqueta("Usuario: " + usuario)
+                si (ui.boton_clic("Cerrar sesión")) {
+                    sesion = falso
+                    usuario = ""
+                    clave = ""
+                    mensaje = "Sesión cerrada"
+                    tipo = 4
+                }
+                ui.fin_tarjeta()
+            }
+        }
+        ui.fin_cuadro()
+    }
+    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    ui.cerrar()
 }
 
+main()

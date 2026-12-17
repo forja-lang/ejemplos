@@ -1,43 +1,59 @@
-// GUI Completa — Demo de todos los widgets Forja + Xilem
-//
-// Ejecutar: forja ejecutar ejemplos/205_gui_completo.fa
-//            (destino: nativo en forja.yaml)
-//
-// O transpilar: forja transpilar ejemplos/205_gui_completo.fa
-//               cd .forja_gui_cache && cargo run --release
-importar "gui"
+// GUI completa
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
 
-// Callbacks
-funcion al_saludar() {
-    escribir("¡Hola desde Forja GUI!")
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
 }
 
-funcion al_cambiar_color() {
-    escribir("Color cambiado")
-}
+variable nombre = "Ana"
+variable correo = "ana@forja.dev"
+variable activo = verdadero
+variable noticias = falso
+variable volumen = 50.0
+variable plan = 1
+variable estado = "sin cambios"
 
-funcion al_enviar() {
-    escribir("Formulario enviado!")
-}
-
-// Main con GUI completa
 funcion main() {
-    variable nombre = ""
-    variable mensaje = ""
-    variable volumen = 50
-    variable activo = verdadero
-    variable progreso = 0.75
-    variable resultado = ""
-    // ─── Header ───
-    // ─── Sección: Texto ───
-    // ─── Sección: Input ───
-    // ─── Sección: Datos ───
-    // ─── Sección: Presentación ───
-    // ─── Botones ───
-    // ─── Layout anidado ───
-    // ─── Layout en pila (ZStack) ───
-    // ─── Desplazable ───
-    // ─── Footer ───
-    columna(etiqueta("=================================="), etiqueta("      FORJA GUI COMPLETA"), etiqueta("=================================="), espacio(10), etiqueta("📝 Widgets de Texto:"), etiqueta("Texto estático normal"), etiqueta_dinamica("mensaje"), espacio(5), etiqueta("✏️ Entrada de datos:"), etiqueta("Nombre:"), entrada_texto("nombre"), etiqueta("Mensaje:"), area_texto("mensaje"), espacio(5), etiqueta("📊 Widgets de datos:"), etiqueta("Volumen:"), deslizante("volumen", 0, 100), etiqueta("Progreso:"), barra_progreso("progreso"), etiqueta("Activo:"), casilla("Activar", "activo"), espacio(5), etiqueta("🎨 Widgets de presentación:"), texto_enriquecido("**Texto** en *Markdown*"), separador(), cargando(), espacio(10), etiqueta("=================================="), boton("🎯 Saludar", &al_saludar), boton("📨 Enviar formulario", &al_enviar), espacio(10), etiqueta("📐 Layout anidado (fila dentro de columna):"), fila(etiqueta("[Izquierda]"), espacio(20), etiqueta("[Centro]"), espacio(20), etiqueta("[Derecha]")), espacio(10), etiqueta("📚 Pila (ZStack) — widgets superpuestos:"), pila(etiqueta("--- Fondo ---"), etiqueta("  *** Encima ***")), espacio(10), etiqueta("📜 Contenedor desplazable:"), desplazable(columna(etiqueta("Línea 1"), etiqueta("Línea 2"), etiqueta("Línea 3"), etiqueta("Línea 4"), etiqueta("Línea 5"))), espacio(10), separador(), etiqueta("Forja GUI v0.7 — Xilem 0.4"), etiqueta("=================================="))
+    si (!ui.iniciar("GUI completa", 900, 700)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
+    }
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        ui.centrar_columna(780.0)
+        ui.titulo_ventana("GUI completa con std/ui")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms")
+        ui.separador()
+        ui.tarjeta("Formulario", 0)
+        nombre = ui.campo_texto("Nombre", nombre)
+        correo = ui.campo_texto("Correo", correo)
+        volumen = ui.deslizador("Volumen", volumen, 0.0, 100.0)
+        ui.fila()
+        activo = ui.casilla("Activo", activo)
+        noticias = ui.casilla("Noticias", noticias)
+        ui.fin_fila()
+        plan = ui.selector("Plan", ["Básico", "Pro", "Empresa"], plan)
+        ui.fila()
+        si (ui.boton_clic("Guardar")) {
+            estado = "guardado: " + nombre + " (" + correo + ")"
+        }
+        si (ui.boton_clic("Limpiar")) {
+            nombre = ""
+            correo = ""
+            estado = "limpio"
+        }
+        ui.fin_fila()
+        ui.fin_tarjeta()
+        ui.progreso(volumen / 100.0)
+        ui.alerta("Estado: " + estado, 0)
+        ui.fin_cuadro()
+    }
+    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    ui.cerrar()
 }
 
+main()

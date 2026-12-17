@@ -1,20 +1,57 @@
-// GUI Nativa — Demostración básica de widgets
-// Muestra: label, boton, text_input, progress_bar, slider, checkbox
-// Ejecutar: forja ejecutar ejemplos/207_gui_widgets.fa
-importar "gui"
+// Demo de widgets
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
+
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
+}
+
+variable nombre = ""
+variable saludo = "Ingresá tu nombre y presioná Saludar"
+variable progreso = 50.0
+variable volumen = 50.0
+variable activo = verdadero
+variable plan = 0
 
 funcion main() {
-    variable nombre = ""
-    variable progreso = 50
-    variable volumen = 50
-    variable activo = verdadero
-    variable saludo = ""
-    tema_fluent(columna_con_gap([titulo("Demo de widgets"), separador(), cuerpo_mediano("Ingresá tu nombre:"), campo_texto("nombre", "Nombre"), boton_relleno("Saludar", &saludar), etiqueta_dinamica("saludo"), separador(), cuerpo_mediano("Progreso"), barra_progreso("progreso"), cuerpo_mediano("Volumen"), deslizante("volumen", 0, 100), casilla("Acepto los términos", "activo")], 16, "start"))
+    si (!ui.iniciar("Demo de widgets", 900, 720)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
+    }
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        ui.centrar_columna(760.0)
+        ui.titulo_ventana("Demo de widgets")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms")
+        ui.separador()
+        ui.tarjeta("Entrada y controles", 0)
+        ui.sub_titulo("Campos")
+        nombre = ui.campo_texto("Nombre", nombre)
+        si (ui.boton_clic("Saludar")) {
+            si (nombre == "") {
+                saludo = "Escribí un nombre"
+            } sino {
+                saludo = "¡Hola, " + nombre + "!"
+            }
+        }
+        ui.alerta(saludo, 1)
+        ui.sub_titulo("Progreso y volumen")
+        progreso = ui.deslizador("Progreso", progreso, 0.0, 100.0)
+        ui.progreso(progreso / 100.0)
+        volumen = ui.deslizador("Volumen", volumen, 0.0, 100.0)
+        ui.fila()
+        activo = ui.casilla("Acepto los términos", activo)
+        ui.fin_fila()
+        plan = ui.grupo_radio(["Gratis", "Pro", "Empresa"], plan)
+        ui.etiqueta("plan elegido: " + a_texto(plan) + "  ·  activo: " + a_texto(activo))
+        ui.fin_tarjeta()
+        ui.fin_cuadro()
+    }
+    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    ui.cerrar()
 }
 
-funcion saludar() {
-    // `escribir` escribe en la consola; el texto en pantalla se actualiza con
-    // etiqueta_dinamica("saludo") cuando el callback cambia la variable.
-    escribir("¡Hola!")
-}
-
+main()

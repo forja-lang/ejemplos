@@ -1,60 +1,62 @@
-// Ejemplo: Navegación Material You
-// Muestra: barra superior, búsqueda, pestañas y barra de navegación inferior
+// Navegación
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
 
-importar "gui"
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
+}
+
+variable pagina = 0
+variable busqueda = ""
 
 funcion main() {
-    variable pagina = 0
-    variable busqueda = ""
-
-    columna(
-        barra_superior("Mi App", (boton_icono("🔔", &notificar), boton_icono("⚙️", &ajustes))),
-
-        espacio(8),
-        barra_busqueda("Buscar...", busqueda),
-        espacio(8),
-
-        pestañas(("Inicio", "Explorar", "Perfil"), pagina, &cambiar_pagina),
-        espacio(16),
-
-        // Contenido según página
-        si pagina == 0 {
-            tarjeta(columna((
-                texto_mediano("Página de Inicio"),
-                etiqueta("Bienvenido a la app Material You"),
-            )))
-        } sino si pagina == 1 {
-            tarjeta(columna((
-                texto_mediano("Explorar"),
-                etiqueta("Contenido para explorar"),
-            )))
+    si (!ui.iniciar("Navegación", 940, 700)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
+    }
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        ui.centrar_columna(820.0)
+        ui.titulo_ventana("Mi App")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms")
+        ui.separador()
+        ui.fila()
+        busqueda = ui.campo_texto("Buscar", busqueda)
+        ui.fin_fila()
+        pagina = ui.pestanas(["Inicio", "Tareas", "Ajustes"], pagina)
+        si (pagina == 0) {
+            ui.tarjeta("Inicio", 0)
+            ui.etiqueta("Buscando: " + busqueda)
+            ui.alerta("Bienvenido a la navegación con pestañas.", 0)
+            ui.fin_tarjeta()
         } sino {
-            tarjeta(columna((
-                texto_mediano("Perfil"),
-                etiqueta("Tu perfil de usuario"),
-            )))
-        },
-
-        espacio(16),
-        separador(),
-
-        barra_navegacion(
-            (item_navegacion("🏠", "Inicio"),
-             item_navegacion("🔍", "Explorar"),
-             item_navegacion("👤", "Perfil")),
-            pagina, &cambiar_pagina
-        )
-    )
+            si (pagina == 1) {
+                ui.tarjeta("Tareas", 0)
+                variable hecha = ui.casilla("Preparar ejemplo", falso)
+                ui.etiqueta("Hecha: " + a_texto(hecha))
+                ui.fin_tarjeta()
+            } sino {
+                ui.tarjeta("Ajustes", 0)
+                variable oscuro = ui.interruptor("Tema oscuro", verdadero)
+                ui.etiqueta("Tema oscuro: " + a_texto(oscuro))
+                ui.fin_tarjeta()
+            }
+        }
+        ui.fila()
+        si (ui.boton_clic("← Anterior")) {
+            si (pagina > 0) { pagina = pagina - 1 }
+        }
+        si (ui.boton_clic("Siguiente →")) {
+            si (pagina < 2) { pagina = pagina + 1 }
+        }
+        ui.fin_fila()
+        ui.fin_cuadro()
+    }
+    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    ui.cerrar()
 }
 
-funcion cambiar_pagina(valor: Texto) -> Texto {
-    retornar valor
-}
-
-funcion notificar(valor: Texto) -> Texto {
-    retornar valor
-}
-
-funcion ajustes(valor: Texto) -> Texto {
-    retornar valor
-}
+main()

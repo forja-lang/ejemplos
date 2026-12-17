@@ -19,7 +19,7 @@ Los ejemplos están agrupados por tema:
 - `ffi/` — interoperabilidad.
 - `redes/` — sockets, HTTP y servidores.
 - `sistema/` — archivos, entorno y utilidades.
-- `gui/` — ejemplos de la GUI anterior (`importar gui`, Xilem/Masonry), eliminada del compilador; se conservan como archivo histórico. La UI actual es `std/ui` (ver `demos/ui/` en el repo principal).
+- `gui/` — ejemplos de la UI inmediata nativa **`std/ui`** (AOT): `forja aot ejemplos/gui/202_login.fa app.exe`. Los 28 ejemplos (incluido `sistema/212_alarma.fa`) fueron portados de la GUI Xilem eliminada a `std/ui`; corren headless con `FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3`.
 - `exactitud/` — decimal exacto.
 - `contratos/` — `requiere`/`asegura`/`siempre`.
 - `async_await/` — ejemplos de `async`/`await`.

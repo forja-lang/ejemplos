@@ -1,13 +1,74 @@
-importar "gui"
+// Indicadores y avatares
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
 
-// Ejemplo: Indicadores, Avatares y Motion (Fases 7+8)
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
+}
+
+variable progreso = 45.0
+variable mostrar = verdadero
+variable clics = 0
+
 funcion main() {
-    variable progreso = "45"
-    variable mostrar = verdadero
-    desplazable(columna(texto_grande("Indicadores y Avatares"), espacio(16), texto_mediano("Progreso Lineal:"), barra_progreso(progreso), espacio(4), barra_progreso_indeterminada(), espacio(8), texto_mediano("Progreso Circular:"), espacio(4), fila_con_gap([circulo_progreso(progreso), circulo_progreso_indeterminado()], 16, "centro"), espacio(16), texto_mediano("Badges (Distintivos):"), espacio(8), fila_con_gap([distintivo(boton_icono("🔔", &accion), "3"), distintivo_punto(boton_icono("💬", &accion))], 16, "centro"), espacio(16), texto_mediano("Skeletons (carga):"), espacio(8), esqueleto_tarjeta(), espacio(4), esqueleto_linea(), espacio(16), texto_mediano("Avatares:"), espacio(8), fila_con_gap([avatar("AB"), avatar_icono("👤"), grupo_avatar(["AB", "CD", "EF"])], 16, "centro"), espacio(16), texto_mediano("Estados:"), espacio(8), estado_vacio("📂", "No hay archivos todavía"), espacio(16), texto_mediano("Transición Fade:"), transición(tarjeta(etiqueta("Contenido con fade")), mostrar), espacio(16), texto_mediano("Efecto Ripple:"), efecto_onda(boton_relleno("Botón con ripple", &accion))))
+    si (!ui.iniciar("Indicadores y avatares", 960, 760)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
+    }
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        ui.centrar_columna(840.0)
+        ui.titulo_ventana("Indicadores y avatares")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms")
+        ui.separador()
+        ui.tarjeta("Progreso", 0)
+        progreso = ui.deslizador("Progreso", progreso, 0.0, 100.0)
+        ui.progreso(progreso / 100.0)
+        ui.fila()
+        ui.progreso_circular(progreso / 100.0, 76)
+        ui.espacio(16.0)
+        ui.progreso_circular(0.25, 56)
+        ui.espacio(16.0)
+        ui.etiqueta("lineal y circular")
+        ui.fin_fila()
+        ui.fin_tarjeta()
+        ui.tarjeta("Distintivos e insignias", 0)
+        ui.fila()
+        ui.insignia("3", 3)
+        ui.insignia("nuevo", 0)
+        ui.insignia("ok", 1)
+        ui.insignia("aviso", 2)
+        ui.insignia("neutro", 4)
+        ui.fin_fila()
+        ui.fila()
+        si (ui.boton_clic("🔔 Notificaciones")) { clics = clics + 1 }
+        si (ui.boton_clic("💬 Mensajes")) { clics = clics + 1 }
+        ui.fin_fila()
+        ui.etiqueta("interacciones: " + a_texto(clics))
+        ui.fin_tarjeta()
+        ui.tarjeta("Avatares (texto)", 0)
+        ui.fila()
+        ui.insignia("AB", 0)
+        ui.insignia("CD", 1)
+        ui.insignia("EF", 2)
+        ui.insignia("👤", 4)
+        ui.fin_fila()
+        ui.fin_tarjeta()
+        ui.tarjeta("Estado vacío", 0)
+        mostrar = ui.casilla("Mostrar contenido", mostrar)
+        si (mostrar) {
+            ui.etiqueta("Contenido visible")
+        } sino {
+            ui.alerta("No hay archivos todavía", 2)
+        }
+        ui.fin_tarjeta()
+        ui.fin_cuadro()
+    }
+    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    ui.cerrar()
 }
 
-funcion accion() -> Texto {
-    retornar "ok"
-}
-
+main()

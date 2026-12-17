@@ -1,25 +1,59 @@
-// Ejemplo 308: Gráficos y Componentes Avanzados
-// Requiere: Rust (la primera vez compila Xilem)
-importar "gui"
+// Gráficos y componentes avanzados
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
+
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
+}
+
+variable puntuacion = 3
+variable paso = 0
+variable rango = 75.0
 
 funcion main() {
-    variable puntuacion = 3
-    desplazable(columna(texto_grande("Gráficos y Componentes Avanzados"), espacio(16), texto_mediano("Gráfico de barras:"), gráfico_barras([30, 55, 80, 45, 70], ["Ene", "Feb", "Mar", "Abr", "May"]), espacio(16), texto_mediano("Gráfico de pastel:"), gráfico_pastel([30, 25, 20, 15, 10], ["A", "B", "C", "D", "E"]), espacio(16), texto_mediano("Gráfico donut:"), gráfico_donut([40, 30, 20, 10], ["Rojo", "Azul", "Verde", "Amarillo"]), espacio(16), texto_mediano("Gráfico indicador (Gauge):"), gráfico_indicador(75, 0, 100), espacio(16), texto_mediano("Mini gráfico (Sparkline):"), minigráfico([10, 25, 18, 42, 35, 60, 48]), espacio(16), texto_mediano("Gráfico de líneas:"), gráfico_linea([15, 30, 22, 55, 48, 70], ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"]), espacio(16), texto_mediano("Calificación (estrellas):"), calificación(puntuacion, 5, &calificar), espacio(16), texto_mediano("Asistente de pasos:"), asistente_pasos(["Paso 1", "Paso 2", "Paso 3"], 0, &avanzar_paso), espacio(16), texto_mediano("Migas de pan:"), migaja_de_pan(["Inicio", "Documentos", "Proyectos", "Código"]), espacio(16), texto_mediano("Calendario:"), calendario(1, 2025, &seleccionar_fecha), espacio(16), texto_mediano("Visor Markdown:"), visor_markdown("// Título Principal\n#// Subtítulo\nTexto normal con **negrita** y *cursiva*\n- Elemento 1\n- Elemento 2"), espacio(16), texto_mediano("Código QR:"), visor_qr("https://forja-lang.dev", 128), espacio(16), boton_relleno("Seleccionar archivo", &seleccionar_archivo)))
+    si (!ui.iniciar("Gráficos y componentes avanzados", 980, 760)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
+    }
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        ui.centrar_columna(860.0)
+        ui.titulo_ventana("Gráficos y componentes avanzados")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms")
+        ui.separador()
+        ui.tarjeta("Gráfico de barras", 0)
+        ui.grafico_barras([30, 55, 80, 45, 70], 0.0)
+        ui.etiqueta("Ene · Feb · Mar · Abr · May")
+        ui.fin_tarjeta()
+        ui.tarjeta("Gauge / indicador", 0)
+        rango = ui.deslizador("Valor", rango, 0.0, 100.0)
+        ui.progreso_circular(rango / 100.0, 84)
+        ui.etiqueta("indicador: " + a_texto(rango) + " / 100")
+        ui.fin_tarjeta()
+        ui.tarjeta("Series y calificación", 0)
+        ui.grafico_barras([15, 30, 22, 55, 48, 70], 0.0)
+        ui.fila()
+        ui.insignia("★", 2)
+        ui.insignia("★", 2)
+        ui.insignia("★", 2)
+        ui.insignia("☆", 4)
+        ui.insignia("☆", 4)
+        ui.fin_fila()
+        puntuacion = ui.grupo_radio(["1 estrella", "2 estrellas", "3 estrellas", "4 estrellas", "5 estrellas"], puntuacion)
+        ui.etiqueta("calificación: " + a_texto(puntuacion + 1) + " / 5")
+        ui.fin_tarjeta()
+        ui.tarjeta("Asistente de pasos", 0)
+        paso = ui.grupo_radio(["Paso 1", "Paso 2", "Paso 3"], paso)
+        ui.progreso((paso + 1) / 3.0)
+        ui.alerta("Paso actual: " + a_texto(paso + 1), 0)
+        ui.fin_tarjeta()
+        ui.fin_cuadro()
+    }
+    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    ui.cerrar()
 }
 
-funcion calificar(valor: Texto) -> Texto {
-    retornar "Calificado: " + valor
-}
-
-funcion avanzar_paso(valor: Texto) -> Texto {
-    retornar "Paso cambiado: " + valor
-}
-
-funcion seleccionar_fecha(valor: Texto) -> Texto {
-    retornar "Fecha seleccionada: " + valor
-}
-
-funcion seleccionar_archivo(valor: Texto) -> Texto {
-    retornar "Archivo seleccionado: " + valor
-}
-
+main()

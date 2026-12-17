@@ -1,15 +1,45 @@
-// Ejemplo de boton interactivo con Xilem
-// Ejecutar: forja ejecutar ejemplos/203_boton_gui.fa
-importar "gui"
+// Botón interactivo
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
 
-funcion saludar() {
-    escribir("¡Hola desde el botón!")
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
 }
+
+variable mensaje = "Bienvenido a la UI interactiva"
+variable veces = 0
+variable entrada = ""
 
 funcion main() {
-    escribir("Bienvenido a la GUI interactiva")
-    escribir("Hace click en el boton de abajo")
-    boton("Saludar", &saludar)
-    entrada_texto("Escribe algo aqui")
+    si (!ui.iniciar("Botón interactivo", 760, 480)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
+    }
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        ui.centrar_columna(600.0)
+        ui.titulo_ventana("Botón interactivo")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms")
+        ui.separador()
+        ui.panel()
+        entrada = ui.campo_texto("Escribe algo", entrada)
+        si (ui.boton_clic("Saludar")) {
+            veces = veces + 1
+            mensaje = "¡Hola! clic #" + a_texto(veces)
+            si (entrada != "") {
+                mensaje = mensaje + " · " + entrada
+            }
+        }
+        ui.etiqueta(mensaje)
+        ui.etiqueta("clics: " + a_texto(veces))
+        ui.fin_panel()
+        ui.fin_cuadro()
+    }
+    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    ui.cerrar()
 }
 
+main()

@@ -1,11 +1,39 @@
-// Hola GUI — Ventana nativa con Xilem
-//
-// Ejecutar: forja ejecutar ejemplos/201_gui_ventana.fa
-// (automaticamente transpila, compila con cargo y abre la ventana)
-importar "gui"
+// Hola GUI — ventana nativa con la UI inmediata
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
 
-funcion main() {
-    escribir("Hola desde Forja con GUI!")
-    escribir("Esta ventana usa Xilem con GPU.")
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
 }
 
+variable nombre = "Mundo"
+variable saludo = "Hola desde Forja!"
+
+funcion main() {
+    si (!ui.iniciar("Hola GUI nativa", 760, 460)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
+    }
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        ui.centrar_columna(600.0)
+        ui.titulo_ventana("Hola GUI nativa")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms")
+        ui.separador()
+        ui.panel()
+        nombre = ui.campo_texto("Tu nombre", nombre)
+        ui.etiqueta(saludo + " " + nombre)
+        si (ui.boton_clic("Saludar")) {
+            saludo = "¡Hola de nuevo,"
+        }
+        ui.fin_panel()
+        ui.alerta("Ventana dibujada con std/ui (sin GPU, sin Xilem).", 0)
+        ui.fin_cuadro()
+    }
+    ui.cerrar()
+}
+
+main()

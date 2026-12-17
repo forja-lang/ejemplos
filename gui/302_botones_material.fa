@@ -1,22 +1,60 @@
+// Botones material
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
+
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
+}
+
+variable contador = 0
+variable toggle = verdadero
+variable segmento = 0
+variable iconos = 0
+
 funcion main() {
-    variable contador = 0
-    variable toggle = verdadero
-    espacio(16)
-    texto_mediano("FAB (Floating Action Button):")
-    espacio(8)
-    espacio(16)
-    texto_mediano("Icon Buttons:")
-    espacio(8)
-    espacio(16)
-    texto_mediano("Segmented Buttons:")
-    espacio(8)
-    espacio(8)
-    espacio(16)
-    texto_mediano("Chips:")
-    espacio(8)
+    si (!ui.iniciar("Botones material", 900, 680)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
+    }
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        ui.centrar_columna(760.0)
+        ui.titulo_ventana("Botones, chips y segmentos")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms")
+        ui.separador()
+        ui.tarjeta("Botones", 0)
+        ui.fila()
+        si (ui.boton_clic("+1")) { contador = contador + 1 }
+        si (ui.boton_clic("Sumar 5")) { contador = contador + 5 }
+        si (ui.boton_clic("Reset")) { contador = 0 }
+        ui.fin_fila()
+        ui.etiqueta("contador: " + a_texto(contador))
+        ui.fin_tarjeta()
+        ui.tarjeta("Chips e insignias", 0)
+        ui.fila()
+        ui.insignia("Filtro", 0)
+        ui.insignia("Activo", 1)
+        ui.insignia("Pendiente", 2)
+        ui.insignia("Error", 3)
+        ui.insignia("Neutro", 4)
+        ui.fin_fila()
+        ui.fin_tarjeta()
+        ui.tarjeta("Segmentado y toggles", 0)
+        segmento = ui.grupo_radio(["Día", "Semana", "Mes"], segmento)
+        toggle = ui.interruptor("Modo compacto", toggle)
+        ui.fila()
+        si (ui.boton_clic("Icono ★")) { iconos = iconos + 1 }
+        si (ui.boton_clic("Icono ♥")) { iconos = iconos + 1 }
+        ui.fin_fila()
+        ui.etiqueta("segmento: " + a_texto(segmento) + " · toggle: " + a_texto(toggle) + " · iconos: " + a_texto(iconos))
+        ui.fin_tarjeta()
+        ui.fin_cuadro()
+    }
+    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    ui.cerrar()
 }
 
-funcion accion(valor) {
-    retornar valor
-}
-
+main()

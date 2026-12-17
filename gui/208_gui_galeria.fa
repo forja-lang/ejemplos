@@ -1,45 +1,68 @@
-// GUI Nativa — Galería de componentes con el diseño predeterminado Fluent (Windows 11)
-//
-// Muestra el grid responsivo (columnas elásticas, filas autosize), iconos SVG
-// reales (sin emojis), tipografía del tema y los widgets más usados para armar apps.
-//
-// Ejecutar: forja ejecutar ejemplos/208_gui_galeria.fa
-//
-// Para ver el mismo contenido con otros diseños, cambiá la primera línea del main:
-//   tema_fluent(...)              Fluent claro (este archivo)
-//   tema_fluent_oscuro(...)       Fluent oscuro
-//   tema_liquid_glass(...)        Liquid Glass claro
-//   tema_liquid_glass_oscuro(...) Liquid Glass oscuro
-importar "gui"
+// Galería de componentes
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
+
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
+}
+
+variable rutas = [
+    "demos/ui/fotos/foto01.jpg", "demos/ui/fotos/foto02.jpg",
+    "demos/ui/fotos/foto03.jpg", "demos/ui/fotos/foto04.jpg",
+    "demos/ui/fotos/foto05.jpg", "demos/ui/fotos/foto06.jpg"
+]
+variable tab = 0
 
 funcion main() {
-    // Ventana: título, tamaño, icono, mínimo y comportamiento.
-    ventana("Galería de componentes — Forja", 1200, 860, "forge.ico", 900, 600, verdadero, verdadero)
-    variable nombre = ""
-    variable notificaciones = verdadero
-    variable volumen = 60
-    variable progreso = 40
-    variable estrellas = 3
-    // ─── Grid responsivo: 3 columnas que se estiran con la ventana ───
-    // ─── Formulario ───
-    // ─── Indicadores ───
-    // ─── Datos ───
-    tema_fluent(desplazable(columna_con_gap([barra_superior("Galería de componentes", [boton_icono("search", &buscar), boton_icono("settings", &configurar)]), grilla([tarjeta(columna_con_gap([fila(icono_material("trending_up", 24, "primary"), titulo("Ventas")), cuerpo_grande("$12.400"), texto_color("+8% este mes", "primary")], 8, "start")), tarjeta(columna_con_gap([fila(icono_material("trending_down", 24, "error"), titulo("Gastos")), cuerpo_grande("$7.850"), texto_color("-3% este mes", "error")], 8, "start")), tarjeta(columna_con_gap([fila(icono_material("account_balance", 24, "secondary"), titulo("Balance")), cuerpo_grande("$4.550"), texto_color("Actualizado hoy", "on_surface_variant")], 8, "start")), tarjeta(columna_con_gap([fila(icono_material("group", 24, "primary"), titulo("Usuarios")), cuerpo_grande("1.284"), texto_color("32 nuevos", "primary")], 8, "start")), tarjeta(columna_con_gap([fila(icono_material("shopping_cart", 24, "tertiary"), titulo("Pedidos")), cuerpo_grande("318"), texto_color("12 pendientes", "on_surface_variant")], 8, "start")), tarjeta(columna_con_gap([fila(icono_material("star", 24, "tertiary"), titulo("Valoración")), cuerpo_grande("4,6 / 5"), calificación(estrellas, 5, &calificar)], 8, "start"))], 3, 16), separador(), titulo("Formulario"), campo_texto("nombre", "Nombre completo"), interruptor("Recibir notificaciones", "notificaciones"), deslizante("volumen", 0, 100), titulo("Indicadores"), barra_progreso("progreso"), titulo("Ventas por mes"), gráfico_barras([120, 180, 150, 220, 260, 300], ["Ene", "Feb", "Mar", "Abr", "May", "Jun"]), separador(), boton_relleno("Guardar cambios", &guardar)], 16, "start")))
+    si (!ui.iniciar("Galería de componentes", 1180, 900)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
+    }
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        ui.centrar_columna(1120.0)
+        ui.titulo_ventana("Galería de componentes")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms  ·  ventana " + a_texto(ui.ancho()) + "x" + a_texto(ui.alto()))
+        ui.separador()
+        tab = ui.pestanas(["Componentes", "Fotos"], tab)
+        si (tab == 0) {
+            ui.fila_celdas(3)
+            ui.tarjeta("Botones", 0)
+            si (ui.boton_clic("Primario")) { escribir("boton primario") }
+            si (ui.boton_clic("Secundario")) { escribir("boton secundario") }
+            ui.insignia("nuevo", 0)
+            ui.fin_tarjeta()
+            ui.tarjeta("Controles", 0)
+            variable activo = ui.casilla("Activo", verdadero)
+            variable suave = ui.interruptor("Suave", falso)
+            ui.etiqueta("activo=" + a_texto(activo) + " · suave=" + a_texto(suave))
+            ui.fin_tarjeta()
+            ui.tarjeta("Datos", 0)
+            ui.progreso(0.7)
+            ui.progreso_circular(0.45, 68)
+            ui.grafico_barras([3, 7, 5, 9, 6], 0.0)
+            ui.fin_tarjeta()
+            ui.fin_fila()
+        } sino {
+            ui.fila_responsiva(280.0)
+            variable i = 0
+            mientras (i < longitud(rutas)) {
+                ui.tarjeta("Foto " + a_texto(i + 1), 0)
+                si (!ui.imagen(rutas[i], 0.0, 0.0)) {
+                    ui.etiqueta("(sin imagen en demos/ui/fotos/)")
+                }
+                ui.fin_tarjeta()
+                i = i + 1
+            }
+            ui.fin_fila()
+        }
+        ui.fin_cuadro()
+    }
+    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    ui.cerrar()
 }
 
-funcion guardar() {
-    escribir("Cambios guardados")
-}
-
-funcion buscar() {
-    escribir("Buscar")
-}
-
-funcion configurar() {
-    escribir("Configuración")
-}
-
-funcion calificar(valor: Texto) {
-    escribir("Valoración: " + valor)
-}
-
+main()

@@ -1,32 +1,54 @@
-// ─── Ejemplo 303: Inputs y Formularios Material You ───────────────
-// Muestra todos los tipos de input implementados con tema Material Design 3
-// Requiere: Rust (la primera vez compila Xilem)
-importar "gui"
+// Inputs y formularios
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
+
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
+}
+
+variable nombre = ""
+variable correo = ""
+variable clave = ""
+variable edad = 25.0
+variable busqueda = ""
+variable pais = 0
+variable notificaciones = verdadero
+variable volumen = 50.0
+variable comentario = ""
 
 funcion main() {
-    variable nombre = ""
-    variable email = ""
-    variable contraseña = ""
-    variable edad = "25"
-    variable busqueda = ""
-    variable pais = "0"
-    variable tema = "0"
-    variable notificaciones = "verdadero"
-    variable volumen = "50.0"
-    variable temperatura_min = "18.0"
-    variable temperatura_max = "26.0"
-    variable fecha = "2024-01-15"
-    variable hora = "14:30"
-    variable color_fav = "#6750A4"
-    variable chips_sel = ""
-    desplazable(columna(texto_grande("Formulario Material You"), espacio(8), texto_mediano("📝 Campos de texto:"), espacio(4), campo_texto(nombre, "Nombre completo"), espacio(4), campo_email(email, "Correo electrónico"), espacio(4), campo_contraseña(contraseña, "Contraseña"), espacio(4), campo_numero(edad, "Edad", 0, 150), espacio(12), texto_mediano("🔍 Búsqueda y selección:"), espacio(4), campo_busqueda(busqueda), espacio(4), menu_seleccion(["Argentina", "Brasil", "Chile", "Uruguay"], pais, "País"), espacio(12), texto_mediano("⚙️ Controles:"), espacio(4), interruptor("Recibir notificaciones", notificaciones), espacio(4), deslizante_discreto(volumen, 0, 100, 10), espacio(12), texto_mediano("🌡️ Slider de rango:"), espacio(4), deslizante_rango(temperatura_min, temperatura_max, 0, 50), espacio(12), texto_mediano("🔘 Selección de tema:"), espacio(4), grupo_radio(["Claro", "Oscuro", "Sistema"], tema, &cambiar_tema), espacio(12), texto_mediano("📅 Date/Time Pickers:"), espacio(4), fila_con_gap([selector_fecha(fecha), selector_hora(hora)], 16, "centro"), espacio(12), texto_mediano("🎨 Color picker:"), espacio(4), selector_color(color_fav), espacio(16), boton_relleno("Enviar formulario", &enviar), espacio(8), etiqueta_dinamica("resultado")))
+    si (!ui.iniciar("Inputs y formularios", 900, 940)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
+    }
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        ui.centrar_columna(780.0)
+        ui.titulo_ventana("Inputs y formularios")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms")
+        ui.separador()
+        ui.tarjeta("Datos personales", 0)
+        nombre = ui.campo_texto("Nombre", nombre)
+        correo = ui.campo_texto("Correo electrónico", correo)
+        clave = ui.contrasena("Contraseña", clave)
+        edad = ui.numero("Edad", edad, 1.0, 0.0, 120.0)
+        comentario = ui.texto_largo("Comentario", comentario)
+        ui.fin_tarjeta()
+        ui.tarjeta("Preferencias", 0)
+        pais = ui.selector("País", ["Argentina", "México", "España", "Chile"], pais)
+        volumen = ui.deslizador("Volumen", volumen, 0.0, 100.0)
+        notificaciones = ui.interruptor("Notificaciones", notificaciones)
+        busqueda = ui.campo_texto("Búsqueda", busqueda)
+        ui.fin_tarjeta()
+        ui.alerta("Nombre: " + nombre + " · Correo: " + correo + " · Edad: " + a_texto(edad), 0)
+        ui.alerta("País: " + a_texto(pais) + " · Volumen: " + a_texto(volumen) + " · Notificaciones: " + a_texto(notificaciones), 4)
+        ui.fin_cuadro()
+    }
+    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    ui.cerrar()
 }
 
-funcion cambiar_tema(valor: Texto) -> Texto {
-    retornar valor
-}
-
-funcion enviar(valor: Texto) -> Texto {
-    retornar "✅ Formulario enviado correctamente"
-}
-
+main()

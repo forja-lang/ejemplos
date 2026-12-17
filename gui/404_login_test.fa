@@ -1,35 +1,60 @@
-// Test rápido de login sin input de usuario
-importar "gui"
+// Test de login
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
 
-funcion buscar_usuario(usr, pass) -> Resultado {
-    si (usr == "admin" && pass == "1234") {
-        retornar Ok("Bienvenido Admin")
-    }
-    si (usr == "user" && pass == "pass") {
-        retornar Ok("Bienvenido User")
-    }
-    retornar Error("Usuario o contraseña incorrectos")
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
 }
 
-funcion probar(usr, pass) {
-    variable r = buscar_usuario(usr, pass)
-    coincidir (r) {
-        caso Ok(valor) -> {
-            escribir("✅ " + usr + ": " + valor)
-        }
-        caso Error(err) -> {
-            escribir("❌ " + usr + ": " + err)
-        }
-    }
+funcion buscar_usuario(usr: Texto, pass: Texto) -> Texto {
+    si (usr == "admin" && pass == "1234") { retornar "OK: Bienvenido Admin" }
+    si (usr == "user" && pass == "pass") { retornar "OK: Bienvenido User" }
+    retornar "ERROR: Usuario o contraseña incorrectos"
 }
 
 funcion main() {
-    escribir("=== Test Login ===")
-    probar("admin", "1234")
-    probar("user", "x")
-    probar("", "1234")
-    escribir("=== Fin ===")
+    si (!ui.iniciar("Test de login", 860, 620)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
+    }
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        variable probado = falso
+        variable r1 = ""
+        variable r2 = ""
+        variable r3 = ""
+        variable ok = 0
+        ui.centrar_columna(640.0)
+        ui.titulo_ventana("Test de login sin input")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms")
+        ui.separador()
+        ui.tarjeta("Casos de prueba", 0)
+        si (ui.boton_clic("Ejecutar pruebas")) {
+            probado = verdadero
+            r1 = buscar_usuario("admin", "1234")
+            r2 = buscar_usuario("user", "x")
+            r3 = buscar_usuario("", "1234")
+            ok = 0
+            si (contiene(r1, "OK")) { ok = ok + 1 }
+            si (contiene(r2, "ERROR")) { ok = ok + 1 }
+            si (contiene(r3, "ERROR")) { ok = ok + 1 }
+        }
+        si (probado) {
+            ui.alerta("admin/1234 -> " + r1, 1)
+            ui.alerta("user/x -> " + r2, 3)
+            ui.alerta("/1234 -> " + r3, 3)
+            ui.etiqueta("pruebas correctas: " + a_texto(ok) + " / 3")
+        } sino {
+            ui.etiqueta("Presioná Ejecutar pruebas para correr los 3 casos.")
+        }
+        ui.fin_tarjeta()
+        ui.fin_cuadro()
+    }
+    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    ui.cerrar()
 }
 
 main()
-

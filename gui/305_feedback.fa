@@ -1,96 +1,58 @@
-// Ejemplo: Feedback y Superposiciones Material You
-// Muestra: Diálogos, Bottom Sheets, Snackbar, Tooltips y Menús
-importar "gui"
+// Feedback y superposiciones
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
 
-variable mostrar_snackbar = falso
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
+}
+
+variable mostrar = verdadero
+variable seleccion = 0
+variable paso = 0
 
 funcion main() {
-    variable mostrar_hoja = falso
-    variable seleccion_menu = 0
-    
-    columna(
-        texto_grande("Feedback y Superposiciones"),
-        espacio(16),
-        
-        texto_mediano("Diálogos:"),
-        espacio(8),
-        boton_relleno("Mostrar Alerta", &mostrar_alerta),
-        espacio(8),
-        boton_tonal("Diálogo Confirmación", &mostrar_confirmacion),
-        
-        espacio(16),
-        texto_mediano("Bottom Sheets:"),
-        espacio(8),
-        boton_tonal("Abrir Hoja Inferior", &abrir_hoja),
-        
-        espacio(16),
-        texto_mediano("Snackbar:"),
-        espacio(8),
-        boton_relleno("Mostrar Notificación", &mostrar_notificacion),
-        
-        espacio(16),
-        si (mostrar_snackbar == verdadero) {
-            notificación_accion("Archivo guardado correctamente", "Deshacer", &deshacer)
-        },
-        
-        espacio(16),
-        texto_mediano("Tooltip:"),
-        espacio(8),
-        información(boton_icono("❓", &ayuda), "Haz clic para obtener ayuda"),
-        
-        espacio(16),
-        texto_mediano("Menú:"),
-        espacio(8),
-        menú_desplegable(("Opción 1", "Opción 2", "Opción 3"), seleccion_menu, &seleccionar)
-    )
+    si (!ui.iniciar("Feedback y superposiciones", 900, 760)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
+    }
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        ui.centrar_columna(760.0)
+        ui.titulo_ventana("Feedback y avisos")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms")
+        ui.separador()
+        ui.tarjeta("Banners (alerta)", 0)
+        ui.alerta("Información: operación completada.", 0)
+        ui.alerta("Éxito: los cambios se guardaron.", 1)
+        ui.alerta("Aviso: quedan pocos lugares.", 2)
+        ui.alerta("Error: no se pudo conectar.", 3)
+        ui.fin_tarjeta()
+        ui.tarjeta("Diálogo / overlay", 0)
+        mostrar = ui.casilla("Mostrar mensaje", mostrar)
+        si (mostrar) {
+            ui.alerta("Snackbar: evento enviado correctamente.", 1)
+        }
+        ui.fila()
+        si (ui.boton_clic("Abrir")) { mostrar = verdadero }
+        si (ui.boton_clic("Cerrar")) { mostrar = falso }
+        ui.fin_fila()
+        ui.fin_tarjeta()
+        ui.tarjeta("Progreso y pasos", 0)
+        paso = ui.grupo_radio(["Paso 1", "Paso 2", "Paso 3"], paso)
+        ui.progreso((paso + 1) / 3.0)
+        ui.etiqueta("Paso actual: " + a_texto(paso + 1) + " de 3")
+        ui.fin_tarjeta()
+        ui.tarjeta("Menú de opciones", 0)
+        seleccion = ui.selector("Acción", ["Ninguna", "Guardar", "Exportar", "Eliminar"], seleccion)
+        ui.alerta("Acción seleccionada: " + a_texto(seleccion), 4)
+        ui.fin_tarjeta()
+        ui.fin_cuadro()
+    }
+    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    ui.cerrar()
 }
 
-funcion mostrar_alerta() -> Texto {
-    dialogo_alerta("Bienvenido", "Este es un diálogo de alerta Material You")
-    retornar ""
-}
-
-funcion mostrar_confirmacion() -> Texto {
-    dialogo_confirmacion("¿Eliminar?", "Esta acción no se puede deshacer", &confirmar_eliminar, &cancelar_eliminar)
-    retornar ""
-}
-
-funcion confirmar_eliminar() -> Texto {
-    notificación("Elemento eliminado")
-    retornar ""
-}
-
-funcion cancelar_eliminar() -> Texto {
-    notificación("Operación cancelada")
-    retornar ""
-}
-
-funcion abrir_hoja() -> Texto {
-    hoja_inferior(columna((
-        texto_mediano("Opciones"),
-        espacio(8),
-        boton_relleno("Cerrar", &cerrar_hoja)
-    )), "true")
-    retornar ""
-}
-
-funcion cerrar_hoja() -> Texto {
-    retornar ""
-}
-
-funcion mostrar_notificacion() -> Texto {
-    mostrar_snackbar = verdadero
-    retornar ""
-}
-
-funcion deshacer() -> Texto {
-    retornar "Acción deshecha"
-}
-
-funcion ayuda() -> Texto {
-    retornar "Ayuda mostrada"
-}
-
-funcion seleccionar() -> Texto {
-    retornar ""
-}
+main()

@@ -1,43 +1,74 @@
-/// ALARMAS — App interactiva con alarmas editables
-///
-/// 3 alarmas configurables con checkbox, hora y titulo editables.
-/// Escribi la hora y presiona VERIFICAR.
-///
-/// Ejecutar:
-///   cargo run --bin forja --features gui -- ejecutar ejemplos\212_alarma.fa --native
-importar "gui"
+// Alarmas
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
 
-funcion verificar(tiempo_str: Texto, a1: Texto, h1: Texto, t1: Texto, a2: Texto, h2: Texto, t2: Texto, a3: Texto, h3: Texto, t3: Texto) -> Texto {
-    si (a1 == verdadero) {
-        si (tiempo_str == h1) {
-            retornar "🔔 " + t1 + " a las " + h1
-        }
-    }
-    si (a2 == verdadero) {
-        si (tiempo_str == h2) {
-            retornar "🔔 " + t2 + " a las " + h2
-        }
-    }
-    si (a3 == verdadero) {
-        si (tiempo_str == h3) {
-            retornar "🔔 " + t3 + " a las " + h3
-        }
-    }
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
+}
+
+variable tiempo = "08:00"
+variable a1 = verdadero
+variable h1 = "08:00"
+variable t1 = "Reunión equipo"
+variable a2 = verdadero
+variable h2 = "12:00"
+variable t2 = "Almuerzo"
+variable a3 = falso
+variable h3 = "16:30"
+variable t3 = "Recordatorio"
+variable resultado = "Escribí una hora y presioná VERIFICAR"
+variable tipo = 0
+
+funcion verificar(tiempo_str: Texto, act1: Booleano, hh1: Texto, tt1: Texto, act2: Booleano, hh2: Texto, tt2: Texto, act3: Booleano, hh3: Texto, tt3: Texto) -> Texto {
+    si (act1 && tiempo_str == hh1) { retornar "🔔 " + tt1 + " a las " + hh1 }
+    si (act2 && tiempo_str == hh2) { retornar "🔔 " + tt2 + " a las " + hh2 }
+    si (act3 && tiempo_str == hh3) { retornar "🔔 " + tt3 + " a las " + hh3 }
     retornar "✅ " + tiempo_str + " — Sin alarmas"
 }
 
 funcion main() {
-    variable tiempo_str = "08:00"
-    variable a1 = "verdadero"
-    variable h1 = "08:00"
-    variable t1 = "Reunion equipo"
-    variable a2 = "verdadero"
-    variable h2 = "12:00"
-    variable t2 = "Almuerzo"
-    variable a3 = "falso"
-    variable h3 = "16:30"
-    variable t3 = "Recordatorio"
-    variable resultado = "Escribi una hora y presiona VERIFICAR"
-    desplazable(columna(etiqueta("🔔 Alarmas"), etiqueta(""), etiqueta("🕐 Hora:"), fila(entrada_texto("tiempo_str"), etiqueta("  (HH:MM)")), etiqueta(""), etiqueta("--- Alarma 1 ---"), fila(casilla("", "a1"), entrada_texto("h1"), entrada_texto("t1")), etiqueta("--- Alarma 2 ---"), fila(casilla("", "a2"), entrada_texto("h2"), entrada_texto("t2")), etiqueta("--- Alarma 3 ---"), fila(casilla("", "a3"), entrada_texto("h3"), entrada_texto("t3")), etiqueta(""), boton("VERIFICAR", &verificar), etiqueta(""), escribir(resultado)))
+    si (!ui.iniciar("Alarmas", 1080, 640)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
+    }
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        ui.centrar_columna(1000.0)
+        ui.titulo_ventana("Alarmas")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms")
+        ui.separador()
+        ui.tarjeta("Hora actual", 0)
+        tiempo = ui.campo_texto("Hora (HH:MM)", tiempo)
+        ui.fin_tarjeta()
+        ui.fila_celdas(3)
+        ui.tarjeta("Alarma 1", 0)
+        a1 = ui.casilla("Activa", a1)
+        h1 = ui.campo_texto("Hora", h1)
+        t1 = ui.campo_texto("Título", t1)
+        ui.fin_tarjeta()
+        ui.tarjeta("Alarma 2", 0)
+        a2 = ui.casilla("Activa", a2)
+        h2 = ui.campo_texto("Hora", h2)
+        t2 = ui.campo_texto("Título", t2)
+        ui.fin_tarjeta()
+        ui.tarjeta("Alarma 3", 0)
+        a3 = ui.casilla("Activa", a3)
+        h3 = ui.campo_texto("Hora", h3)
+        t3 = ui.campo_texto("Título", t3)
+        ui.fin_tarjeta()
+        ui.fin_fila()
+        si (ui.boton_clic("VERIFICAR")) {
+            resultado = verificar(tiempo, a1, h1, t1, a2, h2, t2, a3, h3, t3)
+            tipo = 1
+        }
+        ui.alerta(resultado, tipo)
+        ui.fin_cuadro()
+    }
+    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    ui.cerrar()
 }
 
+main()

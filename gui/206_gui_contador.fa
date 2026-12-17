@@ -1,32 +1,43 @@
-// GUI Nativa — Contador interactivo
-// Demuestra: variable de estado, label dinámico y botones con callback.
-// Ejecutar: forja compilar ejemplos/gui/206_gui_contador.fa contador.exe
-importar "gui"
+// Contador interactivo
+// UI inmediata nativa (std/ui, AOT).
+//   forja aot ejemplos/gui/<archivo>.fa app.exe && ./app.exe
+// Headless/CI: FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=3 ./app.exe
+importar "std/ui"
+importar "std/matematica"
+
+funcion latencia() -> Texto {
+    retornar a_texto(redondear_a(ui.latencia_ms(), 2))
+}
+
+variable cuenta = 0
 
 funcion main() {
-    variable cuenta = 0
-    variable resultado = "0"
-    columna(escribir("==========================="), escribir("        CONTADOR"), escribir("==========================="), escribir(""), escribir("Presiona los botones para"), escribir("incrementar o decrementar"), escribir(""), escribir(resultado), escribir(""), fila(boton("-1", &decrementar), boton("+1", &incrementar)), escribir(""), boton("Reset", &resetear), escribir(""), boton("Cerrar", &cerrar_app))
+    si (!ui.iniciar("Contador interactivo", 720, 520)) {
+        escribir("no se pudo iniciar la UI")
+        retornar
+    }
+    mientras (ui.abierta()) {
+        ui.cuadro()
+        ui.centrar_columna(520.0)
+        ui.titulo_ventana("Contador")
+        ui.etiqueta("cuadro " + a_texto(ui.frames()) + "  ·  " + latencia() + " ms")
+        ui.separador()
+        ui.tarjeta("Cuenta actual", 0)
+        ui.etiqueta("Valor: " + a_texto(cuenta))
+        ui.fila()
+        si (ui.boton_clic("-1")) { cuenta = cuenta - 1 }
+        si (ui.boton_clic("+1")) { cuenta = cuenta + 1 }
+        si (ui.boton_clic("Reset")) { cuenta = 0 }
+        ui.fin_fila()
+        ui.fin_tarjeta()
+        variable p = cuenta + 20
+        si (p < 0) { p = 0 }
+        si (p > 40) { p = 40 }
+        ui.progreso(p / 40.0)
+        ui.fin_cuadro()
+    }
+    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    ui.cerrar()
 }
 
-// Los callbacks escriben en `cuenta` (queda en el store de la GUI) y devuelven el
-// texto que el runtime guarda en `resultado`, que es el label que se ve.
-funcion incrementar() -> Texto {
-    cuenta = cuenta + 1
-    retornar a_texto(cuenta)
-}
-
-funcion decrementar() -> Texto {
-    cuenta = cuenta - 1
-    retornar a_texto(cuenta)
-}
-
-funcion resetear() -> Texto {
-    cuenta = 0
-    retornar a_texto(cuenta)
-}
-
-funcion cerrar_app() -> Texto {
-    salir_app()
-    retornar ""
-}
+main()
