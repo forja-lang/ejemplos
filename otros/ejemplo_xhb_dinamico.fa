@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 importar "std/xhb"
 
 importar "std/archivo"
@@ -55,4 +56,5 @@ coincidir (resultado) {
         escribir("   Detalle: " + err.mensaje + "\n")
     }
 }
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("ℹ️ No se especificó la variable ARCHIVO_XHB.\n\n  Cargando archivo por defecto: 'demo.xhb'...\n\n\n📂 Analizando archivo XHB: C:/Users/gaucho/Downloads/celis.xhb\n\n✅ ¡ARCHIVO PARSEADO EXITOSAMENTE!\n\n----------------------------------------------------\n\n📌 Formato XHB Versión: 1.6000000000000001\n\n💱 Moneda [0]: US Dollar\n\n🏦 Cuenta [0]: gastón bsf\n\n👤 Beneficiario [0]: gastón\n\n💸 Operación [0] Concepto: Ahorro del mes pasado\n\n💸 Operación [0] Monto: 10715.959999999999\n\n\n🔄 Probando Re-serialización Roundtrip...\n\n✨ ¡XML serializado correctamente con fidelidad byte por byte!\n")

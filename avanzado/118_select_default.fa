@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 /// Select con rama otro (no bloqueante)
 /// Conceptos: seleccionar, otro, no bloqueante, intentar sin esperar
 /// Nivel: intermedio
@@ -39,4 +40,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== Select con rama otro (no bloqueante) ===\n\nIntentando recibir sin que haya datos...\n\nNo hay datos disponibles en este momento.\n\nAhora enviamos datos e intentamos de nuevo:\n\nRecibido: ¡Hola desde el hilo!\n\n'otro' hace que select nunca se bloquee.")

@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// std/aleatorio — números pseudoaleatorios reproducibles
 /// Conceptos: semilla, rangos, elección, mezcla, muestreo
 /// Nivel: básico
@@ -31,3 +33,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== ALEATORIO ===\nsecuencia 1: 31, 93\nsecuencia 2: 31, 93\nreproducible: verdadero\nentero(10)         = 6\nentero_entre(5, 7) = 7\ndecimal()          = 0.807926\ndecimal_entre(1,2) = 1.581251\nbooleano_aleatorio = verdadero\nelegir(nombres)    = Ana\nelemento(nombres)  = Ana\nmezclar([1..5])    = [1,4,2,3,5]\nmuestra([1..5], 2) = [5,2]\nponderado         = común")

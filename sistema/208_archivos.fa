@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 // Ejemplo: Sistema de Archivos
 // Muestra todas las operaciones del módulo std/archivo
 // Uso: forja ejecutar ejemplos/208_archivos.fa
@@ -249,4 +251,5 @@ funcion prueba_completa_archivos() {
 }
 
 prueba_completa_archivos()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== Prueba Completa - Sistema de Archivos ===\n\n--- 1. escribir_archivo ---\n  ✓ Archivo creado: _prueba_archivo.txt\n--- 2. existe_archivo ---\n  ✓ El archivo existe\n--- 3. leer_archivo ---\n  ✓ Contenido correcto (33 caracteres)\n--- 4. tamano_archivo ---\n  ✓ Tamano: 33 bytes\n--- 5. copiar_archivo ---\n  ✓ Copia creada: _prueba_copia.txt\n--- 6. mover_archivo ---\n  ✓ Archivo movido: _prueba_copia.txt -> _prueba_movido.txt\n--- 7. info_archivo ---\n  ✓ Informacion: {\"es_archivo\":true,\"es_directorio\":false,\"modificado\":1798500587,\"permisos\":lectura_escritura,\"tamano\":33}\n--- 8. es_directorio ---\n  ✓ '.' es un directorio\n  ✓ '_prueba_archivo.txt' NO es un directorio (es archivo)\n--- 9. crear_directorio ---\n  ✓ Directorio creado: _prueba_directorio\n--- 10. listar_directorio ---\n  ✓ Contenido del directorio actual (54 entradas):\n    - .cargo\n    - .git\n    - .gitattributes\n    - .github\n    - .gitignore\n    - ... y 49 mas\n--- 11. Archivo dentro del directorio ---\n  ✓ Archivo creado dentro del directorio\n  ✓ Contenido verificado\n  ✓ Archivo interno eliminado\n--- 12. Limpieza ---\n  ✓ Limpieza completada: todos los archivos temporales eliminados\n\n═══════════ Pruebas de Manejo de Errores ═══════════\n\n--- Error: leer archivo inexistente ---\n  ✓ Error esperado: No se pudo leer el archivo: _archivo_que_no_existe_12345.txt (codigo: 1)\n--- Error: copiar con ruta vacia ---\n  ✓ Error esperado: Las rutas no pueden estar vacías (codigo: 3)\n--- Error: mover con ruta vacia ---\n  ✓ Error esperado: Las rutas no pueden estar vacías (codigo: 3)\n--- Error: eliminar archivo inexistente ---\n  ✓ Error esperado: No se pudo eliminar el archivo: _no_existe_eliminar.txt (codigo: 1)\n--- existe_archivo con ruta inexistente ---\n  ✓ existe_archivo retorna falso correctamente\n\n=== Prueba completada exitosamente ===")

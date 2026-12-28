@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("8\n1")
 /// Generador de Contraseñas Seguras
 /// Conceptos: aleatoriedad, strings, criterios de seguridad, validación
 /// Nivel: básico
@@ -191,4 +193,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de entrada y salida esperada
+asegurar_salida("=== GENERADOR DE CONTRASEÑAS SEGURAS ===\n\nLongitud deseada (8-32): \nCuantas contraseñas generar? (1-10): \n\nGenerando 1 contraseñas de 8 caracteres...\n\n  01. {vvvV7vv  → 🔐 SEGURA\n\nConsejos de seguridad:\n  • Usa al menos 12 caracteres\n  • Combina mayúsculas, minúsculas, números y símbolos\n  • No reuses contraseñas entre servicios")

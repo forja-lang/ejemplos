@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Ejemplo de comunicación entre hilos con canales en Forja
 /// Conceptos: canal, enviar, recibir, try_recibir, hilo, seleccionar
 /// Nivel: intermedio
@@ -87,4 +89,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== Ejemplo de Canales y Comunicación entre Hilos ===\n\n--- 1. Canal básico ---\n  Recibido: 0\n  Recibido: 10\n  Recibido: 20\n  Recibido: 30\n  Recibido: 40\n  Total: 100\n\n--- 2. Canal con strings ---\n  Recibido: Mensaje 1\n  Recibido: Mensaje 2\n  Recibido: Mensaje 3\n\n--- 3. try_recibir no bloqueante ---\n  Canal vacío (try_recibir retorna nulo)\n  Después de enviar: dato tardío\n\n--- 4. Múltiples canales ---\n  Canal A: 100\n  Canal B: 200\n  Suma: 300\n\n=== Fin del ejemplo ===")

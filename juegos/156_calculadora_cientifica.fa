@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("0")
 /// Calculadora Científica
 /// Conceptos: funciones matemáticas, operaciones, menú interactivo, precisión
 /// Nivel: intermedio
@@ -148,4 +150,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de entrada y salida esperada
+asegurar_salida("\n=== CALCULADORA CIENTÍFICA ===\n1. Sumar\n2. Restar\n3. Multiplicar\n4. Dividir\n5. Potencia (x^y)\n6. Raíz cuadrada\n7. Seno (grados)\n8. Coseno (grados)\n9. Logaritmo (base 10)\n10. Logaritmo natural\n11. Factorial\n12. Valor absoluto\n0. Salir\n\nElige una opción: \n¡Hasta luego!")

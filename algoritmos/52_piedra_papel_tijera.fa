@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 // 🎓 Lección 52: Piedra, Papel o Tijera
 // Versión simplificada sin leer()
 funcion jugar(jugador: Texto, computadora: Texto) {
@@ -30,4 +31,5 @@ jugar("papel", "tijera")
 escribir("")
 
 jugar("tijera", "tijera")
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("Jugador: piedra vs Computadora: tijera\n🏆 Ganaste!\n\nJugador: papel vs Computadora: tijera\n💻 Perdiste!\n\nJugador: tijera vs Computadora: tijera\n🤝 Empate!")

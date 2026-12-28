@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("a\nb\nc\nd\ne\nf\ng\nh\ni\nj\nk\nl\nm\nn\no\np\nq\nr\ns\nt\nu\nv\nw\nx\ny\nz")
 /// Juego del Ahorcado
 /// Conceptos: strings, arrays, bucles, entrada/salida, lógica de juego
 /// Nivel: intermedio
@@ -111,4 +113,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de entrada y salida esperada
+asegurar_salida("=== EL AHORCADO ===\n\nAdivina la palabra secreta letra por letra.\n\n\nPalabra: \n_ \n_ \n_ \n_ \n_ \n_ \n_ \n_ \n_ \n\nIncorrectas: \nIntentos restantes: 6\n\nIngresa una letra: \n  ✅ ¡Bien! La letra 'A' está en la palabra.\n\nPalabra: \nA\n_ \n_ \n_ \n_ \n_ \n_ \n_ \n_ \n\nIncorrectas: \nIntentos restantes: 6\n\nIngresa una letra: \n  ❌ La letra 'B' no está.\n\nPalabra: \nA\n_ \n_ \n_ \n_ \n_ \n_ \n_ \n_ \n\nIncorrectas: B \nIntentos restantes: 5\n\nIngresa una letra: \n  ❌ La letra 'C' no está.\n\nPalabra: \nA\n_ \n_ \n_ \n_ \n_ \n_ \n_ \n_ \n\nIncorrectas: B C \nIntentos restantes: 4\n\nIngresa una letra: \n  ❌ La letra 'D' no está.\n\nPalabra: \nA\n_ \n_ \n_ \n_ \n_ \n_ \n_ \n_ \n\nIncorrectas: B C D \nIntentos restantes: 3\n\nIngresa una letra: \n  ❌ La letra 'E' no está.\n\nPalabra: \nA\n_ \n_ \n_ \n_ \n_ \n_ \n_ \n_ \n\nIncorrectas: B C D E \nIntentos restantes: 2\n\nIngresa una letra: \n  ❌ La letra 'F' no está.\n\nPalabra: \nA\n_ \n_ \n_ \n_ \n_ \n_ \n_ \n_ \n\nIncorrectas: B C D E F \nIntentos restantes: 1\n\nIngresa una letra: \n  ✅ ¡Bien! La letra 'G' está en la palabra.\n\nPalabra: \nA\n_ \nG\n_ \n_ \n_ \n_ \n_ \n_ \n\nIncorrectas: B C D E F \nIntentos restantes: 1\n\nIngresa una letra: \n  ❌ La letra 'H' no está.\n\n💀 ¡AHORCADO! La palabra era: ALGORITMO")

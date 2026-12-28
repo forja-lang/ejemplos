@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 /// Simulación Monte Carlo
 /// Conceptos: simulación, probabilidad, números aleatorios, estimación
 /// Nivel: avanzado
@@ -90,4 +91,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== SIMULACIÓN MONTE CARLO ===\n\nUsando muestreo aleatorio para estimar valores.\n\n--- 1. Estimar π (área del círculo) ---\n  π ≈ 0\n\n--- 2. Probabilidad suma de dados = 7 ---\n  P(suma=7) ≈ 0 (esperado: ~0.1667)\n\n--- 3. Área bajo f(x)=x² en [0,1] ---\n  Área ≈ 0 (esperado: 0.3333)")

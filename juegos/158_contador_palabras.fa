@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("hola mundo\n\n")
 /// Contador de Palabras en Texto
 /// Conceptos: procesamiento de texto, strings, análisis estadístico
 /// Nivel: básico
@@ -145,4 +147,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de entrada y salida esperada
+asegurar_salida("=== CONTADOR DE PALABRAS ===\n\nIngresa un texto (termina con una línea vacía):\n\n\n=== RESULTADOS ===\nPalabras:          2\nCaracteres:        10\nCaracteres (sin espacios): 9\nOraciones:         1\nPalabra más larga: 'mundo' (5 letras)\nPromedio letras/palabra: 4\n\nFrecuencia de letras:\n  a: 1 (11%)\n  d: 1 (11%)\n  h: 1 (11%)\n  l: 1 (11%)\n  m: 1 (11%)\n  n: 1 (11%)\n  o: 2 (22%)\n  u: 1 (11%)")

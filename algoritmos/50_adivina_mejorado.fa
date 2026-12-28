@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 // 🎓 Lección 50: Juego de adivinar (mejorado)
 // Sin usar leer(), simulamos con valores fijos
 funcion jugar(intento: Entero, secreto: Entero) {
@@ -35,4 +36,5 @@ escribir("")
 escribir("Intento 3:")
 
 jugar(42, secreto)
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("🔮 Juego: Adiviná el número!\n(Simulado - probamos varios valores)\n\nIntento 1:\nEl número es mayor que 30\n\nIntento 2:\nEl número es menor que 50\n\nIntento 3:\n🎉 ¡Adivinaste! El número era 42")

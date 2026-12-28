@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Crear y unir un hilo
 /// Conceptos: hilo, unir, concurrencia básica, ejecución paralela
 /// Nivel: básico
@@ -29,4 +31,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== Hilo simple ===\n\nCreando hilo...\n\nMain: haciendo otras cosas mientras el hilo corre...\n\nMain: 10 * 10 = 100\n\nMain: esperando que el hilo termine...\n\n  🧵 Hilo: ejecutándose en paralelo!\n  🧵 Hilo: suma de 1 a 5 = 15\nMain: el hilo terminó con valor = 15\n\nLos hilos permiten ejecutar tuntas concurrentemente.")

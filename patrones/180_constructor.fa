@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 /// Patrón Builder
 /// Conceptos: builder, construcción paso a paso, objetos complejos, fluent interface
 /// Nivel: intermedio
@@ -120,4 +121,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== PATRÓN BUILDER ===\n\nConstruye objetos paso a paso con interfaz fluida.\n\n--- PC Gamer ---\n  Computadora:\n  RAM: 32 GB\n  Almacenamiento: 1000 GB\n  GPU: NVIDIA RTX 4080\n  Incluye: monitor teclado mouse\n\n--- PC de Oficina ---\n  Computadora:\n  RAM: 16 GB\n  Almacenamiento: 512 GB\n  Incluye: monitor teclado mouse\n\n--- Servidor ---\n  Computadora:\n  RAM: 256 GB\n  Almacenamiento: 4000 GB\n  Incluye: (solo CPU)\n\nVentajas del compilador:\n  • Construcción paso a paso con nombres descriptivos\n  • Mismo proceso de construcción produce diferentes representaciones\n  • Interfaz fluida (method chaining) para código más legible\n  • Evita constructores con demasiados parámetros")

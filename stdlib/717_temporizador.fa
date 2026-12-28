@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// std/temporizador — medir tiempo y esperar
 /// Conceptos: temporizadores, medición, latencia
 /// Nivel: intermedio
@@ -29,3 +31,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== TEMPORIZADOR ===\ndormir(10) tomó 10 ms\nmedir(inicio).duracion() = 10 ms\ntemporizador de 50 ms vencido\ntemporizador cancelado")

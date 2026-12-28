@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 /// Concepto de Ownership y Ámbito
 /// Conceptos: ownership, ámbito, ciclo de vida, memoria, valor vs referencia
 /// Nivel: avanzado
@@ -97,4 +98,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== CONCEPTO DE OWNERSHIP Y ÁMBITO ===\n\n--- Ámbito local ---\n  Dentro de la función: x = 42\n  Variable retornada: 42\n\n--- Recurso local ---\n  🔨 Recurso #1: CREADO\n  🔧 Recurso #1: en uso...\n  (saliendo de la función - el recurso se liberará)\n  (el recurso local ya no existe fuera de la función)\n\n--- Ámbito anidado ---\n  Ámbito exterior: a = 10\n  Ámbito interior: a = 10, b = 20\n  Modificando a desde interior: a = 30\n  Fuera del bloque: a = 30\n\n\n--- Transferencia de ownership ---\n  🔨 Recurso #2: CREADO\n  🔧 Recurso #2: en uso...\n  (original transferido a 'dueno')\n  🔧 Recurso #2: en uso...\n  ℹ️ 'original' ya no puede usarse después de la transferencia\n  🗑️ Recurso #2: LIBERADO\n\nReglas importantes de ownership:\n  1. Cada valor tiene un único dueño en cada momento\n  2. Al transferir (asignar a otra variable), el ownership cambia\n  3. Las variables se liberan al salir de su ámbito\n  4. Los ámbitos pueden anidarse y acceder a variables externas")

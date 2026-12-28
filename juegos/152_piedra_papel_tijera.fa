@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1\n1")
 /// Juego: Piedra, Papel o Tijera
 /// Conceptos: entrada/salida, enumeraciones (match), condicionales, aleatoriedad
 /// Nivel: básico
@@ -118,4 +120,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de entrada y salida esperada
+asegurar_salida("=== PIEDRA, PAPEL O TIJERA ===\n\nEl primero en ganar 2 rondas gana el juego!\n\n\n--- Ronda ---\nMarcador: Tú 0 - 0 PC\n\nElige: (1) Piedra, (2) Papel, (3) Tijera\nOpción: \n\nTú sacaste: 🪨 Piedra\nPC sacó:    🪨 Piedra\n  → Perdiste\n\n--- Ronda ---\nMarcador: Tú 0 - 1 PC\n\nElige: (1) Piedra, (2) Papel, (3) Tijera\nOpción: \n\nTú sacaste: 🪨 Piedra\nPC sacó:    🪨 Piedra\n  → Perdiste\n\n😔 La computadora ganó 2 a 0. Mejor suerte la próxima!")

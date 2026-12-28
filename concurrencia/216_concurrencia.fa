@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Ejemplo 216: Concurrencia de alto nivel
 /// Conceptos: pool_trabajadores, paralelo_for, mapa_paralelo, con_timeout, reintentar
 /// Nivel: avanzado
@@ -79,4 +81,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("═══════════════════════════════════════════\n  Concurrencia de Alto Nivel\n═══════════════════════════════════════════\n\n── 1. Pool de Workers (API) ──\n\nPool creado con 3 workers\n  tx_tareas tipo: objeto\n  rx_resultados tipo: objeto\n\n── 2. Procesamiento directo ──\n\nTareas: \n  [0] 10 → 20\n  [1] 20 → 40\n  [2] 30 → 60\n  [3] 40 → 80\n  [4] 50 → 100\n\n── 3. Timeout ──\n\nResultado tarea rápida (timeout 3s): <Resultado>\n  → Tarea completada a tiempo ✓\n\n\n═══════════════════════════════════════════\n  Fin del ejemplo 216\n═══════════════════════════════════════════")

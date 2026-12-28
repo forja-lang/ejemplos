@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("0")
 /// Conversor de Unidades
 /// Conceptos: menú interactivo, conversiones, precisión decimal
 /// Nivel: básico
@@ -223,4 +225,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de entrada y salida esperada
+asegurar_salida("\n=== CONVERSOR DE UNIDADES ===\n1. Longitud (m ↔ km ↔ millas ↔ pies)\n2. Masa (kg ↔ g ↔ lb ↔ oz)\n3. Temperatura (°C ↔ °F ↔ K)\n4. Volumen (L ↔ mL ↔ galón)\n5. Velocidad (km/h ↔ m/s ↔ mph)\n0. Salir\n\nElige categoría: \n¡Hasta luego!")

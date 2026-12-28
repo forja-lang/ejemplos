@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Múltiples hilos y canales
 /// Conceptos: hilo, canal, múltiples hilos, fan-out, comunicación concurrente
 /// Nivel: intermedio
@@ -36,4 +38,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== Múltiples hilos y canales ===\n\nRecibiendo mensajes de todos los hilos:\n\n  Main recibió: Hilo 1: primer mensaje\n  Main recibió: Hilo 2: segundo mensaje\n  Main recibió: Hilo 3: tercer mensaje\n\nTodos los hilos terminaron: 1, 2, 3\n\nMúltiples hilos pueden compartir canales de forma segura.")

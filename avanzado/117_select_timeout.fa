@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 /// Select con timeout
 /// Conceptos: seleccionar, timeout, temporizador, espera con límite de tiempo
 /// Nivel: intermedio
@@ -38,4 +39,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== Select con timeout ===\n\nEsperando datos con timeout de 1 segundo...\n\n⏰ Timeout! No se recibió respuesta a tiempo.\n\nEl timeout evita bloqueos indefinidos al esperar canales.")

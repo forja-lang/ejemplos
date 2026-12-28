@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Ejemplo básico de async/await en Forja
 /// Conceptos: funcion asincrona, await, unir, future
 /// Nivel: básico
@@ -59,4 +61,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== Ejemplo Básico de Async/Await ===\n\n--- 1. Future + unir() ---\nResultado de calcular(): 45\n\n--- 2. Llamada directa con .unir() ---\nsuma(10, 20) = 30\n\n--- 3. Async con strings ---\nHola, Mundo!\n\n--- 4. Múltiples futures en paralelo ---\nTotal (1+2 + 3+4 + 5+6) = 21\n\n=== Fin del ejemplo ===")

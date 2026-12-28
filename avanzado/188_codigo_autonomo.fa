@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 /// Programa AOT Autónomo
 /// Conceptos: AOT, compilación anticipada, ejecutable independiente, sin dependencias
 /// Nivel: experto
@@ -99,4 +100,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== PROGRAMA AOT AUTÓNOMO ===\n\nForjaAOT_Demo v1.0.0\nAutor: Forja Language\n\nInicializando...\n  🔍 Detectando plataforma...\n  💻 Plataforma: Windows x86_64\n  🔍 Verificando recursos del sistema...\n  ✅ Memoria suficiente\n  ✅ CPU compatible\n  🔧 Inicializando módulos del programa...\n  ✅ Módulo 'io' cargado\n  ✅ Módulo 'matematica' cargado\n  ✅ Módulo 'sistema' cargado\n\n  🧪 Ejecutando pruebas de verificación...\n  ✅ Test aritmético: OK (suma 0-999 = 499500)\n\n  📊 Información del sistema:\n    PID: 1234\n    Memoria usada: 2.4 MB\n    Tiempo de ejecución: modo compilado AOT\n\n--- Demostración de funcionalidad ---\nHola desde un programa Forja compilado AOT!\nEste binario es completamente autónomo.\nNo necesita intérprete, VM ni dependencias externas.\n\nVentajas del código AOT:\n  • Inicio instantáneo (sin tiempo de compilación JIT)\n  • Sin dependencias de runtime (todo incluido en el binario)\n  • Distribución simple: un solo archivo ejecutable\n  • Protección del código fuente (no hay bytecode expuesto)\n  • Mejor rendimiento en general que interpretado\n\nComparación:\n  Interpretado:  forja run programa.fa\n  AOT:          ./programa.exe  (directo)")

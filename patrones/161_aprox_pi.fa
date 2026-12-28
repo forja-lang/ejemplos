@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 /// Aproximación de Pi (Leibniz / Monte Carlo)
 /// Conceptos: series infinitas, simulación Monte Carlo, convergencia, precisión
 /// Nivel: intermedio
@@ -76,4 +77,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== APROXIMACIÓN DE PI ===\n\nValor real de PI ≈ 3.1415926535...\n\n--- Método 1: Serie de Leibniz ---\n  10 términos: π ≈ 4  (error: 0.8584073465)\n  100 términos: π ≈ 4  (error: 0.8584073465)\n  1000 términos: π ≈ 4  (error: 0.8584073465)\n\n--- Método 2: Monte Carlo ---\n  100 puntos: π ≈ 4  (error: 0.8584073465)\n  1000 puntos: π ≈ 4  (error: 0.8584073465)\n\nLa serie de Leibniz converge lentamente.\nMonte Carlo da resultados aproximados que mejoran con más puntos.")

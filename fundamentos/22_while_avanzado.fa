@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 // 🎓 Lección 22: Bucle while avanzado
 // Usos prácticos del bucle 'mientras'
 // Contar hasta 5
@@ -29,4 +30,5 @@ mientras (intentos < 3 && !exito) {
         escribir("¡Éxito en el intento " + intentos + "!")
     }
 }
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("Contador: 1\nContador: 2\nContador: 3\nContador: 4\nContador: 5\nPotencia: 1\nPotencia: 2\nPotencia: 4\nPotencia: 8\nPotencia: 16\nPotencia: 32\nIntento 1\nIntento 2\n¡Éxito en el intento 2!")

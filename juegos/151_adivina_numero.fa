@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("42")
 /// Juego: Adivina el número secreto
 /// Conceptos: entrada/salida, aleatoriedad, bucles, condicionales, números aleatorios
 /// Nivel: básico
@@ -61,4 +63,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de entrada y salida esperada
+asegurar_salida("=== ADIVINA EL NÚMERO SECRETO ===\n\nEstoy pensando en un número entre 1 y 100.\n\n¿Podrás adivinarlo?\n\n\nTu adivinanza: \n  ¡CORRECTO! 🎉 Adivinaste en 1 intentos.\n\nGracias por jugar!")

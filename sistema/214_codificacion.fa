@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// CODIFICACIÓN — Ejemplo de uso del módulo std/codificacion
 ///
 /// Demuestra:
@@ -173,4 +175,5 @@ funcion main() {
     escribir_linea("")
     escribir_linea("=== ¡Todas las pruebas completadas! ===")
 }
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("")

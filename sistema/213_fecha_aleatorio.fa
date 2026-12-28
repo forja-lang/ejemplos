@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// 213 — Fecha y Aleatorio
 ///
 /// Demostración de los módulos std/fecha y std/aleatorio
@@ -99,4 +101,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("═══════════════════════════════════\n  MÓDULO FECHA\n═══════════════════════════════════\n  ahora()          → 1970-01-01 00:00:42\n  hoy()            → 1970-01-01\n  hora_actual()    → 00:00:42\n  timestamp        → 42\n  formatear(largo) → jueves, 01 de enero de 1970\n  formatear(corto) → 01/01/1970\n  formatear(hora)  → 00:00:42\n  formato_largo()  → 1 de enero de 1970\n  formato_corto()  → 01/01/1970\n  parsear(\"2026-12-25\") → viernes, 25 de diciembre de 2026\n\n═══════════════════════════════════\n  MÓDULO ALEATORIO\n═══════════════════════════════════\n  5 números aleatorios [0, 100):\n    → 15\n    → 0\n    → 22\n    → 91\n    → 19\n  3 decimales aleatorios [0.0, 1.0):\n    → 0.776222\n    → 0.122341\n    → 0.053864\n  Arreglo original: [manzana,banana,cereza,dátil,uva]\n  Elemento aleatorio: manzana\n  Arreglo mezclado: [uva,dátil,manzana,cereza,banana]\n\n  Con semilla fija (42):\n    32, 60, 68\n  Repetir con semilla(42):\n    32, 60, 68\n  (deben coincidir)\n\n═══════════════════════════════════\n  ¡Módulos fecha y aleatorio funcionando!")

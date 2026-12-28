@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 // Test de seleccionar con canales
 variable tx1, rx1 = canal()
 
@@ -17,4 +19,5 @@ seleccionar {
 }
 
 escribir(dato)
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("sin datos\n42")

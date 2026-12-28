@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 /// Cómo Medir Rendimiento Manualmente
 /// Conceptos: benchmarking, profiling, medición de tiempo, optimización
 /// Nivel: avanzado
@@ -125,4 +126,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== BENCHMARKING MANUAL ===\n\nCómo medir el rendimiento del código Forja.\n\n--- Comparación de algoritmos ---\n  ⏱️ Midiendo: Suma con bucle for (1000 iteraciones)...\n    Total: 0 ms\n    Promedio: 0 ms/op\n  ⏱️ Midiendo: Suma con fórmula (1000 iteraciones)...\n    Total: 0 ms\n    Promedio: 0 ms/op\n\n--- Suite de benchmarks ---\n\nPrueba #01: Multiplicación 1..50\n  Total: 0 ms para 1000 iteraciones\n\nPrueba #11: Crear array 1000 elementos\n  Total: 0 ms para 500 iteraciones\n\nPrueba #21: Suma con bucle for\n  Total: 0 ms para 500 iteraciones\n\nPrueba #31: Suma con fórmula\n  Total: 0 ms para 500 iteraciones\n\n=== RESUMEN DE BENCHMARK ===\n  Prueba #01: 0 ms\n  Prueba #11: 0 ms\n  Prueba #21: 0 ms\n  Prueba #31: 0 ms\n\n  🏆 Prueba más rápida: #01 (0 ms)\n\nConsejos para benchmarks precisos:\n  1. Ejecuta múltiples iteraciones y promedia\n  2. Asegura que el sistema no esté bajo carga\n  3. Mide solo el código que quieres evaluar\n  4. Compara alternativas equivalentes\n  5. Los resultados pueden variar entre ejecuciones")

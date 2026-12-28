@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// FFI con math.h
 /// Conceptos: FFI, math.h, funciones matemáticas nativas, precisión
 /// Nivel: experto
@@ -147,4 +149,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== FFI CON math.h ===\n\nLlamadas simuladas a la biblioteca matemática de C.\n\n--- sqrt (raíz cuadrada) ---\n  📐 FFI math.sqrt(144) = 12\n  📐 FFI math.sqrt(2) = 1\n  ⚠️ sqrt(-5): dominio inválido (número negativo)\n\n--- sin, cos, tan (trigonométricas) ---\n  📐 FFI math.sin(0°) = 0\n  📐 FFI math.sin(30°) = 0.4999999918560628\n  📐 FFI math.sin(90°) = 0.999843101399539\n  📐 FFI math.cos(0°) = 1\n  📐 FFI math.cos(60°) = 0.4999645653548418\n  📐 FFI math.cos(180°) = -1.2113528429354452\n  📐 FFI math.sin(45°) = 0.7071064695593048\n  📐 FFI math.cos(45°) = 0.70710321483872\n  📐 FFI math.tan(45°) = 1.000004602893208\n\n--- log (logaritmo natural) ---\n  📐 FFI math.log(1) = 0\n  📐 FFI math.log(2.71828) = 0.9999993273472807\n  📐 FFI math.log(10) = 0\n  📐 FFI math.log(100) = 0\n\n--- pow (potencia) ---\n  📐 FFI math.pow(2, 10) = 1024\n  📐 FFI math.pow(5, 3) = 125\n\nVentajas de usar FFI con math.h:\n  • Cálculos más rápidos (C optimizado)\n  • Precisión de punto flotante nativa\n  • Funciones probadas y estables\n  • No es necesario reimplementar algoritmos complejos")

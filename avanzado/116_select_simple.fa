@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 /// Seleccionar entre 2 canales
 /// Conceptos: seleccionar, canal, concurrencia, comunicación entre hilos
 /// Nivel: intermedio
@@ -35,4 +36,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== Select simple entre 2 canales ===\n\nEsperando mensajes...\n\nRecibido: Mensaje desde canal 1\n\nSelect eligió el primer canal con datos disponibles.")

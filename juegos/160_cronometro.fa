@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("q")
 importar "std/io"
 
 funcion formatear_tiempo(segundos) -> Texto {
@@ -97,4 +99,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de entrada y salida esperada
+asegurar_salida("=== CRONÓMETRO CON HILOS ===\n\nInstrucciones:\n  • El cronómetro corre en un hilo separado\n  • Escribe 'p' para pausar/reanudar\n  • Escribe 'r' para reiniciar\n  • Escribe 'q' para salir\n\nComando (p/r/q): \n\n  ⏱ Tiempo final: 00:00:00\n\nCronómetro finalizado.")

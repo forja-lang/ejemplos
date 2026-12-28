@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 /// Compilación con Flags
 /// Conceptos: compilación condicional, flags, debug vs release, configuración
 /// Nivel: experto
@@ -127,4 +128,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== COMPILACIÓN CONDICIONAL ===\n\n--- Configuración actual ---\n  Configuración de compilación:\n    Debug mode: verdadero\n    Plataforma: Windows\n    Optimización: nivel 2\n    Features activas:\n      - logging\n      - assertions\n      - trazas\n\n  [INFO] Iniciando aplicación...\n  [DEBUG] Variables inicializadas correctamente\n  [DEBUG] Conectando módulos...\n\n\n  🪟 Usando API de Windows\n    - Llamada a Win32 API\n    - Usando rutas con \\\n\n  [DEBUG] Finalizando ejecución...\n  [INFO] Programa completado.\n\nUsos comunes de compilación condicional:\n  • #[si(debug)] vs #[si(no(debug))]\n  • Código específico por plataforma (Windows/Linux/macOS)\n  • Features experimentales vs estables\n  • Diferentes niveles de logging\n  • Código de prueba en builds de desarrollo")

@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 importar "std/xhb"
 
 escribir("🏦 Probando parseador y serializador HomeBank XHB en Forja...\n")
@@ -29,4 +30,5 @@ coincidir (res_parse) {
         escribir("❌ Error parseando XHB: " + err.mensaje + "\n")
     }
 }
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("🏦 Probando parseador y serializador HomeBank XHB en Forja...\n\n✅ Documento XHB parseado correctamente!\n\n   Versión del archivo: 1.3\n\n   Nombre de la cuenta [0]: Cheque Account\n\n   Beneficiario [0]: Amazon\n\n   Operación [0] Monto: -42.5\n\n   Operación [0] Concepto: Weekly shop\n\n🚀 Serialización XHB exitosa con fidelidad byte a byte:\n\n<?xml version=\"1.0\"?>\n<homebank v=\"1.3\" d=\"050204\">\n<cur key=\"1\" flags=\"0\" iso=\"GBP\" name=\"Pound Sterling\" symb=\"£\" syprf=\"1\" dchar=\".\" gchar=\",\" frac=\"2\" rate=\"0\" mdate=\"0\"/>\n<account key=\"1\" pos=\"1\" type=\"1\" curr=\"1\" name=\"Cheque Account\" number=\"01548726554\" bankname=\"Amiga Universal Bank\" initial=\"76.21\" minimum=\"-30.48\" cheque1=\"8760951\"/>\n<pay key=\"1\" name=\"Amazon\"/>\n<cat key=\"1\" flags=\"1\" name=\"Food\"/>\n<tag key=\"1\" name=\"groceries\"/>\n<ope date=\"736968\" amount=\"-42.5\" account=\"1\" paymode=\"1\" payee=\"1\" category=\"1\" wording=\"Weekly shop\" tags=\"groceries\"/>\n</homebank>\n")

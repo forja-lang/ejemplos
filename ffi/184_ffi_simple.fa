@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Llamada a Función Externa (FFI)
 /// Conceptos: FFI, interfaz de función externa, interoperabilidad, C bindings
 /// Nivel: experto
@@ -76,4 +78,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== FFI (Foreign Function Interface) ===\n\nLas funciones externas permiten interactuar con el sistema.\n\n--- Llamadas FFI simuladas ---\n\n1. Obtener tiempo del sistema:\n  🕒 FFI: Obteniendo tiempo del sistema...\n   Tiempo: 42 ms\n\n2. Generar número aleatorio:\n  🎲 FFI: Generando número aleatorio (rand())...\n   Aleatorio: 3611\n\n3. Llamada a función simulada:\n  🔌 FFI: Llamando a 'calcular' con argumentos: [10,20,30]\n  ✅ FFI: Llamada completada\n   Resultado: 42\n\n4. Escritura por consola nativa:\n  🖥️ FFI: printf('Hola desde FFI!')\n\n--- Casos de uso comunes de FFI ---\n  • Llamar a la API del sistema operativo (Win32, POSIX)\n  • Usar bibliotecas gráficas (OpenGL, DirectX, Vulkan)\n  • Procesamiento numérico (BLAS, LAPACK)\n  • Audio y multimedia (OpenAL, FFmpeg)\n  • Criptografía (OpenSSL, libsodium)\n\n⚠️  FFI conlleva riesgos:\n  • Puede causar crashes si se usan argumentos incorrectos\n  • No hay garantías de seguridad de tipos\n  • Depende de bibliotecas específicas del sistema\n  • Puede no ser portable entre diferentes SO")

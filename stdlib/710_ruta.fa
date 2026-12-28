@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// std/ruta — manipulación de rutas de archivos
 /// Conceptos: rutas, extensiones, separadores, Resultado
 /// Nivel: básico
@@ -24,3 +26,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== RUTA ===\nseparador:      '\\'\nunir:           a/b\nnormalizar:     a/b/../c\nnombre_archivo: main.fa\nextension:      fa\nsin_extension:  src/app/main\ndir_padre:      src/app\nes_absoluta:    falso\nes_absoluta:    falso\nabsoluta:       C:/Users/gaucho/forja/main.fa")

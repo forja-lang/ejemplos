@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 /// Patrones de Búsqueda (Expresiones Regulares)
 /// Conceptos: regex, patrones de búsqueda, validación, extracción de texto
 /// Nivel: avanzado
@@ -175,4 +176,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== EXPRESIONES REGULARES (Simuladas) ===\n\n--- 1. Coincidencia de patrones ---\n  Buscando 'hola':\n    'hola' → verdadero\n    'hola mundo' → verdadero\n    'mundo hola' → verdadero\n    'adios' → falso\n\n--- 2. Extraer números de un texto ---\n  Texto: 'El precio es \$123 y el descuento 45%, código #A7B8C9'\n  Números encontrados: [123,45,7,8,9]\n\n--- 3. Validación de emails ---\n  ✅ 'user@email.com' → verdadero\n  ❌ 'invalido' → falso\n  ❌ 'sin.arroba.com' → falso\n  ✅ 'a@b.co' → verdadero\n  ❌ '@inicio.com' → falso\n\n--- 4. Validación de teléfonos ---\n  ✅ '+1234567890' → verdadero\n  ✅ '123-456-7890' → verdadero\n  ✅ '(555)123-4567' → verdadero\n  ❌ '12' → falso\n  ❌ '12345' → falso\n\n--- 5. Reemplazar patrones ---\n  Original:  'El gato y el perro y el ratón'\n  Reemplazo: 'El 🦁 y el 🐶 y el 🐭'\n\nLas expresiones regulares permiten:\n  • Buscar patrones complejos en texto\n  • Validar formatos (email, teléfono, código postal)\n  • Extraer y reemplazar información estructurada\n  • Analizar logs y archivos de texto")

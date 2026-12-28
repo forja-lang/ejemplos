@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// @test — tests unitarios escritos en Forja
 /// Conceptos: @test, asegurar, ejecución con `forja test`
 /// Nivel: básico
@@ -26,4 +28,5 @@ funcion prueba_par() {
     asegurar(es_par(4))
     asegurar(!es_par(7))
 }
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("")

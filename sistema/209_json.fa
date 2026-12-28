@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 importar "std/json"
 
 importar "std/archivo"
@@ -152,4 +154,5 @@ funcion prueba_json() {
 }
 
 prueba_json()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== Prueba de Módulo JSON ===\n\n--- 1. parsear ---\n  ✓ Objeto parseado:\n    nombre: Ana\n    edad: 30\n    activo: verdadero\n    salario: 45000.5\n  ✓ Array parseado:\n    [0] = 10\n    [1] = 20\n    [2] = 30\n    [3] = 40\n    [4] = 50\n  ✓ JSON anidado parseado:\n    Total personas: 2\n    Persona 0: Luis (25 anios)\n    Persona 1: Maria (35 anios)\n  ✓ Error esperado: key must be a string at line 1 column 2\n\n--- 2. serializar ---\n  ✓ Mapa stringificado: {\"activo\":false,\"edad\":28,\"nombre\":\"Carlos\",\"notas\":[85,90,78]}\n  ✓ Array stringificado: [1,2,\"tres\",true,null]\n  ✓ Número stringificado: 42\n  ✓ Texto stringificado: \"Hola Mundo\"\n  ✓ Booleano stringificado: true\n\n--- 3. leer_json / escribir_json ---\n  ✓ Archivo JSON escrito: _prueba_json.json\n  ✓ Archivo JSON leído:\n    aplicacion: Forja\n    version: 1\n    lenguajes[0]: Rust\n    lenguajes[1]: Forja\n\n=== Fin de prueba JSON ===")

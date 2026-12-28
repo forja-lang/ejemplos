@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 /// Patrón Command
 /// Conceptos: command, encapsulación, operaciones, deshacer, cola de comandos
 /// Nivel: avanzado
@@ -169,4 +170,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== PATRÓN COMMAND ===\n\nEncapsula operaciones como objetos con deshacer.\n\nValor inicial: 0\n\nEjecutando comandos:\n  ➕ Sumando 10\n  = Resultado: 10\n  ✖️ Multiplicando por 2\n  = Resultado: 12\n  ➕ Sumando 5\n  = Resultado: 17\n  ➖ Restando 3\n  = Resultado: 14\n\nDeshaciendo operaciones:\n  ↩️ Deshaciendo resta de 3\n  = Resultado tras deshacer: 17\n  ↩️ Deshaciendo suma de 5\n  = Resultado tras deshacer: 12\n  ↩️ Deshaciendo multiplicación por 2\n  = Resultado tras deshacer: 12\n\n  Historial (1 comandos):\n    01. Sumar\n\nEl patrón Command es útil para:\n  • Sistemas con operaciones deshacer/rehacer\n  • Colas de tareas y operaciones batch\n  • Menús y acciones de interfaz de usuario\n  • Transacciones y logging de operaciones")

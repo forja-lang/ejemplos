@@ -1,3 +1,4 @@
+fijar_tiempo(42)
 // 🎓 Lección 24: Bucle repetir avanzado
 // 'repetir' ejecuta un bloque N veces
 escribir("Tabla del 5:")
@@ -20,4 +21,5 @@ escribir("Línea punteada:")
 repetir (20) {
     escribir("-")
 }
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("Tabla del 5:\nSaludos:\n  Hola!\n  Hola!\n  Hola!\nLínea punteada:\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-")

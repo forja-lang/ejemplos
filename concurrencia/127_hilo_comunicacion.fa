@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Hilos comunicándose con canales
 /// Conceptos: hilo, canal, enviar, recibir, comunicación entre hilos
 /// Nivel: intermedio
@@ -24,4 +26,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tiempo fijo)
+asegurar_salida("=== Hilos comunicándose con canales ===\n\nMain: esperando mensaje del hilo...\n\n  🧵 Hilo: preparando mensaje...\n  🧵 Hilo: mensaje enviado!\nMain: mensaje recibido: \"Hola desde el hilo!\"\n\nLos canales son la forma principal de comunicación entre hilos.")
