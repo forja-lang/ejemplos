@@ -3,12 +3,15 @@
 /// Nivel: básico
 ///
 /// Ejecutar con: forja test ejemplos/stdlib/711_prueba.fa
-
-funcion sumar(a, b) {
+funcion sumar(a, b) -> Entero
+    asegura resultado == a + b, "suma correcta"
+{
     retornar a + b
 }
 
-funcion es_par(n) -> Booleano {
+funcion es_par(n) -> Booleano
+    asegura resultado == (n % 2 == 0), "paridad correcta"
+{
     retornar n % 2 == 0
 }
 
@@ -23,3 +26,4 @@ funcion prueba_par() {
     asegurar(es_par(4))
     asegurar(!es_par(7))
 }
+

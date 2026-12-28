@@ -8,7 +8,11 @@ importar "std/io"
 /// @param("base", "La base del rectángulo")
 /// @param("altura", "La altura del rectángulo")
 /// @retorna("El área calculada")
-funcion area_rectangulo(base, altura) {
+funcion area_rectangulo(base, altura) -> Entero
+    requiere base >= 0, "base no negativa"
+    requiere altura >= 0, "altura no negativa"
+    asegura resultado == base * altura, "área correcta"
+{
     retornar base * altura
 }
 
@@ -16,13 +20,17 @@ funcion area_rectangulo(base, altura) {
 /// @param("base", "La base del rectángulo")
 /// @param("altura", "La altura del rectángulo")
 /// @retorna("El perímetro calculado")
-funcion perimetro_rectangulo(base, altura) {
+funcion perimetro_rectangulo(base, altura) -> Entero
+    requiere base >= 0, "base no negativa"
+    requiere altura >= 0, "altura no negativa"
+    asegura resultado == 2 * (base + altura), "perímetro correcto"
+{
     retornar 2 * (base + altura)
 }
 
 /// @autor("Equipo Forja")
 /// @version("1.0.0")
-/// @test
+@test
 funcion prueba_area() {
     asegurar(area_rectangulo(5, 3) == 15)
     asegurar(area_rectangulo(0, 10) == 0)
@@ -30,7 +38,7 @@ funcion prueba_area() {
 
 /// @autor("Equipo Forja")
 /// @version("1.0.0")
-/// @test
+@test
 funcion prueba_perimetro() {
     asegurar(perimetro_rectangulo(5, 3) == 16)
     asegurar(perimetro_rectangulo(10, 10) == 40)

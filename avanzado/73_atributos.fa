@@ -1,4 +1,10 @@
 // Test de atributos/anotaciones @test
+funcion suma(a: Entero, b: Entero) -> Entero
+    asegura resultado == a + b, "suma correcta"
+{
+    retornar a + b
+}
+
 @test
 funcion prueba_suma() {
     asegurar(suma(2, 2) == 4)
