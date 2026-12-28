@@ -56,4 +56,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/91_rasgo_simple.out)
+asegurar_salida("=== Rasgo Simple ===\n\nLoro está volando...\nLoro aterrizó exitosamente\n\nBoeing 747 despegando...\nBoeing 747 aterrizó en pista 27")

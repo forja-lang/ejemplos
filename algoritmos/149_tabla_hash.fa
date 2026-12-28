@@ -134,4 +134,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/149_tabla_hash.out)
+asegurar_salida("=== Tabla Hash ===\n\nTabla Hash (6 elementos):\n  [0]: ∅\n  [1]: ∅\n  [2]: ∅\n  [3]: ∅\n  [4]: ∅\n  [5]: ∅\n  [6]: ∅\n  [7]: ∅\n\nBúsquedas:\n  nombre → nulo\n  edad → nulo\n  inexistente → nulo\n\nDespués de eliminar 'edad':\n  edad → nulo\nTabla Hash (6 elementos):\n  [0]: ∅\n  [1]: ∅\n  [2]: ∅\n  [3]: ∅\n  [4]: ∅\n  [5]: ∅\n  [6]: ∅\n  [7]: ∅\n\nTabla hash: inserciones y búsquedas O(1) promedio.")

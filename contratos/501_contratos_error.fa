@@ -22,4 +22,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/501_contratos_error.out)
+asegurar_salida("ERROR: contrato violado: precondición no se cumple: No dividir por cero")

@@ -31,3 +31,5 @@ implementa Iterador para IteradorLista {
 
 // Iterar sobre lista de números
 // Iterar sobre lista de textos
+// Contrato de salida esperada (tests/golden/99_rasgo_iterador.out)
+asegurar_salida("")

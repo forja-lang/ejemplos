@@ -126,4 +126,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/150_heap.out)
+asegurar_salida("=== Heap (Montículo / Cola de Prioridad) ===\n\nEncolando: 30, 10, 50, 20, 40, 60\n\n  Heap: [60,40,50,10,20,30]\n  Máximo: 60\n\nDesencolando (siempre el máximo):\n  60\n  50\n  40\n  30\n  20\n  10\n\nHeap Sort descendente:\n  Original: [15,3,8,22,1,19,7,12]\n  Ordenado: [22,19,15,12,8,7,3,1]\n\nEl heap garantiza que el máximo sea siempre accesible en O(1).")

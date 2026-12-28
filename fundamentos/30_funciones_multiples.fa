@@ -22,4 +22,5 @@ escribir("---")
 despedir("Ana")
 
 despedir("Pedro")
-
+// Contrato de salida esperada (tests/golden/30_funciones_multiples.out)
+asegurar_salida("Nombre: Ana\nEdad: 25\nCiudad: Buenos Aires\n---\nNombre: Pedro\nEdad: 30\nCiudad: Córdoba\n---\nChau Ana!\nChau Pedro!")

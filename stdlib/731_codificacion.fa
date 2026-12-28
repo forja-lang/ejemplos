@@ -38,3 +38,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/731_codificacion.out)
+asegurar_salida("=== CODIFICACIÓN ===\nbase64:    Rm9yamE=\nroundtrip: Forja\nhex:       466F726A61\nroundtrip: Forja\nurl:       hola%20mundo%20%26%20mas\nroundtrip: hola mundo & mas\nbase64 inválido: Texto base64 inválido")

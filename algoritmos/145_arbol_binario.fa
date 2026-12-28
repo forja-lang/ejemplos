@@ -111,4 +111,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/145_arbol_binario.out)
+asegurar_salida("=== Árbol Binario de Búsqueda ===\n\nInsertando: [50,30,70,20,40,60,80,35,65]\n\nEstructura del árbol:\n        80\n    70\n            65\n        60\n50\n        40\n            35\n    30\n        20\n\nRecorrido inorder (ordenado):\n  20\n  30\n  35\n  40\n  50\n  60\n  65\n  70\n  80\n\n¿Contiene 40? verdadero\n¿Contiene 99? falso\n\nBST mantiene los elementos ordenados: izquierdo < raíz < derecho.")

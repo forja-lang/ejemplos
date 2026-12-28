@@ -39,4 +39,5 @@ funcion dividir_seguro(a, b) -> Opcion<Entero> {
 escribir("10 / 2 = " + dividir_seguro(10, 2) + "")
 
 escribir("10 / 0 = " + dividir_seguro(10, 0) + "")
-
+// Contrato de salida esperada (tests/golden/83_option_simple.out)
+asegurar_salida("=== Opcion Simple ===\nÍndice del 30: <Opcion>\nÍndice del 99: <Opcion>\n10 / 2 = <Opcion>\n10 / 0 = <Opcion>")

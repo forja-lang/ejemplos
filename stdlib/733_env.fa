@@ -42,3 +42,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/733_env.out)
+asegurar_salida("=== ENV ===\nFORJA_EJEMPLO = hola\nexiste:         verdadero\nobtener_entero (con default): 42\nobtener_booleano (con default): falso\nFORJA_NUMERO + 1 = 8\nlista:          [uno,dos,tres]\nexpandir:       Hola Forja!\ninexistente:    Ninguno\nrequerir falla: Falta la variable de entorno: FORJA_QUE_NO_EXISTE_12345\ntras eliminar:  falso")

@@ -42,4 +42,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/97_rasgo_display.out)
+asegurar_salida("=== @derive(Mostrar) ===\n\nPersona: Persona { nombre: Ana, edad: 30 }\nProducto: Producto { nombre: Laptop, precio: 1200 }\n\nLos objetos se muestran automáticamente")

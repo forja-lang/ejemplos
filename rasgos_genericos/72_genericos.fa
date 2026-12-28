@@ -34,4 +34,5 @@ escribir(caja.obtener())
 variable caja_texto = nuevo Caja("mundo")
 
 escribir(caja_texto.obtener())
-
+// Contrato de salida esperada (tests/golden/72_genericos.out)
+asegurar_salida("42\nhola\n42\nmundo")

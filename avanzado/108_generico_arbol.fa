@@ -92,4 +92,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/108_generico_arbol.out)
+asegurar_salida("=== Árbol Binario Genérico ===\n\nÁrbol en orden:\n  20\n  30\n  40\n  50\n  60\n  70\n  80\n\nBuscar 40: verdadero\nBuscar 90: falso\nBuscar 20: verdadero")

@@ -1,4 +1,5 @@
 escribir("test")
 
 escribir_linea("test linea")
-
+// Contrato de salida esperada (tests/golden/test_basico.out)
+asegurar_salida("test\ntest linea")

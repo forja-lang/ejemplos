@@ -32,4 +32,5 @@ si (edad >= 18) {
 } sino {
     escribir("Es menor de edad")
 }
-
+// Contrato de salida esperada (tests/golden/18_anidados.out)
+asegurar_salida("Es un número mediano\nEs adulto mayor")

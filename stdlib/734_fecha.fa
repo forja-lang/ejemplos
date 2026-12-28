@@ -45,3 +45,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/734_fecha.out)
+asegurar_salida("=== FECHA ===\nformatear:      2024-02-29 12:34:56\nformato_corto:  29/02/2024\nformato_largo:  29 de febrero de 2024\niso:            2024-02-29T12:34:56\nes_bisiesto(2024): verdadero\nes_bisiesto(2023): falso\ndias_del_mes(2024, 2): 29\nes_fin_de_semana: falso\ncomponentes:    año=2024 mes=2 dia=29\nhora:           12:34\nsumar_dias(1):  2024-03-01\nsumar_horas(2): 14:34\ndiferencia_dias(ts, ts + 86400 * 7): 7\ninicio_del_dia: 00:00:00\nparsear:        1709210096\nmismo momento:  verdadero\ninválida:       No coincide")

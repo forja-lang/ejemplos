@@ -27,4 +27,5 @@ variable colores = ["rojo", "verde", "azul"]
 para (variable i = 0; i < 3; i = i + 1) {
     escribir("Color " + (i + 1) + ": " + colores[i])
 }
-
+// Contrato de salida esperada (tests/golden/23_for_avanzado.out)
+asegurar_salida("i = 0\ni = 1\ni = 2\ni = 3\ni = 4\n\nPar: 0\nPar: 2\nPar: 4\nPar: 6\nPar: 8\n\nDescenso: 5\nDescenso: 4\nDescenso: 3\nDescenso: 2\nDescenso: 1\n\nColor 1: rojo\nColor 2: verde\nColor 3: azul")

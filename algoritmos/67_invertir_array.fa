@@ -25,4 +25,5 @@ escribir(tercero)
 escribir(segundo)
 
 escribir(primero)
-
+// Contrato de salida esperada (tests/golden/67_invertir_array.out)
+asegurar_salida("Original: [1,2,3,4,5]\nInvertido:\n5\n4\n3\n2\n1")

@@ -81,4 +81,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/163_raiz_cuadrada.out)
+asegurar_salida("=== RAÍZ CUADRADA (NEWTON-RAPHSON) ===\n\n\nCalculando √4 ...\n  Convergió en 2 iteraciones\n  Newton-Raphson: √4 ≈ 2\n  Babilónico:     √4 ≈ 2\n  Verificación: 2² = 4\n\nCalculando √9 ...\n  Convergió en 3 iteraciones\n  Newton-Raphson: √9 ≈ 3\n  Babilónico:     √9 ≈ 3\n  Verificación: 3² = 9\n\nCalculando √16 ...\n  Convergió en 4 iteraciones\n  Newton-Raphson: √16 ≈ 4\n  Babilónico:     √16 ≈ 4\n  Verificación: 4² = 16\n\nCalculando √25 ...\n  Convergió en 4 iteraciones\n  Newton-Raphson: √25 ≈ 5\n  Babilónico:     √25 ≈ 5\n  Verificación: 5² = 25\n\nCalculando √2 ...\n  Convergió en 2 iteraciones\n  Newton-Raphson: √2 ≈ 1\n  Babilónico:     √2 ≈ 1\n  Verificación: 1² = 1\n\nCalculando √3 ...\n  Convergió en 100 iteraciones\n  Newton-Raphson: √3 ≈ 1\n  Babilónico:     √3 ≈ 1\n  Verificación: 1² = 1\n\nCalculando √10 ...\n  Convergió en 3 iteraciones\n  Newton-Raphson: √10 ≈ 3\n  Babilónico:     √10 ≈ 3\n  Verificación: 3² = 9\n\nEl método de Newton-Raphson tiene convergencia cuadrática:\n¡los dígitos correctos se duplican en cada iteración!")

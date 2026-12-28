@@ -119,4 +119,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/168_regresion_lineal.out)
+asegurar_salida("=== REGRESIÓN LINEAL SIMPLE ===\n\nMétodo de mínimos cuadrados: y = mx + b\n\nDatos de entrenamiento:\n  Horas de estudio → Calificación\n  1h → 52 puntos\n  2h → 55 puntos\n  3h → 58 puntos\n  4h → 65 puntos\n  5h → 70 puntos\n  6h → 73 puntos\n  7h → 78 puntos\n  8h → 82 puntos\n  9h → 88 puntos\n  10h → 92 puntos\n\nModelo entrenado:\n  Ecuación: y = 4x + 51\n  R² = 1\n\nPredicciones:\n  0h de estudio → calificación estimada: 51\n  2.5h de estudio → calificación estimada: 51\n  7.5h de estudio → calificación estimada: 51\n  11h de estudio → calificación estimada: 95\n  12h de estudio → calificación estimada: 99\n\nLa regresión lineal encuentra la recta que mejor se ajusta\na los datos minimizando la suma de errores al cuadrado.\nR² cercano a 1 indica un buen ajuste del modelo.")

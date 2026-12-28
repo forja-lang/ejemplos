@@ -119,4 +119,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/199_prestamos_completo.out)
+asegurar_salida("=== OWNERSHIP Y PRÉSTAMOS EN FORJA ===\n\n═══ 1. OWNERSHIP (PROPIEDAD) ═══\n\n  Array original: [1,2,3]\n  Después de mover a 'movido': [1,2,3]\n  ✔ El ownership se transfiere al asignar\n\n  datos: [10,20,30]\n  prestado: [10,20,30]\n  ✔ datos sigue siendo válido después del préstamo\n\n═══ 2. PRÉSTAMO INMUTABLE (&) ═══\n\n  Regla: muchos préstamos inmutables pueden coexistir\n\n  contador = 100\n  a = 100, b = 100, c = 100\n  ✔ Todos leen el mismo valor a la vez\n═══ 3. PRÉSTAMO MUTABLE (&mut) ═══\n\n  Regla: solo UN préstamo mutable a la vez\n\n  puntaje original = 50\n  ✔ (comentado) un segundo préstamo sería rechazado\n\n═══ 4. PARÁMETROS PRESTADOS ═══\n\n  lectura: texto prestado\n  antes: 10\n  modificado dentro: 11\n  después: 10\n\n═══ 5. LIBERACIÓN POR ÁMBITO ═══\n\n  dentro del bloque: [1,2]\n  fuera del bloque: [1,2]\n  ✔ valor vuelve a estar disponible\n\n═══ 6. ERRORES DETECTADOS ═══\n\n  • Usar una variable después de moverla\n  • Modificar mientras hay un préstamo inmutable activo\n  • Tener dos préstamos mutables a la vez\n  • Mover una variable que está prestada\n  El compilador los reporta antes de ejecutar.\n\nFin del recorrido: el compilador garantiza memoria segura\nsin recolector de basura y sin fugas.")

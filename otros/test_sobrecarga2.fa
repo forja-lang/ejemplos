@@ -1,4 +1,5 @@
 importar "std/matematica"
 
 escribir(mcd(12, 8))
-
+// Contrato de salida esperada (tests/golden/test_sobrecarga2.out)
+asegurar_salida("4")

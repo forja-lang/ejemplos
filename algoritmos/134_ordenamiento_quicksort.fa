@@ -46,4 +46,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/134_ordenamiento_quicksort.out)
+asegurar_salida("=== Quicksort ===\n\nOriginal: [38,27,43,3,9,82,10,55,1]\nOrdenado: [1,3,9,10,27,38,43,55,82]\n\nQuicksort usa dividir y conquistar con un pivote O(n log n) promedio.")

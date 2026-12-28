@@ -35,4 +35,5 @@ variable edad = 25
 escribir("Edad: " + edad)
 
 escribir("Texto + número: " + saludo + " " + edad)
-
+// Contrato de salida esperada (tests/golden/27_string_metodos.out)
+asegurar_salida("Texto: Programar en Forja\nLargo (conocido): 19\n¿a == b? falso\n¿a == c? verdadero\nHola, Ana!\nEdad: 25\nTexto + número: Hola 25")

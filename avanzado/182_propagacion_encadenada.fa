@@ -55,4 +55,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/182_propagacion_encadenada.out)
+asegurar_salida("=== Propagación encadenada con ? ===\nPromedio válido: 6\nError: Valor negativo: -1\nError: Valor negativo: -6")

@@ -75,4 +75,5 @@ funcion lineas(texto: Texto) -> Entero {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/192_metaprogramacion.out)
+asegurar_salida("=== METAPROGRAMACIÓN ===\n\nForja genera código Forja a partir de datos.\n\nCódigo generado:\nclase Persona {\n    nombre\n    edad\n    ciudad\n\n    constructor() {\n        self.nombre = nulo\n        self.edad = nulo\n        self.ciudad = nulo\n    }\n\n    funcion obtener_nombre() {\n        retornar self.nombre\n    }\n    funcion fijar_nombre(valor) {\n        self.nombre = valor\n    }\n    funcion obtener_edad() {\n        retornar self.edad\n    }\n    funcion fijar_edad(valor) {\n        self.edad = valor\n    }\n    funcion obtener_ciudad() {\n        retornar self.ciudad\n    }\n    funcion fijar_ciudad(valor) {\n        self.ciudad = valor\n    }\n}\n\nLíneas generadas: 30\nCaracteres: 549\n\nVentajas:\n  • Menos código repetitivo a mano\n  • El patrón se define una sola vez\n  • Fácil de auditar: el texto generado se puede imprimir")

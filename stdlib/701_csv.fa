@@ -44,3 +44,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/701_csv.out)
+asegurar_salida("=== CSV ===\nFilas: 3\n  nombre | edad\n  ana | 30\n  luis | 25\n  ana tiene 30\n  luis tiene 25\nGenerado:\nproducto,precio\npan,2\nleche,3\n\nid,nombre\n1,Ana\n2,Luis\n")

@@ -107,4 +107,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/141_lista_enlazada.out)
+asegurar_salida("=== Lista Simplemente Enlazada ===\n\nDespués de insertar:\n  Lista: [30,20,10,5,1]\n  ¿20 está en la lista? verdadero\n  ¿99 está en la lista? falso\n\nDespués de eliminar 20:\n  Lista: [30,10,5,1]\nDespués de eliminar 1:\n  Lista: [30,10,5]\n\nLa lista enlazada permite inserción y eliminación eficiente O(1) al inicio.")

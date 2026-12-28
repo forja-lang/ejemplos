@@ -16,4 +16,5 @@ para (variable i = 0; i < 3; i = i + 1) {
 repetir (3) {
     escribir("Esto se repite 3 veces")
 }
-
+// Contrato de salida esperada (tests/golden/06_bucles.out)
+asegurar_salida("Vuelta: 0\nVuelta: 1\nVuelta: 2\ni = 0\ni = 1\ni = 2\nEsto se repite 3 veces\nEsto se repite 3 veces\nEsto se repite 3 veces")

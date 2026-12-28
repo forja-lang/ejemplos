@@ -119,4 +119,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/178_adaptador.out)
+asegurar_salida("=== PATRÓN ADAPTER ===\n\nConvierte interfaces incompatibles mediante un adaptador.\n\n--- Adaptador de Temperatura ---\n  Temperatura actual: 36°C\n  Configurando a 25°C...\n  🌡️ Sistema legacy: temperatura ajustada a 77°F\n\n--- Adaptador de Longitud ---\n  Longitud: 30 cm\n\nEl patrón Adapter es útil para:\n  • Integrar APIs de terceros con interfaces diferentes\n  • Hacer compatible código legacy con sistemas modernos\n  • Unificar múltiples implementaciones bajo una interfaz común\n  • Migrar sistemas gradualmente sin romper el código existente")

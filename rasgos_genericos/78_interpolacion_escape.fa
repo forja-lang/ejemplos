@@ -29,4 +29,5 @@ escribir("Precio: $" + precio + "")
 escribir("IVA (21%): $" + impuesto + "")
 
 escribir("Total: $" + precio + impuesto + "")
-
+// Contrato de salida esperada (tests/golden/78_interpolacion_escape.out)
+asegurar_salida("La variable se escribe \${nombre} y vale Ana\nEl precio es \$100\nTotal: \$10050\nEn LaTeX se usa \${} para matemáticas, pero en Forja Ana se interpola\nPrecio: \$1500\nIVA (21%): \$315\nTotal: \$1500315")

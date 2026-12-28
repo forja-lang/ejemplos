@@ -25,4 +25,5 @@ para (variable i = 1; i <= 15; i = i + 1) {
         escribir("" + i)
     }
 }
-
+// Contrato de salida esperada (tests/golden/21_modulo.out)
+asegurar_salida("Par: 10\nImpar: 11\nPar: 12\nImpar: 13\nPar: 14\nImpar: 15\n\nDivisibles por 3:\n3\n6\n9\n12\n15")

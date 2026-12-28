@@ -52,4 +52,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/121_derive_mostrar.out)
+asegurar_salida("=== @derive(Mostrar) ===\n\nProducto: Producto { nombre: Laptop Gamer, precio: 1500, stock: 10 }\nUsuario: Usuario { id: 42, nombre: Ana García, email: ana@example.com }\nNivel bajo: <Nivel>\nNivel crítico: <Nivel>\n\n@derive(Mostrar) muestra el contenido completo del objeto.")

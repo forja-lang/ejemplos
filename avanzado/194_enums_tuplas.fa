@@ -31,4 +31,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/194_enums_tuplas.out)
+asegurar_salida("=== Enums con datos y tuplas ===\nRGB(255,128,0)\n#00ff00\nlongitud=3\nt[0]=10 t[1]=veinte t[2]=30\nx=2 y=1\np=7 q=8")

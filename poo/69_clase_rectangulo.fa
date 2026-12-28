@@ -14,4 +14,5 @@ variable r1 = nuevo Rectangulo()
 escribir(r1.ancho)
 
 escribir(r1.alto)
-
+// Contrato de salida esperada (tests/golden/69_clase_rectangulo.out)
+asegurar_salida("1\n1")

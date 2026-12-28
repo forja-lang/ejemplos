@@ -123,4 +123,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/165_numeros_complejos.out)
+asegurar_salida("=== NÚMEROS COMPLEJOS ===\n\n  a = 3 + 4i\n  b = 1 - 2i\n\n  a + b = 4 + 2i\n  a - b = 2 + 6i\n  a × b = 11 - 2i\n  a ÷ b = -1 + 2i\n\n  |a| = 5\n  |b| = 2\n  Conjugado de a = 3 - 4i\n  Conjugado de b = 1 + 2i\n\nPropiedades importantes:\n  • Un número complejo es z = a + bi, donde i² = -1\n  • El conjugado cambia el signo de la parte imaginaria\n  • El módulo es la distancia al origen: √(a² + b²)")

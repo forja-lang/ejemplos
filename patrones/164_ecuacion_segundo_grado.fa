@@ -95,4 +95,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/164_ecuacion_segundo_grado.out)
+asegurar_salida("=== ECUACIÓN DE SEGUNDO GRADO ===\n\nResuelve ax² + bx + c = 0\n\n  Ecuación: 1x² + -5x + 6 = 0\n  Discriminante (Δ) = 1\n  ✅ Dos raíces reales:\n    x₁ = 3\n    x₂ = 2\n\n  Ecuación: 1x² + 2x + 1 = 0\n  Discriminante (Δ) = 0\n  ✅ Una raíz real (doble):\n    x = -1\n\n  Ecuación: 1x² + 0x + -4 = 0\n  Discriminante (Δ) = 16\n  ✅ Dos raíces reales:\n    x₁ = 2\n    x₂ = -2\n\n  Ecuación: 2x² + 4x + 2 = 0\n  Discriminante (Δ) = 0\n  ✅ Una raíz real (doble):\n    x = -1\n\n  Ecuación: 1x² + 1x + 1 = 0\n  Discriminante (Δ) = -3\n  ✅ Dos raíces complejas:\n    x₁ = 0 + 0i\n    x₂ = 0 - 0i\n\n  Ecuación lineal: x = -2\n\n  ✗ Ecuación sin solución (5 = 0 es falso).\n\n  ∞ Solución: Todos los números son solución.\n")

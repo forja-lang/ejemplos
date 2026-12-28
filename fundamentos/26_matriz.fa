@@ -17,4 +17,5 @@ escribir(fila1[0])
 escribir(fila2[1])
 
 escribir(fila3[2])
-
+// Contrato de salida esperada (tests/golden/26_matriz.out)
+asegurar_salida("[1,2,3]\n[4,5,6]\n[7,8,9]\n1\n5\n9")

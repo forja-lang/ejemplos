@@ -10,4 +10,5 @@ escribir(arr[2])
 escribir(arr[3])
 
 escribir(arr[4])
-
+// Contrato de salida esperada (tests/golden/68_promedio_array.out)
+asegurar_salida("10\n20\n30\n40\n50")

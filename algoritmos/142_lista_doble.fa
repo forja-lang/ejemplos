@@ -94,4 +94,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/142_lista_doble.out)
+asegurar_salida("=== Lista Doblemente Enlazada ===\n\nContenido:\n  Adelante: [1,5,10,20,30]\n  Atrás:    [30,20,10,5,1]\n\nTamaño: 5\nLa lista doble permite recorrer en ambas direcciones.")

@@ -55,3 +55,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/740_datos.out)
+asegurar_salida("=== DATOS ===\nfilas: 2\n  1: comprar pan (0)\n  2: estudiar (1)\ntransacción confirmada\ntotal tras transacción: 3\nrevirtió: verdadero\ntotal tras rollback: 3\nexiste tareas: verdadero")

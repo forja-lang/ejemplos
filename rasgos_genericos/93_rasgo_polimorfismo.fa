@@ -60,4 +60,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/93_rasgo_polimorfismo.out)
+asegurar_salida("=== Polimorfismo con Rasgos ===\n\nRex dice: ¡Guau guau!\nMishi dice: ¡Miau!\nLola dice: ¡Muuuu!\n\nTodos implementan el rasgo Sonido")

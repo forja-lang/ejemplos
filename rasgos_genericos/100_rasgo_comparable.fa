@@ -113,4 +113,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/100_rasgo_comparable.out)
+asegurar_salida("=== Rasgo Comparable ===\n\nPersonas ordenadas por edad:\n  Juan (25)\n  Ana (30)\n  Pedro (35)\n\nProductos ordenados por precio:\n  Mouse (\$25)\n  Monitor (\$300)\n  Laptop (\$1200)")

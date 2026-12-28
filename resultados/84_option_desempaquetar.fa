@@ -41,4 +41,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/84_option_desempaquetar.out)
+asegurar_salida("=== Desempaquetar Opcion ===\nEncontrado en índice: 2\nEl 99 no está en la lista")

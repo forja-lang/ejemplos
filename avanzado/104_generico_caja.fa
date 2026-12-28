@@ -45,4 +45,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/104_generico_caja.out)
+asegurar_salida("=== Caja<T> con Métodos ===\n\nValor inicial: 42\nDespués de establecer(100): 100\n\nTexto inicial: Hola\nDespués de establecer(\"Mundo\"): Mundo\n\nBooleano: verdadero\nArray: [1,2,3]")

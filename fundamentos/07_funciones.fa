@@ -15,4 +15,5 @@ saludar("Pedro")
 despedir("Ana")
 
 despedir("Pedro")
-
+// Contrato de salida esperada (tests/golden/07_funciones.out)
+asegurar_salida("Hola, Ana!\nHola, Pedro!\nChao Ana\nChao Pedro")

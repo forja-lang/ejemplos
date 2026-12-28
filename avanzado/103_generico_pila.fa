@@ -62,4 +62,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/103_generico_pila.out)
+asegurar_salida("=== Pila Genérica <T> ===\n\nCima: <Opcion>\nDesapilar: <Opcion>\nDesapilar: <Opcion>\n¿Vacía? falso\n\nElemento: <Opcion>\nElemento: <Opcion>\nElemento: <Opcion>")

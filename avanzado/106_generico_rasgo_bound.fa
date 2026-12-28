@@ -68,4 +68,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/106_generico_rasgo_bound.out)
+asegurar_salida("=== Genéricos con Rasgo Bounds ===\n\nPersonas:\nPersona: Ana (30)\nPersona: Juan (25)\n\nProductos:\nProducto: Laptop - \$1200\nProducto: Mouse - \$25")

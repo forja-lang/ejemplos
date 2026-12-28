@@ -42,3 +42,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/736_perfilado.out)
+asegurar_salida("=== PERFILADO ===\ntrabajo: trabajo (1 iteraciones)\nresultado: 49995000\nbloque: bloque (3 iteraciones)\nreportes: 1")

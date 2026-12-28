@@ -55,3 +55,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/721_azucar_sintactica.out)
+asegurar_salida("=== AZÚCAR SINTÁCTICA ===\nacceso = permitido\na = 10, b = 20\nintercambio: x = 2, y = 1\nhost   = localhost\npuerto = 8080\npersona = Ana (25)\npersona = Luis (30)")

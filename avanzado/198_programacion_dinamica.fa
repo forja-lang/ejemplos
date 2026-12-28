@@ -149,4 +149,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/198_programacion_dinamica.out)
+asegurar_salida("=== PROGRAMACIÓN DINÁMICA ===\n\n--- Fibonacci: Comparación de enfoques ---\n  Fib(10) - Tabulación (bottom-up): 55\n  Fib(10) - Optimizado (O(1) memoria): 55\n\n  Comparación de complejidad:\n    Tabulación:  O(n) tiempo, O(n) memoria\n    Optimizado:  O(n) tiempo, O(1) memoria\n\n--- Problema de la Mochila (0/1 Knapsack) ---\n  Items: (peso, valor)\n    1: (2, 3)\n    2: (3, 4)\n    3: (4, 5)\n    4: (5, 6)\n  Capacidad: 8\n  Valor máximo: 10\n\nLa programación dinámica es útil para:\n  • Problemas con subestructura óptima\n  • Problemas con subproblemas superpuestos\n  • Optimización combinatoria\n  • La clave: almacenar resultados para reutilizarlos")

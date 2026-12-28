@@ -109,4 +109,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/172_factory.out)
+asegurar_salida("=== PATRÓN FACTORY ===\n\nEncapsula la creación de objetos en una fábrica.\n\nCreando vehículos desde la fábrica:\n  Auto: 4 ruedas, 5 pasajeros\n  Moto: 2 ruedas, 2 pasajeros\n  Camión: 6 ruedas, 3 pasajeros\n  Bicicleta: 2 ruedas, 1 pasajeros\n\nCreando por tipo (usando método genérico):\n  auto: Auto: 4 ruedas, 5 pasajeros\n  moto: Moto: 2 ruedas, 2 pasajeros\n  camion: Camión: 6 ruedas, 3 pasajeros\n  bici: Bicicleta: 2 ruedas, 1 pasajeros\n  Tipo de vehículo desconocido: avion\n\nVentajas del Factory:\n  • El código cliente no necesita conocer las clases concretas\n  • Centraliza la lógica de creación\n  • Facilita añadir nuevos tipos")

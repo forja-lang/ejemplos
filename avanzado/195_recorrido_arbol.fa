@@ -170,4 +170,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/195_recorrido_arbol.out)
+asegurar_salida("=== RECORRIDO DE ÁRBOL BINARIO ===\n\nDFS (profundidad) y BFS (amplitud).\n\nInsertando: [10,5,15,3,7,12,18,1,4,6,8]\n\nÁrbol creado con 11 nodos.\nAltura del árbol: 4\n\nDFS - Recorridos en profundidad:\n  Preorden  (raíz → izq → der): \n  10 \n  5 \n  3 \n  1 \n  4 \n  7 \n  6 \n  8 \n  15 \n  12 \n  18 \n\n  Inorden   (izq → raíz → der): \n  1 \n  3 \n  4 \n  5 \n  6 \n  7 \n  8 \n  10 \n  12 \n  15 \n  18 \n\n  (Inorden en un BST da valores ordenados)\n  Postorden (izq → der → raíz): \n  1 \n  4 \n  3 \n  6 \n  8 \n  7 \n  5 \n  12 \n  18 \n  15 \n  10 \n\n\nBFS - Recorrido por niveles:\n  BFS (amplitud): \n  10 \n  5 \n  15 \n  3 \n  7 \n  12 \n  18 \n  1 \n  4 \n  6 \n  8 \n\n\nComparación DFS vs BFS:\n  • DFS usa pila (recursión) - profundiza primero\n  • BFS usa cola - explora por niveles\n  • DFS: mejor para árboles profundos\n  • BFS: encuentra el camino más corto")

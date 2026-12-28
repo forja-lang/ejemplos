@@ -15,4 +15,5 @@ variable p = nuevo Persona()
 escribir(p.nombre)
 
 escribir(p.edad)
-
+// Contrato de salida esperada (tests/golden/10_clases.out)
+asegurar_salida("Ana\n25")

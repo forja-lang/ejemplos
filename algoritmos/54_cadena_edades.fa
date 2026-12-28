@@ -33,4 +33,5 @@ clasificarEdad(25)
 clasificarEdad(45)
 
 clasificarEdad(70)
-
+// Contrato de salida esperada (tests/golden/54_cadena_edades.out)
+asegurar_salida("Edad: 8\nCategoría: Niño\nEdad: 15\nCategoría: Adolescente\nEdad: 25\nCategoría: Joven\nEdad: 45\nCategoría: Adulto\nEdad: 70\nCategoría: Adulto mayor")

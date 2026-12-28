@@ -20,4 +20,5 @@ si (nota >= 90) {
         escribir("Seguí estudiando!")
     }
 }
-
+// Contrato de salida esperada (tests/golden/05_condicionales.out)
+asegurar_salida("Sos mayor de edad\nBuen trabajo!")

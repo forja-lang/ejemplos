@@ -34,3 +34,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/714_limitador.out)
+asegurar_salida("=== LIMITADOR ===\nintento 1: verdadero (restantes 2)\nintento 2: verdadero (restantes 1)\nintento 3: verdadero (restantes 0)\nintento 4: falso (restantes 0)\nintento 5: falso (restantes 0)\nespera_ms en (0, 60000] = verdadero\ntras reiniciar: verdadero\notra clave:     verdadero\nclaves limpiadas = 0")

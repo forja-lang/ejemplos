@@ -114,4 +114,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/600_match_completo.out)
+asegurar_salida("═══ Tests de Pattern Matching ═══\n\n\nTest: Estado\n  Usuario activo\n  Usuario inactivo\n  Usuario suspendido\nTest: ResultadoPago\n  Pago exitoso: \$500\n  Pago fallido: Saldo insuficiente\n  Pago pendiente\nTest: Dibujo anidado\n  Circulo de radio 10\n  Figura RGB(255,0,0)\nTest: Ignorar\n  es_par(4): verdadero\n  es_par(7): falso\nTest: Variable en patron\n  El valor es: 42\n\n\nTodos los tests pasaron ✅")

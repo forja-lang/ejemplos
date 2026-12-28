@@ -23,3 +23,5 @@ implementa Comparador para Numero {
 }
 
 // Caja genérica
+// Contrato de salida esperada (tests/golden/96_rasgo_generico.out)
+asegurar_salida("")

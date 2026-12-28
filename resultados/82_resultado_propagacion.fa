@@ -42,4 +42,5 @@ escribir("Con propagación (válido): " + calcular_con_propagacion(100, 2, 5) + 
 escribir("Cadena válida: " + procesar_valores(50, 2, 3) + "")
 
 escribir("Cadena con error: " + procesar_valores(50, 0, 3) + "")
-
+// Contrato de salida esperada (tests/golden/82_resultado_propagacion.out)
+asegurar_salida("=== Propagación con ? ===\nCon propagación (válido): <Resultado>\nCadena válida: <Resultado>\nCadena con error: <Resultado>")

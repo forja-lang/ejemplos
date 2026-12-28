@@ -20,4 +20,5 @@ escribir(c1.titulo)
 escribir(c2.titulo)
 
 escribir(c3.titulo)
-
+// Contrato de salida esperada (tests/golden/33_array_objetos.out)
+asegurar_salida("Desconocido\nDesconocido\nDesconocido")

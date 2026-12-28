@@ -25,4 +25,5 @@ para (variable i = 1; i <= 5; i = i + 1) {
     tri = tri + i
     escribir("  T" + i + " = " + tri)
 }
-
+// Contrato de salida esperada (tests/golden/58_secuencias.out)
+asegurar_salida("Cuadrados:\n  1² = 1\n  2² = 4\n  3² = 9\n  4² = 16\n  5² = 25\nPotencias de 2:\n  2^1 = 2\n  2^2 = 4\n  2^3 = 8\n  2^4 = 16\n  2^5 = 32\nNúmeros triangulares:\n  T1 = 1\n  T2 = 3\n  T3 = 6\n  T4 = 10\n  T5 = 15")

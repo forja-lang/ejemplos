@@ -34,3 +34,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/703_url.out)
+asegurar_salida("=== URL ===\nesquema = https\nhost    = api.ejemplo.com\npuerto  = 8080\nruta    = /a/b\nquery   = x=1\na = 1\nb = hola mundo\ncodificar('a b')        = a+b\ndecodificar('a%20b')    = a b\nconstruir               = https://ejemplo.com:443/a?x=1")

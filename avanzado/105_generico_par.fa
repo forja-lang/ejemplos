@@ -47,4 +47,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/105_generico_par.out)
+asegurar_salida("=== Par<T, U> ===\n\nPar(1, \"uno\"):\n  Primero: 1\n  Segundo: uno\n\nPar(\"activo\", verdadero):\n  Primero: activo\n  Segundo: verdadero\n\nIntercambiado:\n  Primero (era segundo): uno\n  Segundo (era primero): 1\n\nPar funciona con cualquier combinación de tipos T y U")

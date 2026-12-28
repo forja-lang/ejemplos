@@ -30,4 +30,5 @@ mientras (i < e) {
 }
 
 escribir("" + b + " ^ " + e + " = " + r)
-
+// Contrato de salida esperada (tests/golden/46_potencia.out)
+asegurar_salida("2 ^ 3 = 8\n5 ^ 4 = 625")

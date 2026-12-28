@@ -10,4 +10,5 @@ calcularAnioNacimiento(25, 2026)
 calcularAnioNacimiento(30, 2026)
 
 calcularAnioNacimiento(10, 2026)
-
+// Contrato de salida esperada (tests/golden/62_calcular_edad.out)
+asegurar_salida("Si tenés 25 años en 2026\nNaciste en el año 2001\nSi tenés 30 años en 2026\nNaciste en el año 1996\nSi tenés 10 años en 2026\nNaciste en el año 2016")

@@ -26,4 +26,5 @@ para (variable i = 1; i < 20; i = i + 2) {
 }
 
 escribir("Suma de impares del 1 al 19: " + sumaImpares)
-
+// Contrato de salida esperada (tests/golden/57_sumatoria.out)
+asegurar_salida("Suma del 1 al 100: 5050\nSuma de pares del 1 al 20: 110\nSuma de impares del 1 al 19: 100")

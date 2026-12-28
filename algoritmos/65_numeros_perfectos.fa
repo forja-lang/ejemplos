@@ -23,4 +23,5 @@ si (suma == n) {
 } sino {
     escribir("" + n + " no es perfecto")
 }
-
+// Contrato de salida esperada (tests/golden/65_numeros_perfectos.out)
+asegurar_salida("Divisores de 6:\n1\n2\n3\nSuma: 6\n6 es perfecto!")

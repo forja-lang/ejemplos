@@ -8,4 +8,5 @@ variable r: Exacto = a - b
 escribir("1.0 - 0.9 =")
 
 escribir(r)
-
+// Contrato de salida esperada (tests/golden/400_exacto_minimal.out)
+asegurar_salida("1.0 - 0.9 =\n0.1")

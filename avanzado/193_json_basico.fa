@@ -226,4 +226,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/193_json_basico.out)
+asegurar_salida("=== PROCESAMIENTO JSON ===\n\nJSON original:\n  {\"nombre\": \"Ana\", \"edad\": 30, \"activo\": true, \"hobbies\": [\"leer\", \"correr\", \"codificar\"]}\n\nResultado del parseo:\n  [0]: nombre:Ana\n  [1]: edad:30\n  [2]: activo:\n  [3]: rue, :\n  [4]: obbies:[leer,correr,codificar]\n\n--- Construcción manual de JSON-like ---\n  Estructura de persona:\n    nombre:Juan\n    edad:25\n    email:juan@email.com\n    habilidades:[Python,Forja,Rust]\n\nJSON es el formato de intercambio de datos más usado en la web.\nForja puede procesar JSON usando mapas y procesamiento de texto.")

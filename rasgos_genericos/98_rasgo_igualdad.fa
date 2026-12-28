@@ -61,4 +61,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/98_rasgo_igualdad.out)
+asegurar_salida("=== @derive(Igual) ===\n\np1 = (3, 4)\np2 = (3, 4)\np3 = (5, 6)\n¿p1 == p2? verdadero\n¿p1 == p3? falso\n\nColores:\nc1: ColorRGB { r: 255, g: 0, b: 0 }\nc2: ColorRGB { r: 255, g: 0, b: 0 }\n¿c1 == c2? verdadero")

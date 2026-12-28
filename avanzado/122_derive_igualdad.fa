@@ -54,4 +54,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/122_derive_igualdad.out)
+asegurar_salida("=== @derive(Igual) ===\n\nfalso\nfalso\nverdadero\n\nComparando monedas:\nfalso\nfalso\n\nCon @derive(Igual) se comparan TODOS los campos automáticamente.")

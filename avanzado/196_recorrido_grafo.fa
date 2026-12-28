@@ -178,4 +178,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/196_recorrido_grafo.out)
+asegurar_salida("=== RECORRIDO DE GRAFOS (DFS y BFS) ===\n\nGrafo (8 nodos):\n  0 → [\n]\n  1 → [\n]\n  2 → [\n]\n  3 → [\n]\n  4 → [\n]\n  5 → [\n]\n  6 → [\n]\n  7 → [\n]\n\nDFS desde nodo 0: \n0 \n\n\nBFS desde nodo 0: \n0 \n\n\n--- Verificación de caminos ---\n  ¿Camino de 0 a 7? falso\n  ¿Camino de 0 a 3? falso\n  ¿Camino de 1 a 6? falso\n  ¿Camino de 0 a 99? falso\n\nComparación:\n  • DFS (profundidad): usa pila, va hasta el fondo, retrocede\n  • BFS (amplitud): usa cola, explora por niveles\n  • BFS encuentra el camino más corto en grafos no ponderados\n  • DFS usa menos memoria que BFS en grafos densos")

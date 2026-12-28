@@ -71,4 +71,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/109_generico_opcion.out)
+asegurar_salida("=== MiOpcion<T> Manual ===\n\nMiOpcion con 42:\n  ¿Es algo? verdadero\n  ¿Es Ninguno? falso\n  Valor: 42\n\nMiOpcion con \"Hola\":\n  Valor: Hola\n\nMiOpcion vacío:\n  ¿Es algo? falso\n  ¿Es Ninguno? verdadero")

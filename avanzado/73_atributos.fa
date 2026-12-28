@@ -13,4 +13,5 @@ funcion prueba_suma() {
 funcion main() {
     escribir("Atributos funcionan correctamente!")
 }
-
+// Contrato de salida esperada (tests/golden/73_atributos.out)
+asegurar_salida("")

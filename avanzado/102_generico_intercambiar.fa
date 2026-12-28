@@ -28,4 +28,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/102_generico_intercambiar.out)
+asegurar_salida("=== Intercambiar Genérico ===\n\nintercambiar(42, \"Hola\") → (Hola, 42)\nintercambiar(\"Activo\") → (falso, Activo)\nintercambiar(3.14, 100) → (100, 3.14)\nDoble intercambio: (20, 10)\n\nLos tipos T y U pueden ser diferentes entre sí")

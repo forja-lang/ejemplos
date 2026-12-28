@@ -59,4 +59,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/89_resultado_personalizado.out)
+asegurar_salida("=== Error Personalizado ===\n\nOperación 01: Error: división por cero\nOperación 11: ✅ 5\nOperación 21: ✅ 3\nOperación 31: Error: raíz cuadrada de número negativo")

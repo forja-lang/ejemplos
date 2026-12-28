@@ -51,3 +51,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/707_sqlite.out)
+asegurar_salida("=== SQLITE (en memoria) ===\nFilas: 3\n  1: Ana (30)\n  2: Luis (25)\n  3: Eva (41)\nMayor de 30: Eva\nTablas: [usuarios]")

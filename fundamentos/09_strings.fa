@@ -38,4 +38,5 @@ variable texto2 = "hola"
 variable sonIguales = texto1 == texto2
 
 escribir("¿Son iguales? " + sonIguales)
-
+// Contrato de salida esperada (tests/golden/09_strings.out)
+asegurar_salida("Hola, Forja!\nHola Ana!\nMe llamo Ana y tengo 25 años\nLetra a letra:\n  Carácter en posición 0\n  Carácter en posición 1\n  Carácter en posición 2\n  Carácter en posición 3\n  Carácter en posición 4\n¿Son iguales? falso")

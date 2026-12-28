@@ -42,3 +42,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/705_binario.out)
+asegurar_salida("=== BINARIO ===\nBytes:      5 (tamaño esperado 5)\nHex:        4164000000\nDesempaquetado: [65,100]\nRoundtrip hex: verdadero\nbe i=1: 00000001\nle i=1: 01000000")

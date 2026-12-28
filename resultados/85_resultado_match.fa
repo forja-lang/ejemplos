@@ -44,4 +44,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/85_resultado_match.out)
+asegurar_salida("=== Match sobre Resultado ===\n10 / 2:\n  ✅ Resultado: 5\n10 / 0:\n  ❌ Error: No se puede dividir por cero\n100 / 3:\n  ✅ Resultado: 33\n7 / 0:\n  ❌ Error: No se puede dividir por cero\n20/4 = 5, duplicado = 10")

@@ -173,4 +173,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/179_estado.out)
+asegurar_salida("=== PATRÓN STATE CON ENUM ===\n\nEl comportamiento cambia según el estado interno.\n\n--- Semáforo ---\n  🛑 ¡ALTO! Los vehículos deben detenerse.\n  🚦 Cambiando de 🔴 Rojo → 🟢 Verde\n  ✅ ¡AVANCE! Los vehículos pueden circular.\n  🚦 Cambiando de 🟢 Verde → 🟡 Amarillo\n  ⚠️ PRECAUCIÓN! Prepararse para detenerse.\n  🚦 Cambiando de 🟡 Amarillo → 🔴 Rojo\n  🛑 ¡ALTO! Los vehículos deben detenerse.\n\n--- Reproductor de Música ---\n  Estado: ⏹️ Detenido\n\n  🎵 Reproduciendo 'Bohemian Rhapsody'\n  Estado: ▶️ Reproduciendo\n  Canción: 'Bohemian Rhapsody'\n\n  ⏸️ Reproducción pausada\n  Estado: ⏸️ Pausado\n  Canción: 'Bohemian Rhapsody'\n\n  ▶️ Reanudando 'Bohemian Rhapsody'\n  Estado: ▶️ Reproduciendo\n  Canción: 'Bohemian Rhapsody'\n\n  ⏹️ Reproducción detenida\n  Estado: ⏹️ Detenido\n  Canción: 'Bohemian Rhapsody'\n\nEl patrón State organiza el comportamiento específico\nde cada estado sin usar condicionales complejos.")

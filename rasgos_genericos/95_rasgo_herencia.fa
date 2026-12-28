@@ -77,4 +77,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/95_rasgo_herencia.out)
+asegurar_salida("=== Herencia de Rasgos ===\n\nFirulais: ¡Guau!\nFirulais juega con la pelota\nFirulais: Zzz...\n\nBigotes: ¡Miau!\nBigotes juega con un ovillo\nBigotes: ronronea durmiendo")

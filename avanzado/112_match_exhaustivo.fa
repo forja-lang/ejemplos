@@ -62,4 +62,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/112_match_exhaustivo.out)
+asegurar_salida("=== Exhaustividad en Match ===\n\nEl compilador verifica que TODAS las variantes estén cubiertas.\n\nEstados:\n  🟢 Usuario activo\n  ⚪ Usuario inactivo\n  🟡 Usuario suspendido\n  🔴 Usuario baneado\n\nPagos:\n  ✅ Pago exitoso\n  ❌ Fondos insuficientes\n  ❌ Tarjeta vencida\n  ❌ Rechazada: Bloqueo por seguridad")

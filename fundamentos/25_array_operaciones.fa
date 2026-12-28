@@ -13,4 +13,5 @@ escribir(numeros[2])
 escribir(numeros[3])
 
 escribir(numeros[4])
-
+// Contrato de salida esperada (tests/golden/25_array_operaciones.out)
+asegurar_salida("Array: [1,2,3,4,5]\n1\n2\n3\n4\n5")

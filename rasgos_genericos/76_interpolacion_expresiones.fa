@@ -38,4 +38,5 @@ escribir("El cuadrado de " + a + " es " + cuadrado(a) + "")
 escribir("El doble de " + b + " es " + doble(b) + "")
 
 escribir("Cuadrado de la suma: " + cuadrado(a + b) + "")
-
+// Contrato de salida esperada (tests/golden/76_interpolacion_expresiones.out)
+asegurar_salida("La suma de 10 y 5 es 105\nnulo\nLa multiplicación es 50\nLa división es 2\nverdadero\nfalso\nEl cuadrado de 10 es 100\nEl doble de 5 es 10\nCuadrado de la suma: 225")

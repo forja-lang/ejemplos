@@ -97,4 +97,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/182_prestamos.out)
+asegurar_salida("=== REFERENCIAS Y PRÉSTAMOS ===\n\nLas referencias permiten acceder a datos sin tomar ownership.\n\n=== INVENTARIO ===\n  Producto: Laptop\n    Precio: \$1200\n    Stock: 5 unidades\n  Producto: Mouse\n    Precio: \$25\n    Stock: 50 unidades\n  Producto: Teclado\n    Precio: \$80\n    Stock: 30 unidades\n\nValor total del inventario: \$9650\n\n--- Préstamo mutable (podemos modificar) ---\n  Aplicando descuento del 10%...\n\n--- Inventario después del descuento ---\n=== INVENTARIO ===\n  Producto: Laptop\n    Precio: \$1080\n    Stock: 5 unidades\n  Producto: Mouse\n    Precio: \$23\n    Stock: 50 unidades\n  Producto: Teclado\n    Precio: \$72\n    Stock: 30 unidades\n\nNuevo valor total: \$8710\n\nConceptos clave:\n  • & (préstamo): acceso temporal sin transferir ownership\n  • Múltiples préstamos de solo lectura son posibles\n  • El prestador original mantiene el ownership\n  • Evita copias innecesarias de datos grandes")

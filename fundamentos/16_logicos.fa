@@ -29,4 +29,5 @@ variable tienePermiso = verdadero
 si (edad >= 18 && tienePermiso) {
     escribir("Puede ingresar")
 }
-
+// Contrato de salida esperada (tests/golden/16_logicos.out)
+asegurar_salida("Ambos son positivos\nAl menos uno es positivo\nEstá inactivo\nPuede ingresar")

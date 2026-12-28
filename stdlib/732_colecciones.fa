@@ -53,3 +53,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/732_colecciones.out)
+asegurar_salida("=== COLECCIONES ===\noriginal:    [5,3,8,1,9,2,7,4,6]\nordenar:     [1,2,3,4,5,6,7,8,9]\ninvertir:    [6,4,7,2,9,1,8,3,5]\nunico:       [1,2,3]\nsegmento:    [8,1,9]\ntomar(3):    [5,3,8]\nsaltar(6):   [7,4,6]\ntrocear(2):  [[5,3],[8,1],[9,2],[7,4],[6]]\nrango:       [0,2,4,6,8]\naplanar:     [1,2,3,4,5]\nnombres:     [Ana,Luis,Eva,Tom]\nmayores:     [Ana,Eva,Tom]\nordenar_por: [Luis,Eva,Ana,Tom]\nCórdoba:     2 personas\nCórdoba:     2\nparticionar: 3 mayores, 1 menores\nsuma:        45\nalguno > 8:  verdadero\ntodos > 0:   verdadero\nencontrar 9: 9\nfusionar b:  20\nfusionar c:  30\nclaves:      [a,b]\nm1[a] / m1[b]: 1 / 2")

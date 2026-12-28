@@ -24,4 +24,5 @@ escribir("Vivo en " + CIUDAD + ".")
 variable pais = "Argentina"
 
 escribir("" + nombre + " vive en " + CIUDAD + ", " + pais + ".")
-
+// Contrato de salida esperada (tests/golden/75_interpolacion.out)
+asegurar_salida("Hola, Ana. Tenés 30 años.\nHola, Ana. Tenés 30 años.\nVivo en Buenos Aires.\nAna vive en Buenos Aires, Argentina.")

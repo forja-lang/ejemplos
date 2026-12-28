@@ -60,4 +60,5 @@ prod2.precio = 25
 variable productos = [prod1, prod2]
 
 escribir("Primer producto: " + productos[0].nombre + " - $" + productos[0].precio + "")
-
+// Contrato de salida esperada (tests/golden/77_interpolacion_objetos.out)
+asegurar_salida("Nombre: Carlos\nEdad: 28\nSaludo: Hola, soy Carlos\nDespués de cumplir años tendrá: 29\nPrimer producto: Laptop - \$1200")

@@ -116,4 +116,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/186_gestion_memoria.out)
+asegurar_salida("=== GESTIÓN DE MEMORIA ===\n\n--- STACK (pila) ---\n  Variables en stack: a=10, b=20, c=30\n  (se liberan automáticamente al salir de la función)\n  Resultado de función: 30\n\n--- HEAP (montículo) ---\n  📦 BLOQUE #1: Asignados 16 bytes en HEAP\n  📦 BLOQUE #2: Asignados 32 bytes en HEAP\n  📦 BLOQUE #3: Asignados 48 bytes en HEAP\n\nUsando los bloques:\n\n\n\n--- Stack vs Heap ---\n  STACK:\n    • Rápido, automático, tamaño fijo\n    • Variables locales y parámetros de función\n    • Liberación al salir del ámbito\n\n  HEAP:\n    • Más lento, tamaño dinámico\n    • Objetos creados con 'nuevo'\n    • Gestionado automáticamente (recolección de basura)\n\n--- Buenas prácticas ---\n  • Prefereir stack cuando sea posible (más rápido)\n  • Usar heap para objetos grandes o de larga vida\n  • Liberar recursos explícitamente cuando sea crítico\n  • Evitar referencias circulares que impidan la liberación")

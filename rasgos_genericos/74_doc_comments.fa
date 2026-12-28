@@ -22,4 +22,5 @@ funcion suma(a, b) {
 escribir(factorial(5))
 
 saludar("Mundo")
-
+// Contrato de salida esperada (tests/golden/74_doc_comments.out)
+asegurar_salida("120\nHola, Mundo!")

@@ -72,4 +72,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/86_resultado_multiple.out)
+asegurar_salida("=== Múltiples Resultados ===\nHipotenusa (3,4): 5\nPromedio: 30")

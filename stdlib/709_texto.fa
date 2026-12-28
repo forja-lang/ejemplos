@@ -27,3 +27,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/709_texto.out)
+asegurar_salida("=== TEXTO ===\ncapitalizar:      Hola mundo\na_titulo:         Hola Mundo\nnormalizar:       'hola mundo'\nrepetir_texto:    ababab\ncontar_ocurrencias: 2\ncontar_palabras:  3\npalabras:         [uno,dos,tres]\nrellenar_izq:     007\nrellenar_der:     ab..\ncentrar:          '  ab  '\nquitar_prefijo:   io\nquitar_sufijo:    main\nabreviar:         ab...\nenmascarar:       *******123\nes_numero:        verdadero\nes_solo_digitos:  verdadero\nenvolver:\n[Forja es un lenguaje,educativo moderno con,sintaxis en español.]")

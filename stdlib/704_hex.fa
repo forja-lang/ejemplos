@@ -36,3 +36,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/704_hex.out)
+asegurar_salida("=== HEX ===\ndecimal_a_hex(255) = FF\ndecimal_a_binario(10) = 1010\ndecimal_a_octal(64) = 100\nhex_a_decimal('ff') = 255\nbinario_a_decimal('1010') = 10\noctal_a_decimal('100') = 64\ny_bits('f0','3c') = 30\no_bits('f0','0f') = FF\nxor_bits('ff','0f') = F0\ntexto_a_hex('Forja') = 466F726A61\nhex_a_texto = Forja\nhex_a_decimal('zz') → Error: Caracter inválido 'z' para base 16")

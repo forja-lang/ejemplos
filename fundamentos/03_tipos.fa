@@ -25,4 +25,5 @@ variable ciudad = "Buenos Aires"
 
 // Forja sabe que es Texto
 escribir("Ciudad: " + ciudad)
-
+// Contrato de salida esperada (tests/golden/03_tipos.out)
+asegurar_salida("Edad: 30\nAltura: 1.75\nNombre: Luis\nActivo: verdadero\nCiudad: Buenos Aires")

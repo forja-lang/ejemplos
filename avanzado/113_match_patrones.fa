@@ -57,4 +57,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/113_match_patrones.out)
+asegurar_salida("=== Patrones con datos ===\n\n🦸 Spark (poder: 95) — Héroe de élite\n🦹 Shadow (maldad: 85) — 🔥 Amenaza crítica\n👤 Juan (civil) — Inocente, sin peligro\n🦸 Nova (poder: 45) — Héroe en entrenamiento\n🦹 Rata (maldad: 30) — Amenaza menor\n\nLos patrones pueden extraer datos de las variantes del enum.")

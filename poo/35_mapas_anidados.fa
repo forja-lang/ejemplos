@@ -5,4 +5,5 @@ variable empleado = {"nombre": "Carlos", "edad": 32, "activo": verdadero}
 escribir(empleado["nombre"])
 
 escribir(empleado["edad"])
-
+// Contrato de salida esperada (tests/golden/35_mapas_anidados.out)
+asegurar_salida("Carlos\n32")

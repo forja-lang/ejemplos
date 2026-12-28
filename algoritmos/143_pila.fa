@@ -91,4 +91,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/143_pila.out)
+asegurar_salida("=== Pila (Stack) ===\n\nApilando: 10, 20, 30, 40\n  Pila: [10,20,30,40]  (tope: 40)\nDesapilando: 40\nDesapilando: 30\n  Pila: [10,20]  (tope: 20)\nTope actual: 20\nTamaño: 2\n\nEvaluación postfija (3 4 + 5 *):\n  (3 + 4) * 5 = 35\n\nLa pila sigue el principio LIFO (Last In, First Out).")

@@ -28,4 +28,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/101_generico_identidad.out)
+asegurar_salida("=== Función Identidad Genérica ===\n\nidentidad(42) = 42\nidentidad(\"Hola mundo\") = Hola mundo\nidentidad(verdadero) = verdadero\nidentidad(3.14) = 3.14\nidentidad([1, 2, 3]) = [1,2,3]\n\nLa función identidad funciona para cualquier tipo T")

@@ -21,3 +21,5 @@ para (variable i = 0; i < 3; i = i + 1) {
 
 // escribir(mensaje)  // ← ERROR: mensaje no existe aquí
 // escribir(i)        // ← ERROR: i no existe aquí
+// Contrato de salida esperada (tests/golden/19_ambito.out)
+asegurar_salida("Soy global\nSoy interna\nSoy global\nVuelta 0\nVuelta 1\nVuelta 2")

@@ -24,3 +24,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/716_log.out)
+asegurar_salida("=== LOG ===\n(los logs van a stderr; esta línea es stdout)")

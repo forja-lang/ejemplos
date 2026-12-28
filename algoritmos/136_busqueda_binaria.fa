@@ -42,4 +42,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/136_busqueda_binaria.out)
+asegurar_salida("=== Búsqueda Binaria ===\n\nArray: [2,5,8,12,16,23,38,45,56,72]\n  23 → encontrado en índice 5\n  2 → encontrado en índice 0\n  72 → encontrado en índice 9\n  99 → no encontrado\n\nBúsqueda binaria: O(log n), requiere array ordenado.")

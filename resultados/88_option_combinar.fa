@@ -71,4 +71,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/88_option_combinar.out)
+asegurar_salida("=== Combinar Opciones ===\n\nCombinando opciones:\n  Ambos tienen valor: 10 y 30\n\nCombinando opciones:\n  Solo A tiene valor: 10\n\nCombinando opciones:\n  Ninguno tiene valor")

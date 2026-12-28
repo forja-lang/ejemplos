@@ -156,4 +156,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/174_estrategia.out)
+asegurar_salida("=== PATRÓN STRATEGY ===\n\nAlgoritmos intercambiables mediante rasgos.\n\nArray original: [64,34,25,12,22,11,90,8]\n\n1. Usando Bubble Sort:\n  ⚙️ Estrategia cambiada\n  Ordenando con estrategia actual...\n  Resultado: [8,11,12,22,25,34,64,90]\n\n2. Usando Selection Sort:\n  ⚙️ Estrategia cambiada\n  Ordenando con estrategia actual...\n  Resultado: [8,11,12,22,25,34,64,90]\n\n3. Usando Quick Sort:\n  ⚙️ Estrategia cambiada\n  Ordenando con estrategia actual...\n  Resultado: [8,11,12,22,25,34,64,90]\n\nVentajas del patrón Strategy:\n  • Los algoritmos son intercambiables en tiempo de ejecución\n  • Cada algoritmo está encapsulado en su propia clase\n  • Favorece la composición sobre la herencia\n  • Fácil de extender con nuevas estrategias")

@@ -26,4 +26,5 @@ mientras (i <= n) {
 }
 
 escribir("" + n + "! = " + r)
-
+// Contrato de salida esperada (tests/golden/39_factorial.out)
+asegurar_salida("5! = 120\n7! = 5040")

@@ -21,4 +21,5 @@ para (variable idx = 0; idx < 9; idx = idx + 1) {
         }
     }
 }
-
+// Contrato de salida esperada (tests/golden/38_numeros_primos.out)
+asegurar_salida("Primo: 2\nPrimo: 3\nNo primo: 4\nPrimo: 5\nNo primo: 6\nPrimo: 7\nNo primo: 8\nNo primo: 9\nNo primo: 10")

@@ -11,4 +11,5 @@ escribir("Cantidad de palabras: " + cantidad)
 para (variable i = 0; i < cantidad; i = i + 1) {
     escribir("  Palabra " + (i + 1) + ": " + palabras[i])
 }
-
+// Contrato de salida esperada (tests/golden/48_contar_palabras.out)
+asegurar_salida("Array de palabras: [Hola,mundo,desde,Forja]\nCantidad de palabras: 4\n  Palabra 1: Hola\n  Palabra 2: mundo\n  Palabra 3: desde\n  Palabra 4: Forja")

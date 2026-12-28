@@ -35,3 +35,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/702_toml.out)
+asegurar_salida("=== TOML ===\nnombre  = forja\nversion = 3\nactivo  = verdadero\nGenerado:\nnombre = \"forja\"\nversion = 4\n\nRoundtrip: forja")

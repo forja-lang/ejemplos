@@ -9,4 +9,5 @@ escribir_linea("mcd(12, 8) = " + a)
 variable b = mcd(100, 35)
 
 escribir_linea("mcd(100, 35) = " + b)
-
+// Contrato de salida esperada (tests/golden/test_sobrecarga.out)
+asegurar_salida("mcd(12, 8) = 4\nmcd(100, 35) = 5")

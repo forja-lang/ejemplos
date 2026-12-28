@@ -59,4 +59,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/125_atributos_personalizados.out)
+asegurar_salida("=== Atributos personalizados ===\n\nUsando funciones documentadas con @atributos:\n\nRectángulo: 5 x 3\n  Área: 15\n  Perímetro: 16\n\nEjecutá 'forja test' para correr las pruebas.\n\nLos atributos permiten agregar metadatos y configurar comportamiento.")

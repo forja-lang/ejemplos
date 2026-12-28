@@ -31,3 +31,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/735_atomicos.out)
+asegurar_salida("=== ATÓMICOS ===\ninicial:        0\nsumar(5):       0\nsumar(3):       5\nvalor:          8\nintercambiar(9):8\nvalor:          9\ncas(9, 100):    verdadero\nvalor:          100\ncas(9, 200):    falso\nvalor:          100\nbooleano:       verdadero\ntras almacenar: falso")

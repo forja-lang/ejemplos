@@ -25,4 +25,5 @@ escribir("Texto: " + texto)
 variable largoTexto = 10
 
 escribir("El texto tiene aproximadamente " + largoTexto + " caracteres")
-
+// Contrato de salida esperada (tests/golden/42_contar_vocales.out)
+asegurar_salida("Hola, Forja!\nAcceso concedido\nTexto: Hola Mundo\nEl texto tiene aproximadamente 10 caracteres")

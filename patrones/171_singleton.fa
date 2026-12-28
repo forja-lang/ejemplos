@@ -65,4 +65,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/171_singleton.out)
+asegurar_salida("=== PATRÓN SINGLETON ===\n\nGarantiza una única instancia de una clase.\n\nIntentando obtener configuración (primera vez):\n  🔨 Primera vez: creando instancia única...\n  App: ForjaApp v1.0.0\n  Idioma: es\n\nModificando configuración...\n\nIntentando obtener configuración (segunda vez):\n  ♻️ Instancia ya existente: reutilizando...\n  App: ForjaApp v1.0.0\n  Idioma: en\n\n¿Son la misma instancia?\n  ✅ Sí, config1 y config2 son el mismo objeto.\n\nEl Singleton es útil para:\n  • Configuración global de la aplicación\n  • Pool de conexiones a base de datos\n  • Logger o sistema de logging\n  • Cache compartido")

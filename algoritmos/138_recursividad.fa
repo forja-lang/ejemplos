@@ -63,4 +63,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/138_recursividad.out)
+asegurar_salida("=== Recursividad ===\n\nFactorial:\n  1! = 1\n  2! = 2\n  3! = 6\n  4! = 24\n  5! = 120\n  6! = 720\n  7! = 5040\n  8! = 40320\n  9! = 362880\n  10! = 3628800\n\nFibonacci:\n  fib(0) = 0\n  fib(1) = 1\n  fib(2) = 1\n  fib(3) = 2\n  fib(4) = 3\n  fib(5) = 5\n  fib(6) = 8\n  fib(7) = 13\n  fib(8) = 21\n  fib(9) = 34\n  fib(10) = 55\n\nSuma hasta n:\n  suma(10) = 55\n  suma(100) = 5050\n\nPotencia:\n  2^8 = 256\n  3^4 = 81\n\nLa recursividad resuelve problemas dividiéndolos en subproblemas más pequeños.")

@@ -84,4 +84,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/144_cola.out)
+asegurar_salida("=== Cola (Queue FIFO) ===\n\n  Cola: [10,20,30]  (frente: 10)\nDesencolando: 10\n  Cola: [20,30]  (frente: 20)\n  Cola: [20,30,40,50]  (frente: 20)\nFrente: 20\nTamaño: 4\n\nSimulación de banco:\nLlegan 4 clientes al banco:\n\n  Cola: [Cliente 1,Cliente 2,Cliente 3,Cliente 4]  (frente: Cliente 1)\n\n  Atendiendo: Cliente 1\n  Atendiendo: Cliente 2\n  Atendiendo: Cliente 3\n  Atendiendo: Cliente 4\n\nSe atendieron 4 clientes en orden de llegada.\n\nLa cola sigue el principio FIFO (First In, First Out).")

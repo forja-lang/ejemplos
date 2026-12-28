@@ -38,4 +38,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/111_match_enum.out)
+asegurar_salida("=== Match básico sobre enum ===\n\nDirección: Hacia el norte 🧭\nDirección: Hacia el sur 🧭\nDirección: Hacia el este 🧭\nDirección: Hacia el oeste 🧭\n\nMatch permite ejecutar código diferente según la variante.")

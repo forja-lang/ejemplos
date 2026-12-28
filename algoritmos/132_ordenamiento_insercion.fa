@@ -30,4 +30,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/132_ordenamiento_insercion.out)
+asegurar_salida("=== Insertion Sort ===\n\nOriginal: [29,10,14,37,13,33,48,22]\nOrdenado: [10,13,14,22,29,33,37,48]\n\nInsertion sort construye el array ordenado de a un elemento por vez.")

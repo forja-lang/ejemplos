@@ -15,4 +15,5 @@ compararTextos("Hola", "hola")
 compararTextos("neuquen", "neuquen")
 
 compararTextos("radar", "radar")
-
+// Contrato de salida esperada (tests/golden/41_palindromo.out)
+asegurar_salida("'Hola' es igual a 'Hola'\n'Hola' es diferente de 'hola'\n'neuquen' es igual a 'neuquen'\n'radar' es igual a 'radar'")

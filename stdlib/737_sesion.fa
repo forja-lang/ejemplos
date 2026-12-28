@@ -36,3 +36,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/737_sesion.out)
+asegurar_salida("=== SESIÓN ===\nalmacenes creados: verdadero\nsesión creada:     verdadero\ncantidad:          1\nfirmar/verificar:  verdadero\nfirma inválida:    verdadero\ncsrf correcto:     verdadero\ncsrf incorrecto:   falso\nrenovar:           verdadero\nrotar:             verdadero\ntras invalidar:    1\nexpiradas limpiadas: 2")

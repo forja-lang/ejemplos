@@ -16,4 +16,5 @@ mayorDeTres(5, 9, 3)
 mayorDeTres(100, 50, 75)
 
 mayorDeTres(7, 7, 7)
-
+// Contrato de salida esperada (tests/golden/64_mayor_de_tres.out)
+asegurar_salida("Números: 5, 9, 3\nEl mayor es: 9\nNúmeros: 100, 50, 75\nEl mayor es: 100\nNúmeros: 7, 7, 7\nEl mayor es: 7")

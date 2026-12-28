@@ -27,4 +27,5 @@ contador = 1
 contador = 2
 
 escribir("Contador: " + contador)
-
+// Contrato de salida esperada (tests/golden/29_constantes.out)
+asegurar_salida("Gravedad: 9\nPI: 3\nPaís: Argentina\nÁrea: 75\nContador: 2")

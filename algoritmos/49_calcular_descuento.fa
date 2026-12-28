@@ -17,4 +17,5 @@ calcularDescuento(500, 10)
 escribir("---")
 
 calcularDescuento(2000, 50)
-
+// Contrato de salida esperada (tests/golden/49_calcular_descuento.out)
+asegurar_salida("Precio original: \$1000\nDescuento: 25% (-\$250)\nPrecio final: \$750\n---\nPrecio original: \$500\nDescuento: 10% (-\$50)\nPrecio final: \$450\n---\nPrecio original: \$2000\nDescuento: 50% (-\$1000)\nPrecio final: \$1000")

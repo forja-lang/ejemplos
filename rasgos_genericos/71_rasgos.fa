@@ -26,4 +26,5 @@ funcion main() {
     variable mensaje = p.aterrizar()
     escribir(mensaje)
 }
-
+// Contrato de salida esperada (tests/golden/71_rasgos.out)
+asegurar_salida("")

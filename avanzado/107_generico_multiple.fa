@@ -58,4 +58,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/107_generico_multiple.out)
+asegurar_salida("=== Múltiples Parámetros Genéricos ===\n\n(1, medio, verdadero)\n(nombre, 3.14, 42)\n\nCombinación:\n(1, uno, 1)\n\nLos tipos T, U, V son independientes entre sí")

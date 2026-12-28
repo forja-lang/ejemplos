@@ -38,3 +38,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/720_closures.out)
+asegurar_salida("=== CLOSURES ===\nsumar_base(5)  = 15\ndoblar(21)     = 42\nmapa           = [2,4,6,8,10,12]\nfiltrar pares  = [2,4,6]\nreducir suma   = 21\n(x+1)^2 para 4 = 25\nmayores        = [Ana]\nnombres        = [Ana,Luis]")

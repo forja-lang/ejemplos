@@ -75,4 +75,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/110_generico_resultado.out)
+asegurar_salida("=== MiResultado<T, E> Manual ===\n\n10 / 2:\n  ✅ Éxito\n\n10 / 0:\n  ❌ Error\n\nResultados:\n  Op 01: verdadero\n  Op 11: verdadero\n  Op 21: falso\n  Op 31: verdadero\n\nMiResultado funciona con cualquier combinación de T y E")

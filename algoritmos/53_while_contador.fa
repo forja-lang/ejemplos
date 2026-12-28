@@ -29,4 +29,5 @@ mientras (regresivo > 0) {
 }
 
 escribir("🚀 Despegue!")
-
+// Contrato de salida esperada (tests/golden/53_while_contador.out)
+asegurar_salida("Número: 1\nNúmero: 2\nNúmero: 3\nNúmero: 4\nNúmero: 5\n\nPar: 0\nPar: 2\nPar: 4\nPar: 6\nPar: 8\nPar: 10\n\n5\n4\n3\n2\n1\n🚀 Despegue!")

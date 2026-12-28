@@ -16,4 +16,5 @@ variable x = 5
 x = 10
 
 escribir(x)
-
+// Contrato de salida esperada (tests/golden/13_errores.out)
+asegurar_salida("10")

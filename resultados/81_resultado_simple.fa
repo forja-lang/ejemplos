@@ -31,4 +31,5 @@ funcion incrementar(valor) -> Resultado<Entero, Texto> {
 variable mas_uno = incrementar(5)
 
 escribir("5 + 1 = " + mas_uno + "")
-
+// Contrato de salida esperada (tests/golden/81_resultado_simple.out)
+asegurar_salida("=== Resultado Simple ===\n10 / 2 = <Resultado>\n10 / 0 = <Resultado>\n5 + 1 = <Resultado>")

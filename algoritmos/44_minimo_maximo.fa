@@ -42,4 +42,5 @@ escribir("Array: " + numeros)
 escribir("Mínimo: " + min)
 
 escribir("Máximo: " + max)
-
+// Contrato de salida esperada (tests/golden/44_minimo_maximo.out)
+asegurar_salida("Array: [34,12,89,5,67]\nMínimo: 5\nMáximo: 89")

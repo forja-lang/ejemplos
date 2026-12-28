@@ -11,4 +11,5 @@ escribir(usuario["email"])
 variable config = {"idioma": "es", "volumen": 80}
 
 escribir(config["idioma"])
-
+// Contrato de salida esperada (tests/golden/34_mapas_avanzados.out)
+asegurar_salida("Ana\n25\nana@email.com\nes")

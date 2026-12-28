@@ -133,4 +133,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/167_estadistica.out)
+asegurar_salida("=== ESTADÍSTICA DESCRIPTIVA ===\n\nDatos: [4,8,6,5,3,8,7,5,9,4,6,7,5,8,6]\nCantidad: 15\nMedia: 6\nMediana: 6\nModa: [3,4,5,6,7,8,9]\nVarianza: 3\nDesviación Estándar: 1.7320508075688772\n\nLa desviación estándar mide la dispersión de los datos.\nUn valor bajo significa datos cercanos a la media.")

@@ -23,4 +23,5 @@ escribir(numeros[2])
 para (variable i = 0; i < 3; i = i + 1) {
     escribir(frutas[i])
 }
-
+// Contrato de salida esperada (tests/golden/08_arrays.out)
+asegurar_salida("[manzana,banana,naranja]\nmanzana\nbanana\nnaranja\n10\n20\n30\nmanzana\nbanana\nnaranja")

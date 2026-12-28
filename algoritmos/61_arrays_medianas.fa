@@ -8,4 +8,5 @@ variable elementoMedio = datos[medio]
 escribir("Array: " + datos)
 
 escribir("Elemento en posición " + medio + ": " + elementoMedio)
-
+// Contrato de salida esperada (tests/golden/61_arrays_medianas.out)
+asegurar_salida("Array: [10,20,30,40,50]\nElemento en posición 2: 30")

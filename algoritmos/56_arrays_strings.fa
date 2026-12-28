@@ -12,4 +12,5 @@ escribir("Primer nombre: " + nombres[0])
 escribir("Último nombre: " + nombres[4])
 
 escribir("Array completo: " + nombres)
-
+// Contrato de salida esperada (tests/golden/56_arrays_strings.out)
+asegurar_salida("Lista de nombres:\n  1. Ana\n  2. Pedro\n  3. María\n  4. Juan\n  5. Laura\nPrimer nombre: Ana\nÚltimo nombre: Laura\nArray completo: [Ana,Pedro,María,Juan,Laura]")

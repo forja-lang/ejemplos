@@ -100,4 +100,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/147_grafo_adyacencia.out)
+asegurar_salida("=== Grafo con Matriz de Adyacencia ===\n\n  Matriz de adyacencia:\n\n      A B C D E \n  A  \n  B  \n  C  \n  D  \n  E  \n\nRecorrido DFS desde A:\n  Visitando: A\n\nLa matriz de adyacencia es O(V²) en memoria.")

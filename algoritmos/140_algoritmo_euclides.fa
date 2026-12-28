@@ -86,4 +86,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/140_algoritmo_euclides.out)
+asegurar_salida("=== Algoritmo de Euclides ===\n\nMCD básico (iterativo):\n\n  mcd(48, 18) = 6\n  mcd(56, 42) = 14\n  mcd(101, 10) = 1\n  mcd(99, 36) = 9\n  mcd(17, 13) = 1\n\nMCD recursivo:\n\n  mcd_rec(48, 18) = 6\n  mcd_rec(56, 42) = 14\n  mcd_rec(101, 10) = 1\n  mcd_rec(99, 36) = 9\n  mcd_rec(17, 13) = 1\n\nMCM (mínimo común múltiplo):\n\n  mcm(48, 18) = 144\n  mcm(56, 42) = 168\n  mcm(101, 10) = 1010\n  mcm(99, 36) = 396\n  mcm(17, 13) = 221\n\nMCD extendido (coeficientes de Bezout):\n  MCD = 6\n  Coeficientes: x = -1, y = 3\n  Combinación: 6 = -1*a + 3*b\n\nEl algoritmo de Euclides calcula el MCD eficientemente O(log n).")

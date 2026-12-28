@@ -149,4 +149,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/190_optimizacion.out)
+asegurar_salida("=== TÉCNICAS DE OPTIMIZACIÓN ===\n\n--- 1. Optimización de bucles ---\n  Suma ingenua (1..1000): 500500\n  Suma optimizada (fórmula): 500500\n  La fórmula es O(1) vs O(n) del bucle\n\n--- 2. Optimización de primalidad ---\n  ¿997 es primo?\n  Ingenuo (revisa hasta n-1): verdadero\n  Optimizado (revisa hasta √n): verdadero\n  La optimización reduce de O(n) a O(√n)\n\n--- 3. Pre-cálculo de constantes ---\n  Tabla de senos precalculada para 360°\n  Acceso directo: O(1) vs cálculo: O(n)\n\n--- 4. Variables locales ---\n  Lento (acceso repetido): 275\n  Rápido (variable local): 275\n  Cachear accesos reduce la sobrecarga\n\n--- Resumen de técnicas ---\n  ✅ Bucles: extraer invariantes, usar fórmulas cerradas\n  ✅ Condiciones: evaluar lo más específico primero\n  ✅ Memoria: cachear accesos repetidos en variables locales\n  ✅ Algoritmos: elegir la estructura de datos adecuada\n  ✅ Precisión: no optimizar prematuramente - medir primero")

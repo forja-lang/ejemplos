@@ -14,4 +14,5 @@ variable cuenta = nuevo CuentaBancaria()
 escribir(cuenta.titular)
 
 escribir(cuenta.saldo)
-
+// Contrato de salida esperada (tests/golden/60_clase_banco.out)
+asegurar_salida("Sin nombre\n0")

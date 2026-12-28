@@ -39,3 +39,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/708_plantillas.out)
+asegurar_salida("=== PLANTILLAS ===\n<h1>Hola Ana</h1>\n<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>\n<div><b>negrita</b></div>\nCuenta bloqueada\n<ul><li>1</li><li>2</li><li>3</li></ul>\n<ul><li>comprar</li><li>estudiar</li><li>descansar</li></ul>")

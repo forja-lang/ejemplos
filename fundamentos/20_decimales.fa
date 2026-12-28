@@ -27,4 +27,5 @@ variable entero = 10
 variable decimal = 3
 
 escribir("Suma: " + (entero + decimal))
-
+// Contrato de salida esperada (tests/golden/20_decimales.out)
+asegurar_salida("Precio: \$19\nIVA: 21%\nTotal: \$22\nÁrea del círculo: 12\nSuma: 13")

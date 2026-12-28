@@ -120,4 +120,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/148_grafo_lista.out)
+asegurar_salida("=== Grafo con Lista de Adyacencia ===\n\n  Listas de adyacencia:\n\n  A: C(3) → B(5) → ∅\n  B: D(2) → ∅\n  C: D(7) → ∅\n  D: ∅\n\n¿Tiene ciclos? falso\n\nLa lista de adyacencia es O(V+E) en memoria, ideal para grafos dispersos.")

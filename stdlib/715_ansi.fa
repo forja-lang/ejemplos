@@ -21,3 +21,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (tests/golden/715_ansi.out)
+asegurar_salida("=== ANSI ===\n[31mtexto rojo[0m\n[32mtexto verde[0m\n[33mtexto amarillo[0m\n[34mtexto azul[0m\n[35mtexto magenta[0m\n[36mtexto cyan[0m\n[1mnegrita[0m\n[38;2;255;128;0mcolor true-color (naranja)[0m\n[48;2;0;128;255mfondo azul[0m\n]0;Título de terminalx07\nmover_cursor(1, 1) = verdadero\nlimpiar_linea()    = verdadero")

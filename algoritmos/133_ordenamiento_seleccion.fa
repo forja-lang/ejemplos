@@ -34,4 +34,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/133_ordenamiento_seleccion.out)
+asegurar_salida("=== Selection Sort ===\n\nOriginal: [64,25,12,22,11,90,33]\nOrdenado: [11,12,22,25,33,64,90]\n\nSelection sort encuentra el mínimo y lo coloca en su posición.")

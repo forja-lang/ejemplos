@@ -40,4 +40,5 @@ implementa Navegante para Avion {
         retornar "Lat: -34.60, Lon: -58.38"
     }
 }
-
+// Contrato de salida esperada (tests/golden/92_rasgo_multiple.out)
+asegurar_salida("")

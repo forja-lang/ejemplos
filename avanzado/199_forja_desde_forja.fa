@@ -205,4 +205,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/199_forja_desde_forja.out)
+asegurar_salida("=== FORJA DESDE FORJA (Mini-Compilador) ===\n\nUn mini-compilador escrito en Forja que procesa MiniForja.\n\nCódigo fuente:\n----------------------------------------\n// Mini programa de ejemplo\nescribir(Hola desde MiniForja!)\nvariable x = 42\nvariable y = 10\nescribir(Fin del programa)\n----------------------------------------\n\n--- Fase: Lexer ---\n  Tokens generados:\n\n--- Fase: Ejecutor ---\n  Ejecutando programa MiniForja...\n\n\nUn compilador real tiene más fases:\n  1. Lexer (tokenización)\n  2. Parser (análisis sintáctico → AST)\n  3. Análisis semántico (tipos, alcance)\n  4. Generación de código (bytecode, máquina)\n  5. Optimización\n\n¡Forja puede compilar su propio código!")

@@ -62,4 +62,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/114_match_ignorar.out)
+asegurar_salida("=== Patrón _ para ignorar ===\n\nEl guión bajo _ ignora partes que no necesitamos.\n\nPagos:\n  Pago procesado ✅\n  Pago rechazado ❌\n  Pago en espera ⏳\n\nEventos:\n  Click detectado\n  Tecla presionada\n  Ventana redimensionada\n  Campo enfocado\n\nEl _ evita declarar variables que no se usan.")

@@ -20,3 +20,5 @@ sumarDigitos(4567)
 sumarDigitos(999)
 
 // 9 + 9 + 9 = 27
+// Contrato de salida esperada (tests/golden/43_suma_digitos.out)
+asegurar_salida("Suma de dígitos de 123 = 6\nSuma de dígitos de 4567 = 22\nSuma de dígitos de 999 = 27")

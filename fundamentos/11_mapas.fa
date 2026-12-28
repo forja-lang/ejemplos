@@ -9,4 +9,5 @@ escribir(persona["nombre"])
 escribir(persona["edad"])
 
 escribir(persona["ciudad"])
-
+// Contrato de salida esperada (tests/golden/11_mapas.out)
+asegurar_salida("Ana\n25\nLima")

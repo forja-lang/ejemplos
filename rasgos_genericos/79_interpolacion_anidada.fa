@@ -41,4 +41,5 @@ funcion maximo(x, y) {
 
 // Construcción condicional directamente en el string:
 escribir("El mayor entre " + a + " y " + b + " es " + maximo(a, b) + "")
-
+// Contrato de salida esperada (tests/golden/79_interpolacion_anidada.out)
+asegurar_salida("Ana dice: \"Hola mundo\"\nAna es menor de edad\nOperaciones: suma=8, resta=2, mul=15\nPuntaje: 85 - Aprobado\nEl mayor entre 5 y 3 es 5")

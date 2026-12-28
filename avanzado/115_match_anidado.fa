@@ -94,4 +94,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/115_match_anidado.out)
+asegurar_salida("=== Match anidado ===\n\n  🎨 Círculo radio=5 en color RGB(255, 0, 0)\n  🎨 Rectángulo 10x20 en color HSL(120, 50%, 50%)\n  🎨 Triángulo base=6 altura=8 en color #FF8800\n  📁 Grupo: Fondo\n\nÁrea total: 299 unidades cuadradas\n\nEl match anidado permite descomponer estructuras complejas.")

@@ -37,4 +37,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/183_opcion_propagacion.out)
+asegurar_salida("=== Propagación de Opcion con ? ===\nreducir(8) = Alguno(2)\nreducir(6) = Ninguno")

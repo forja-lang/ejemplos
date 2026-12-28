@@ -20,3 +20,5 @@ escribir("Ahora tengo " + edad + " años")
 
 // Las constantes NO pueden cambiar (probalo!):
 // pais = "Chile"  // ← ERROR
+// Contrato de salida esperada (tests/golden/02_variables.out)
+asegurar_salida("Hola, soy Ana\nTengo 25 años\nVivo en Argentina\nAhora tengo 26 años")

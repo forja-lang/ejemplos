@@ -67,4 +67,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/87_resultado_validacion.out)
+asegurar_salida("=== Validación de Datos ===\n\nValidando usuario: Ana\n  ✅ Edad válida: 25\n  ✅ Email válido: ana@email.com\n\nValidando usuario: Juan\n  ❌ Edad: La edad no puede ser negativa\n  ❌ Email: El email debe contener @\n\nValidando usuario: Pedro\n  ❌ Edad: La edad parece irreal (> 150)\n  ✅ Email válido: pedro@")

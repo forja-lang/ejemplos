@@ -18,4 +18,5 @@ escribir(libro.titulo)
 escribir(libro.autor)
 
 escribir(libro.disponible)
-
+// Contrato de salida esperada (tests/golden/32_clase_libro.out)
+asegurar_salida("Sin título\nSin autor\nverdadero")

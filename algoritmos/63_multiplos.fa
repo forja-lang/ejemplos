@@ -14,4 +14,5 @@ encontrarMultiplos(3, 30)
 escribir("")
 
 encontrarMultiplos(7, 70)
-
+// Contrato de salida esperada (tests/golden/63_multiplos.out)
+asegurar_salida("Múltiplos de 3 hasta 30:\n  3\n  6\n  9\n  12\n  15\n  18\n  21\n  24\n  27\n  30\n\nMúltiplos de 7 hasta 70:\n  7\n  14\n  21\n  28\n  35\n  42\n  49\n  56\n  63\n  70")

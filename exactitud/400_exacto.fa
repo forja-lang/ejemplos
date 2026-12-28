@@ -137,4 +137,5 @@ variable pow_result3: Exacto = exacto_potencia(3, 10)
 escribir("exacto_potencia(3.0, 10.0) = 59049:")
 
 escribir(pow_result3)
-
+// Contrato de salida esperada (tests/golden/400_exacto.out)
+asegurar_salida("Precio:\n19.99\nTotal (3 unidades):\n59.97\nIVA (21%):\n12.5937\nPi exacto:\n3.14159265358979323846\n1.0 - 0.9 =\n0.1\n10 / 3 =\n3.33333333333333333333\nAbsoluto de -42.5:\n42.5\nExacto: 0.1 + 0.2 =\n0.3\n1.0 - 0.9999999999 =\n0.0000000001\nexacto_desde_texto('123.456'):\n123.456\nexacto_desde_texto('42'):\n42.0\nexacto_desde_texto('-3.14'):\n-3.14\nredondear_exacto(123.4567, 2):\n123.45\nredondear_exacto(123.4567, 0):\n123.0\nexacto_potencia(2.0, 3.0):\n8.0\nexacto_potencia(5.0, 0.0):\n1.0\nexacto_potencia(3.0, 10.0) = 59049:\n59049.0")

@@ -21,3 +21,5 @@ mcd(54, 24)
 mcd(100, 35)
 
 // = 5
+// Contrato de salida esperada (tests/golden/59_mcd.out)
+asegurar_salida("MCD(12, 8) = 4\nMCD(54, 24) = 6\nMCD(100, 35) = 5")

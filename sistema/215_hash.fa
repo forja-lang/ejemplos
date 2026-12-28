@@ -109,4 +109,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/215_hash.out)
+asegurar_salida("=== MÓDULO HASH SHA-256 ===\n\n═══ SHA-256 BÁSICO ═══\n\n\n═══ CONSISTENCIA ═══\n\n═══ DIFERENTES INPUTS → DIFERENTES HASHES ═══\n\n═══ MANEJO DE ERRORES ═══\n\n═══ VERIFICACIÓN DE HASH CONOCIDO ═══\n\n=== ¡Todas las pruebas completadas! ===")

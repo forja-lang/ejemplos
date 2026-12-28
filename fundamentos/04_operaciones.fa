@@ -23,3 +23,5 @@ escribir("¿10 > 3?: " + (a > b))
 escribir("¿10 == 3?: " + (a == b))
 
 // falso
+// Contrato de salida esperada (tests/golden/04_operaciones.out)
+asegurar_salida("Suma: 13\nResta: 7\nMultiplicación: 30\nDivisión: 3\n¿10 > 3?: verdadero\n¿10 == 3?: falso")

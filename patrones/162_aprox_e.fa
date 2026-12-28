@@ -79,4 +79,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/162_aprox_e.out)
+asegurar_salida("=== APROXIMACIÓN DEL NÚMERO e ===\n\nValor real de e ≈ 2.718281828459045\n\n--- Método 1: Serie de Taylor (Σ 1/n!) ---\n\n  1 términos: e ≈ 2\n    error: 0.7182818284590451\n  3 términos: e ≈ 2.6666666666666665\n    error: 0.05161516179237857\n  5 términos: e ≈ 2.7166666666666663\n    error: 0.0016151617923787498\n  10 términos: e ≈ 2.7182818011463845\n    error: 0.000000027312660577649694\n  15 términos: e ≈ 2.718281828458995\n    error: 0.000000000000050182080713057076\n  20 términos: e ≈ 2.7182818284590455\n    error: 0.0000000000000004440892098500626\n\n--- Método 2: Límite (1 + 1/n)^n ---\n\n  n=10: e ≈ 2.5937424601000023\n    error: 0.12453936835904278\n  n=100: e ≈ 2.7048138294215294\n    error: 0.013467999037515721\n  n=1000: e ≈ 2.7169239322355985\n    error: 0.0013578962234466196\n  n=10000: e ≈ 2.7181459268248984\n    error: 0.00013590163414667344\n  n=100000: e ≈ 2.718268237192295\n    error: 0.000013591266750268005\n\nLa serie de Taylor converge mucho más rápido que el límite.\nCon solo 20 términos obtenemos alta precisión.")

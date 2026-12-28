@@ -37,4 +37,5 @@ si (!puertaAbierta) {
 variable dato = nulo
 
 escribir("Valor nulo: " + dato)
-
+// Contrato de salida esperada (tests/golden/28_booleanos.out)
+asegurar_salida("¿10 > 5?: verdadero\n¿10 == 5?: falso\nPuede manejar\nLa puerta está cerrada\nValor nulo: nulo")

@@ -40,4 +40,5 @@ variable item = "manzanas"
 escribir("Tengo " + cantidad + " " + item + "")
 
 escribir("Tengo " + cantidad + " " + item.a_mayusculas() + "")
-
+// Contrato de salida esperada (tests/golden/80_interpolacion_formateo.out)
+asegurar_salida("Texto original: forja lenguaje\nEn mayúsculas: FORJA LENGUAJE\nEn minúsculas: forja lenguaje\nLongitud: 14\nReemplazo: Hola Forja\nNombre formateado: ANA\nANA vive en BUENOS AIRES\nTengo 7 manzanas\nTengo 7 MANZANAS")

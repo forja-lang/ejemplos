@@ -40,4 +40,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/139_torres_hanoi.out)
+asegurar_salida("=== Torres de Hanoi ===\n\nResolviendo Torres de Hanoi con 3 discos:\n\nMovimientos:\n  Mover disco 1 de A a C\n  Mover disco 2 de A a B\n  Mover disco 1 de C a B\n  Mover disco 3 de A a C\n  Mover disco 1 de B a A\n  Mover disco 2 de B a C\n  Mover disco 1 de A a C\n\nTotal de movimientos para 3 discos: 7\n\nCon 4 discos serían 15 movimientos.\nCon 5 discos serían 31 movimientos.\n\nLas Torres de Hanoi es un problema clásico de recursividad.")

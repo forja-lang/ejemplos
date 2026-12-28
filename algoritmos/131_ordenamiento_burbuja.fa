@@ -32,4 +32,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/131_ordenamiento_burbuja.out)
+asegurar_salida("=== Bubble Sort ===\n\nOriginal: [64,34,25,12,22,11,90]\nOrdenado: [11,12,22,25,34,64,90]\n\nBubble sort compara pares adyacentes y los intercambia si están desordenados.")

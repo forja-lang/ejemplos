@@ -82,4 +82,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/183_mutabilidad.out)
+asegurar_salida("=== MUT vs CONST vs VARIABLE ===\n\n--- Constantes (tiempo de compilación) ---\n  VELOCIDAD_LUZ = 299792458 m/s\n  Gravedad (G) = 9 m/s²\n  PI = 3\n\n--- Variables (mutables por defecto) ---\n  contador = 0\n  contador = 1\n  contador = 2\n  contador = 100\n\n--- Objetos mutables ---\n  📌 Posición: (10, 20)\n  📍 Punto movido a (15, 17)\n  📌 Posición: (15, 17)\n  📍 Punto movido a (13, 25)\n  📌 Posición: (13, 25)\n  Reiniciado a origen: (0, 0)\n\n--- Práctica recomendada ---\n  • Usa CONSTANTE para valores fijos universales (PI, gravedad)\n  • Usa VARIABLE para valores que cambian (contadores, acumuladores)\n  • Las propiedades de clase son mutables por defecto\n  • La inmutabilidad evita efectos secundarios no deseados\n  • Prefiere crear nuevos objetos en lugar de mutar existentes\n\n  ForjaApp v1.0.0\n  (las constantes llevan el valor en el nombre)")

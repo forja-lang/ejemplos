@@ -54,4 +54,5 @@ escribir("  &x      → préstamo inmutable (sólo leer)")
 escribir("  &mut x  → préstamo mutable (modificar), exclusivo")
 
 escribir("  un préstamo activo impide modificar la variable original")
-
+// Contrato de salida esperada (tests/golden/36_referencias.out)
+asegurar_salida("Original: 42\n  por referencia: 42\n  por referencia: 42\n\nPréstamo guardado en una variable:\n  referencia = 7\n\nPréstamo mutable:\n  dentro: 11\n\nResumen:\n  &x      → préstamo inmutable (sólo leer)\n  &mut x  → préstamo mutable (modificar), exclusivo\n  un préstamo activo impide modificar la variable original")

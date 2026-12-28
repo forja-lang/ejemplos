@@ -31,4 +31,5 @@ escribir(calcular(10, 5, "/"))
 
 // 2
 escribir("Fin!")
-
+// Contrato de salida esperada (tests/golden/15_calculadora.out)
+asegurar_salida("Calculadora simple\n15\n5\n50\n2\nFin!")

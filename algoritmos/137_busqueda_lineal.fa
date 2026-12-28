@@ -48,4 +48,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/137_busqueda_lineal.out)
+asegurar_salida("=== Búsqueda Lineal ===\n\nArray: [45,12,78,23,56,12,89,34,12,67]\n  12 → primera vez en índice 1, aparece 3 vez/veces\n  89 → primera vez en índice 6, aparece 1 vez/veces\n  99 → no encontrado\n\nBúsqueda lineal: O(n), funciona con arrays desordenados.")

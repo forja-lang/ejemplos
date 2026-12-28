@@ -25,4 +25,5 @@ calcularIMC(70, 175)
 escribir("")
 
 calcularIMC(90, 180)
-
+// Contrato de salida esperada (tests/golden/51_calculadora_imc.out)
+asegurar_salida("Peso: 70 kg, Altura: 175 cm\nIMC: 70\nCategoría: Obesidad\n\nPeso: 90 kg, Altura: 180 cm\nIMC: 90\nCategoría: Obesidad")

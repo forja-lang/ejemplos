@@ -120,4 +120,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/175_decorador.out)
+asegurar_salida("=== PATRÓN DECORATOR ===\n\nAñade responsabilidades dinámicamente.\n\n1. Notificación básica (solo email):\n  📧 Enviando email: 'Hola mundo'\n\n2. Email + SMS:\n  📧 Enviando email: 'Promoción especial'\n  📱 Enviando SMS: 'Promoción especial'\n\n3. Email + SMS + Slack:\n  📧 Enviando email: 'Reunión a las 15:00'\n  📱 Enviando SMS: 'Reunión a las 15:00'\n  💬 Enviando Slack: 'Reunión a las 15:00'\n\n4. Email + SMS + Slack + Push (máximo nivel):\n  📧 Enviando email: '⚠️ ALERTA: Sistema crítico'\n  📱 Enviando SMS: '⚠️ ALERTA: Sistema crítico'\n  💬 Enviando Slack: '⚠️ ALERTA: Sistema crítico'\n  🔔 Enviando notificación Push: '⚠️ ALERTA: Sistema crítico'\n\nVentajas del Decorator:\n  • Las funcionalidades se añaden en tiempo de ejecución\n  • Evita una explosión de subclases para cada combinación\n  • Sigue el principio de responsabilidad única\n  • Los decoradores son intercambiables y reutilizables")

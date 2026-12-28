@@ -61,4 +61,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/123_derive_multiple.out)
+asegurar_salida("=== @derive(Mostrar, Igual) múltiple ===\n\np1 = Persona { nombre: Carlos, edad: 28, ciudad: Buenos Aires }\np2 = Persona { nombre: Carlos, edad: 28, ciudad: Buenos Aires }\np3 = Persona { nombre: María, edad: 32, ciudad: Córdoba }\np1 == p2? verdadero\np1 == p3? falso\n\nColores:\n  <Color> == <Color>: verdadero\n  <Color> == <Color>: falso\n\nMúltiples derives: un atributo, múltiples comportamientos.")

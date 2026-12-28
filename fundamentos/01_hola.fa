@@ -6,4 +6,5 @@ escribir("¡Hola, mundo!")
 escribir("Bienvenido a Forja!")
 
 escribir(42)
-
+// Contrato de salida esperada (tests/golden/01_hola.out)
+asegurar_salida("¡Hola, mundo!\nBienvenido a Forja!\n42")

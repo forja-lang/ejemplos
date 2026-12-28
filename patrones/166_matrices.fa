@@ -173,4 +173,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/166_matrices.out)
+asegurar_salida("=== OPERACIONES CON MATRICES ===\n\nMatriz A (2×3):\n  | 1 2 3 |\n  | 4 5 6 |\nMatriz B (2×3):\n  | 7 8 9 |\n  | 10 11 12 |\n\nA + B:\n  | 8 10 12 |\n  | 14 16 18 |\n\nA - B:\n  | -6 -6 -6 |\n  | -6 -6 -6 |\n\nMatriz C (3×2):\n  | 1 2 |\n  | 3 4 |\n  | 5 6 |\n\nA × C (2×3 × 3×2 = 2×2):\n  | 22 28 |\n  | 49 64 |\n\nTranspuesta de A (2×3 → 3×2):\n  | 1 4 |\n  | 2 5 |\n  | 3 6 |\n\nMatriz D (2×2):\n  | 2 3 |\n  | 1 4 |\n  det(D) = 5\n\nMatriz E (3×3):\n  | 1 2 3 |\n  | 4 5 6 |\n  | 7 8 10 |\n  det(E) = -3")

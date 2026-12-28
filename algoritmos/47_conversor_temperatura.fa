@@ -17,4 +17,5 @@ celsius = 30
 fahr = (celsius * 9 / 5) + 32
 
 escribir("" + celsius + "°C = " + fahr + "°F")
-
+// Contrato de salida esperada (tests/golden/47_conversor_temperatura.out)
+asegurar_salida("0°C = 32°F\n100°C = 212°F\n30°C = 86°F")

@@ -14,4 +14,5 @@ para (variable i = 0; i < terminos; i = i + 1) {
     a = b
     b = temp
 }
-
+// Contrato de salida esperada (tests/golden/40_fibonacci.out)
+asegurar_salida("Fibonacci (10 términos):\n0\n1\n1\n2\n3\n5\n8\n13\n21\n34")

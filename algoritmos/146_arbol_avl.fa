@@ -135,4 +135,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/146_arbol_avl.out)
+asegurar_salida("=== Árbol AVL Auto-balanceado ===\n\nInsertando: [10,20,30,40,50,25]\n\nEstructura AVL (con alturas):\n        50 (h=1)\n    40 (h=2)\n30 (h=3)\n        25 (h=1)\n    20 (h=2)\n        10 (h=1)\n\nA diferencia del BST simple, AVL se mantiene balanceado.\nAltura máxima: O(log n) garantizado.")

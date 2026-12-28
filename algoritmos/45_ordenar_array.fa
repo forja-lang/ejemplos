@@ -27,4 +27,5 @@ si (numeros[4] > mayor) {
 }
 
 escribir("El mayor es: " + mayor)
-
+// Contrato de salida esperada (tests/golden/45_ordenar_array.out)
+asegurar_salida("Array original: [64,34,25,12,22]\nPrimer elemento: 64\nÚltimo elemento: 22\nEl mayor es: 64")

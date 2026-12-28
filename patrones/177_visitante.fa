@@ -147,4 +147,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (tests/golden/177_visitante.out)
+asegurar_salida("=== PATRÓN VISITOR ===\nOperaciones separadas de la estructura de datos.\n\n--- Visitante 1: Descripción ---\n  ⭕ Círculo (radio=5)\n  📐 Rectángulo (4×6)\n  🔺 Triángulo (base=3, altura=8)\n  ⭕ Círculo (radio=10)\n  📐 Rectángulo (7×3)\n\n--- Visitante 2: Área ---\n  Área 01: 75\n  Área 11: 24\n  Área 21: 12\n  Área 31: 300\n  Área 41: 21\n  Área total: 432\n\n--- Visitante 3: Perímetro ---\n  Perímetro 01: 30\n  Perímetro 11: 20\n  Perímetro 21: 19\n  Perímetro 31: 60\n  Perímetro 41: 20\n  Perímetro total: 149\n\n--- Visitante 4: Escalar (×2) ---\n  ⭕ Círculo (radio=5) → ⭕ Círculo (radio=10)\n  📐 Rectángulo (4×6) → 📐 Rectángulo (8×12)\n  🔺 Triángulo (base=3, altura=8) → 🔺 Triángulo (base=6, altura=16)\n  ⭕ Círculo (radio=10) → ⭕ Círculo (radio=20)\n  📐 Rectángulo (7×3) → 📐 Rectángulo (14×6)\n\n--- Visitante 5: JSON ---\n  {\"tipo\": \"circulo\", \"radio\": \${r}}\n  {\"tipo\": \"rectangulo\", \"base\": \${b}, \"altura\": \${h}}\n  {\"tipo\": \"triangulo\", \"base\": \${b}, \"altura\": \${h}}\n  {\"tipo\": \"circulo\", \"radio\": \${r}}\n  {\"tipo\": \"rectangulo\", \"base\": \${b}, \"altura\": \${h}}\n\nCon `match` podemos añadir nuevas operaciones (visitantes)\nsin modificar las variantes originales del tipo.")

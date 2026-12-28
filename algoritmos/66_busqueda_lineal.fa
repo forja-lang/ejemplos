@@ -25,4 +25,5 @@ resultado = 42
 si (resultado == 42) {
     escribir("El número 42 se encontró")
 }
-
+// Contrato de salida esperada (tests/golden/66_busqueda_lineal.out)
+asegurar_salida("10\n25\n8\n42\n17\nnums[0] NO es 42\nEl número 42 se encontró")
