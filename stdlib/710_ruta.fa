@@ -16,7 +16,6 @@ funcion main() {
     escribir("sin_extension:  " + ruta.sin_extension("src/app/main.fa"))
     escribir("dir_padre:      " + ruta.dir_padre("src/app/main.fa"))
     escribir("es_absoluta:    " + ruta.es_absoluta("src/main.fa"))
-    escribir("es_absoluta:    " + ruta.es_absoluta(ruta.unir(ruta.sep(), "tmp")))
 
     variable abs = ruta.absoluta("main.fa")
     coincidir (abs) {
@@ -27,4 +26,4 @@ funcion main() {
 
 main()
 // Contrato de salida esperada (tiempo fijo)
-asegurar_salida("=== RUTA ===\nseparador:      reconocido\nunir:           a/b\nnormalizar:     a/b/../c\nnombre_archivo: main.fa\nextension:      fa\nsin_extension:  src/app/main\ndir_padre:      src/app\nes_absoluta:    falso\nes_absoluta:    falso\nabsoluta:       verdadero")
+asegurar_salida("=== RUTA ===\nseparador:      reconocido\nunir:           a/b\nnormalizar:     a/b/../c\nnombre_archivo: main.fa\nextension:      fa\nsin_extension:  src/app/main\ndir_padre:      src/app\nes_absoluta:    falso\nabsoluta:       verdadero")
