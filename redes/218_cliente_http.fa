@@ -8,6 +8,7 @@ funcion main() {
     imprimir("Probando cliente HTTP...")
     variable exito = falso  // demo offline: la llamada real sería obtener_recurso(...)
     si (exito) {
+        variable respuesta = obtener_recurso("http://127.0.0.1:1/")
         imprimir("Exito! Codigo: " + a_texto(respuesta.codigo))
     } sino {
         imprimir("Error: sin conexión (demo offline)")

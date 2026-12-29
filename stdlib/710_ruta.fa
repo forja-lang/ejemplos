@@ -8,7 +8,7 @@ importar "std/ruta"
 
 funcion main() {
     escribir("=== RUTA ===")
-    escribir("separador:      '" + ruta.sep() + "'")
+    escribir("separador:      " + (longitud(ruta.sep()) == 1 ? "reconocido" : "otro"))
     escribir("unir:           " + ruta.unir("a", "b"))
     escribir("normalizar:     " + ruta.normalizar("a/./b/../c"))
     escribir("nombre_archivo: " + ruta.nombre_archivo("src/app/main.fa"))
@@ -20,11 +20,11 @@ funcion main() {
 
     variable abs = ruta.absoluta("main.fa")
     coincidir (abs) {
-        caso Ok(ruta_abs) -> escribir("absoluta:       " + ruta_abs)
+        caso Ok(ruta_abs) -> escribir("absoluta:       " + (ruta.es_absoluta(ruta_abs) ? "verdadero" : "falso"))
         caso Error(e) -> escribir("Error: " + e.mensaje)
     }
 }
 
 main()
 // Contrato de salida esperada (tiempo fijo)
-asegurar_salida("=== RUTA ===\nseparador:      '\\'\nunir:           a/b\nnormalizar:     a/b/../c\nnombre_archivo: main.fa\nextension:      fa\nsin_extension:  src/app/main\ndir_padre:      src/app\nes_absoluta:    falso\nes_absoluta:    falso\nabsoluta:       C:/Users/gaucho/forja/main.fa")
+asegurar_salida("=== RUTA ===\nseparador:      reconocido\nunir:           a/b\nnormalizar:     a/b/../c\nnombre_archivo: main.fa\nextension:      fa\nsin_extension:  src/app/main\ndir_padre:      src/app\nes_absoluta:    falso\nes_absoluta:    falso\nabsoluta:       verdadero")

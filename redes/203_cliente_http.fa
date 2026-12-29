@@ -17,6 +17,7 @@ funcion main() {
     # conexión llegan con codigo = 0 y exito = falso.
     variable exito = falso  // demo offline: la llamada real sería obtener_recurso(url)
     si (exito) {
+        variable r = obtener_recurso(url)
         escribir("  código:  " + r.codigo)
         escribir("  estado:  " + r.status)
         escribir("  cuerpo:  " + longitud(r.cuerpo) + " caracteres")
