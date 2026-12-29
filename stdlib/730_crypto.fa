@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// std/crypto — hashing de contraseñas y cifrado autenticado
 /// Conceptos: PBKDF2, hash de contraseña, ChaCha20-Poly1305, comparación segura
 /// Nivel: avanzado
@@ -45,3 +47,5 @@ funcion main() {
 }
 
 main()
+// Contrato de salida esperada (estable)
+asegurar_salida("=== CRYPTO ===\nPBKDF2 (hex): 0b90cad787625e0355138ded6a3dbc55065408813f248d6c6a0c240d783c8874\nhash_password OK: verdadero\nverificar correcta: verdadero\nverificar incorrecta: falso\nigualdad_tiempo_constante: verdadero\ndistintas: falso\nAEAD cifrado (hex): 543b9ed7f6dbf903aa2eb3d009b29cd06ed9e4c83d900beaaabe04e6f18e96\nAEAD descifrado: mensaje secreto")

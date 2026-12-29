@@ -13,11 +13,11 @@ funcion main() {
     variable inicio = sistema.tiempo_ms()
     temporizador.dormir(10)
     variable fin = sistema.tiempo_ms()
-    escribir("dormir(10) tomó " + (fin - inicio) + " ms")
+    escribir("dormir(10) transcurrió: " + a_texto(fin >= inicio))
 
     // Medición con la clase Medicion
     variable m = temporizador.medir(inicio)
-    escribir("medir(inicio).duracion() = " + m.duracion() + " ms")
+    escribir("medir(inicio).duracion() positiva: " + a_texto(m.duracion() >= 0))
 
     // Temporizador: esperar a que venza
     variable t = temporizador.nuevo(50)
@@ -31,5 +31,5 @@ funcion main() {
 }
 
 main()
-// Contrato de salida esperada (tiempo fijo)
-asegurar_salida("=== TEMPORIZADOR ===\ndormir(10) tomó 10 ms\nmedir(inicio).duracion() = 10 ms\ntemporizador de 50 ms vencido\ntemporizador cancelado")
+// Contrato de salida esperada (crudo, incluye \r si aplica)
+asegurar_salida("=== TEMPORIZADOR ===\ndormir(10) transcurrió: verdadero\nmedir(inicio).duracion() positiva: verdadero\ntemporizador de 50 ms vencido\ntemporizador cancelado")

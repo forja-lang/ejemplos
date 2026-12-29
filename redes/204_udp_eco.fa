@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Eco UDP
 /// Conceptos: UDP, datagramas, std/sockets (udp_*)
 /// Nivel: avanzado
@@ -9,7 +11,7 @@ funcion main() {
     escribir("=== ECO UDP ===\n")
     escribir("UDP no tiene conexión: cada datagrama lleva su destino.")
     escribir("")
-    variable puerto = 9090
+    variable puerto = 0
     escribir("  udp_escuchar(" + puerto + ") ...")
     variable servidor = sockets.udp_escuchar(puerto)
     coincidir (servidor) {
@@ -37,4 +39,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (demo offline estable)
+asegurar_salida("=== ECO UDP ===\n\nUDP no tiene conexión: cada datagrama lleva su destino.\n\n  udp_escuchar(0) ...\n  ✔ socket UDP abierto en el puerto 0\n  El eco haría:\n    datos = udp_recibir(socket, 1024)\n    udp_enviar(socket, datos, origen, puerto_origen)\n  ✔ socket cerrado\n\nDiferencias con TCP:\n  TCP: conectar → enviar/recibir → cerrar (flujo ordenado)\n  UDP: udp_enviar / udp_recibir (sin conexión, sin orden)\n\nAPI UDP de std/sockets:\n  udp_escuchar(puerto)\n  udp_enviar(socket, datos, direccion, puerto)\n  udp_recibir(socket, tamano)")

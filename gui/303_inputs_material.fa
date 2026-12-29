@@ -47,8 +47,11 @@ funcion main() {
         ui.alerta("País: " + a_texto(pais) + " · Volumen: " + a_texto(volumen) + " · Notificaciones: " + a_texto(notificaciones), 4)
         ui.fin_cuadro()
     }
-    escribir("cuadros: " + a_texto(ui.frames()) + " · latencia promedio: " + a_texto(redondear_a(ui.latencia_promedio_ms(), 2)) + " ms")
+    escribir("cuadros: " + a_texto(ui.frames()))
     ui.cerrar()
 }
 
 main()
+
+// Contrato de salida esperada (UI headless con FORJA_UI_HEADLESS=1 FORJA_UI_FRAMES=1)
+asegurar_salida("cuadros: 1")

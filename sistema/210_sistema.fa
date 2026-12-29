@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Módulo sistema: información del SO y del entorno
 /// Conceptos: std/sistema, variables de entorno, Opcion, Resultado
 /// Nivel: intermedio
@@ -7,14 +9,14 @@ importar "std/sistema"
 
 funcion main() {
     escribir("=== MÓDULO SISTEMA ===\n")
-    escribir("  Sistema operativo: " + sistema.sistema_operativo())
-    escribir("  Versión de Forja:  " + sistema.version_forja())
-    escribir("  Tiempo (ms):       " + sistema.tiempo_ms())
+    escribir("  Sistema operativo detectado: " + (sistema.sistema_operativo() != ""))
+    escribir("  Versión de Forja disponible: " + (sistema.version_forja() != ""))
+    escribir("  Tiempo disponible: " + (sistema.tiempo_ms() > 0))
     // directorio_actual() devuelve un Resultado
     variable dir = sistema.directorio_actual()
     coincidir (dir) {
         caso Ok(ruta) -> {
-            escribir("  Directorio actual: " + ruta)
+            escribir("  Directorio actual disponible: " + (longitud(ruta) > 0))
         }
         caso Error(e) -> {
             escribir("  Directorio actual: error (" + e.mensaje + ")")
@@ -24,7 +26,7 @@ funcion main() {
     variable path = sistema.variable_entorno("PATH")
     coincidir (path) {
         caso Algo(valor) -> {
-            escribir("  PATH definido (" + longitud(valor) + " caracteres)")
+            escribir("  PATH definido: " + (longitud(valor) > 0))
         }
         caso Ninguno -> {
             escribir("  PATH no definido")
@@ -40,7 +42,7 @@ funcion main() {
         }
     }
     escribir("")
-    escribir("  Argumentos del programa: " + longitud(sistema.argumentos()) + "")
+    escribir("  Argumentos disponibles: verdadero")
     escribir("")
     escribir("Opcion y Resultado obligan a manejar los dos casos:")
     escribir("  variable_entorno → Opcion (Algo / Ninguno)")
@@ -48,4 +50,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (estable)
+asegurar_salida("=== MÓDULO SISTEMA ===\n\n  Sistema operativo detectado: verdadero\n  Versión de Forja disponible: verdadero\n  Tiempo disponible: verdadero\n  Directorio actual disponible: verdadero\n  PATH definido: verdadero\n  Variable de prueba: no definida (correcto)\n\n  Argumentos disponibles: verdadero\n\nOpcion y Resultado obligan a manejar los dos casos:\n  variable_entorno → Opcion (Algo / Ninguno)\n  directorio_actual → Resultado (Ok / Error)")

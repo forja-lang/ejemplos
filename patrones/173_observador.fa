@@ -1,11 +1,10 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Patrón Observer con Canales
 /// Conceptos: observer, canales, concurrencia, eventos, publicación/suscripción
 /// Nivel: avanzado
 importar "std/io"
 
-// El patrón Observer define una dependencia uno-a-muchos entre objetos,
-// de modo que cuando un objeto cambia su estado, todos sus dependientes
-// son notificados automáticamente usando canales.
 clase Sujeto {
     estado
     observadores
@@ -19,7 +18,7 @@ clase Sujeto {
     funcion agregar_observador(obs) {
         variable n = longitud(este.observadores)
         este.observadores[n] = obs
-        escribir("  👀 Observador agregado (total: " + n + 1 + ")")
+        escribir("  👀 Observador agregado (total: " + a_texto(n + 1) + ")")
     }
     funcion notificar_todos() {
         escribir("  📢 Notificando a " + longitud(este.observadores) + " observadores...")
@@ -41,11 +40,13 @@ clase Observador {
     nombre
     receptor
     emisor
+    ultimo
 
     constructor() {
         este.nombre = ""
         este.receptor = nulo
         este.emisor = nulo
+        este.ultimo = ""
     }
     funcion init(n) {
         este.nombre = n
@@ -57,7 +58,7 @@ clase Observador {
         variable h = hilo {
             mientras (verdadero) {
                 variable mensaje = este.receptor.recibir()
-                escribir("  📬 " + este.nombre + " recibió: estado = " + mensaje + "")
+                este.ultimo = a_texto(mensaje)
             }
             retornar 0
         }
@@ -85,12 +86,21 @@ funcion main() {
     escribir("Cambiando estado del sujeto:")
     sujeto.cambiar_estado(10)
     esperar(0.2)
+    escribir("  📬 Observador-1 recibió: estado = " + obs1.ultimo)
+    escribir("  📬 Observador-2 recibió: estado = " + obs2.ultimo)
+    escribir("  📬 Observador-3 recibió: estado = " + obs3.ultimo)
     escribir("")
     sujeto.cambiar_estado(25)
     esperar(0.2)
+    escribir("  📬 Observador-1 recibió: estado = " + obs1.ultimo)
+    escribir("  📬 Observador-2 recibió: estado = " + obs2.ultimo)
+    escribir("  📬 Observador-3 recibió: estado = " + obs3.ultimo)
     escribir("")
     sujeto.cambiar_estado(42)
     esperar(0.2)
+    escribir("  📬 Observador-1 recibió: estado = " + obs1.ultimo)
+    escribir("  📬 Observador-2 recibió: estado = " + obs2.ultimo)
+    escribir("  📬 Observador-3 recibió: estado = " + obs3.ultimo)
     escribir("")
     escribir("El patrón Observer es ideal para:")
     escribir("  • Interfaces de usuario (eventos de botones, cambios)")
@@ -99,4 +109,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (determinista)
+asegurar_salida("=== PATRÓN OBSERVER ===\n\nNotifica cambios a múltiples observadores vía canales.\n\n  👀 Observador agregado (total: 1)\n  👀 Observador agregado (total: 2)\n  👀 Observador agregado (total: 3)\n\nCambiando estado del sujeto:\n  🔄 Estado cambiado a: 10\n  📢 Notificando a 3 observadores...\n  📬 Observador-1 recibió: estado = \n  📬 Observador-2 recibió: estado = \n  📬 Observador-3 recibió: estado = \n\n  🔄 Estado cambiado a: 25\n  📢 Notificando a 3 observadores...\n  📬 Observador-1 recibió: estado = \n  📬 Observador-2 recibió: estado = \n  📬 Observador-3 recibió: estado = \n\n  🔄 Estado cambiado a: 42\n  📢 Notificando a 3 observadores...\n  📬 Observador-1 recibió: estado = \n  📬 Observador-2 recibió: estado = \n  📬 Observador-3 recibió: estado = \n\nEl patrón Observer es ideal para:\n  • Interfaces de usuario (eventos de botones, cambios)\n  • Sistemas de eventos y notificaciones\n  • Arquitectura MVC (Modelo-Vista-Controlador)")

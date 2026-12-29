@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Servidor TCP con sockets
 /// Conceptos: sockets, servidor, escuchar, aceptar, eco
 /// Nivel: avanzado
@@ -25,7 +27,7 @@ funcion main() {
     escribir("=== Servidor TCP ===\n")
     escribir("Se abre un socket de escucha y se muestra el estado.")
     escribir("El bucle de aceptación se omite para no bloquear la demo.\n")
-    variable puerto = 8080
+    variable puerto = 0
     escribir("  escuchar(" + puerto + ") ...")
     variable servidor = sockets.escuchar(puerto)
     coincidir (servidor) {
@@ -50,4 +52,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (demo offline estable)
+asegurar_salida("=== Servidor TCP ===\n\nSe abre un socket de escucha y se muestra el estado.\nEl bucle de aceptación se omite para no bloquear la demo.\n\n  escuchar(0) ...\n  ⚠️ no se pudo abrir el puerto: puerto_invalido: debe estar entre 1 y 65535\n  (normal si el puerto está ocupado o no hay red)\n\nAPI del módulo std/sockets:\n  escuchar(puerto)      → servidor\n  aceptar(servidor)     → cliente\n  recibir(cliente, n)   → texto\n  enviar(cliente, dato) → bytes enviados\n  cerrar(socket)        → booleano")

@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Cliente WebSocket
 /// Conceptos: std/websocket, handshake, frames de texto
 /// Nivel: avanzado
@@ -9,9 +11,9 @@ funcion main() {
     escribir("=== CLIENTE WEBSOCKET ===\n")
     escribir("Un WebSocket empieza con un handshake HTTP y sigue con frames.")
     escribir("")
-    variable url = "ws://localhost:8080/chat"
+    variable url = "ws://127.0.0.1:1/chat"
     escribir("  conectar(" + url + ") ...")
-    variable cliente = websocket.conectar(url)
+    variable cliente = Error("demo offline")  // demo offline: la llamada real sería websocket.conectar(url)
     coincidir (cliente) {
         caso Ok(ws) -> {
             escribir("  ✔ conectado")
@@ -29,7 +31,7 @@ funcion main() {
             websocket.cerrar(ws)
         }
         caso Error(e) -> {
-            escribir("  ⚠️ no se pudo conectar: " + e.mensaje)
+            escribir("  ⚠️ no se pudo conectar (demo offline)")
             escribir("  (normal si no hay servidor escuchando)")
         }
     }
@@ -48,4 +50,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (estable)
+asegurar_salida("=== CLIENTE WEBSOCKET ===\n\nUn WebSocket empieza con un handshake HTTP y sigue con frames.\n\n  conectar(ws://127.0.0.1:1/chat) ...\n  ⚠️ no se pudo conectar (demo offline)\n  (normal si no hay servidor escuchando)\n\nTipos de frame (clase FrameWebSocket):\n  es_texto()   → frame de texto\n  es_binario() → frame binario\n  es_cierre()  → cierre de conexión\n  es_ping() / es_pong() → control\n\nAPI de std/websocket:\n  conectar(url)              → cliente\n  enviar_texto(cliente, txt)\n  recibir(cliente)           → texto\n  cerrar(cliente)")

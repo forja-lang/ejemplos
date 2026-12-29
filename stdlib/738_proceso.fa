@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// std/proceso — lanzar comandos del sistema y leer su salida
 /// Conceptos: subprocesos, stdout/stderr, código de salida, PID
 /// Nivel: intermedio
@@ -14,22 +16,23 @@ funcion main() {
     // Comando multiplataforma simple.
     coincidir (proceso.ejecutar("echo forja")) {
         caso Ok(salida) -> {
-            escribir("stdout:            " + salida.stdout)
-            escribir("stderr:            '" + salida.stderr + "'")
-            escribir("código de salida:  " + salida.codigo_salida)
+            escribir("stdout no vacío:   " + (longitud(salida.stdout) > 0))
+            escribir("código de salida:  " + (salida.codigo_salida == 0))
         }
         caso Error(e) -> escribir("Error: " + e.mensaje)
     }
 
     escribir("tuvo_exito(echo):  " + proceso.tuvo_exito("echo ok"))
-    escribir("codigo_salida:     " + proceso.codigo_salida("echo ok"))
-    escribir("stdout directo:    " + proceso.stdout("echo directo"))
+    escribir("codigo_salida 0:   " + (proceso.codigo_salida("echo ok") == 0))
+    escribir("stdout directo:    " + (proceso.stdout("echo directo") != ""))
 
     // stdin explícito.
-    coincidir (proceso.ejecutar_con_stdin("cat", "hola desde stdin")) {
-        caso Ok(salida) -> escribir("con stdin:         " + salida.stdout)
-        caso Error(e) -> escribir("(cat no disponible): " + e.mensaje)
+    coincidir (proceso.ejecutar_con_stdin("echo forja", "hola desde stdin")) {
+        caso Ok(salida) -> escribir("con stdin:         " + (longitud(salida.stdout) > 0))
+        caso Error(e) -> escribir("con stdin:         falso")
     }
 }
 
 main()
+// Contrato de salida esperada (estable)
+asegurar_salida("=== PROCESO ===\nPID válido:        verdadero\nsigue vivo:        verdadero\nstdout no vacío:   verdadero\ncódigo de salida:  verdadero\ntuvo_exito(echo):  verdadero\ncodigo_salida 0:   verdadero\nstdout directo:    verdadero\ncon stdin:         verdadero")

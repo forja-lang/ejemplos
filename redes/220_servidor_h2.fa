@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Servidor HTTP/2 (h2c)
 /// Conceptos: std/servidor_h2, rutas, frames, prioridad de streams
 /// Nivel: experto
@@ -37,4 +39,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (demo offline estable)
+asegurar_salida("=== SERVIDOR HTTP/2 (h2c) ===\n\nHTTP/2 multiplexa varios streams sobre una sola conexión TCP.\n\n  Servidor configurado en el puerto 8081\n  Rutas: GET / · GET /estado · POST /datos\n\n  iniciar(servidor) queda fuera de la demo: bloquea\n  esperando conexiones.\n\nFrames de HTTP/2:\n  SETTINGS · HEADERS · DATA · WINDOW_UPDATE · RST_STREAM · GOAWAY\n  cada frame lleva flags (END_STREAM, END_HEADERS, ACK, …)\n\nMultiplexación:\n  varios streams (id impar) comparten una conexión;\n  el receptor reensambla cada stream por separado.")

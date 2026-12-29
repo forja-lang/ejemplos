@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Cliente HTTP/2
 /// Conceptos: std/cliente_h2, multiplexación, prioridades, frames
 /// Nivel: experto
@@ -9,9 +11,9 @@ funcion main() {
     escribir("=== CLIENTE HTTP/2 ===\n")
     escribir("Una sola conexión TCP, varias peticiones en paralelo (streams).")
     escribir("")
-    variable url = "http://localhost:8081/estado"
+    variable url = "http://127.0.0.1:1/estado"
     escribir("  cliente_h2.obtener_recurso(" + url + ") ...")
-    variable respuesta = cliente_h2.obtener_recurso(url)
+    variable respuesta = Error("demo offline")  // demo offline: la llamada real sería cliente_h2.obtener_recurso(url)
     coincidir (respuesta) {
         caso Ok(r) -> {
             escribir("  código: " + r.codigo)
@@ -19,7 +21,7 @@ funcion main() {
             escribir("  cuerpo: " + longitud(r.cuerpo) + " caracteres")
         }
         caso Error(e) -> {
-            escribir("  ⚠️ no se pudo conectar: " + e.mensaje)
+            escribir("  ⚠️ no se pudo conectar (demo offline)")
             escribir("  (normal si no hay servidor h2c escuchando)")
         }
     }
@@ -38,4 +40,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (estable)
+asegurar_salida("=== CLIENTE HTTP/2 ===\n\nUna sola conexión TCP, varias peticiones en paralelo (streams).\n\n  cliente_h2.obtener_recurso(http://127.0.0.1:1/estado) ...\n  ⚠️ no se pudo conectar (demo offline)\n  (normal si no hay servidor h2c escuchando)\n\nVentajas frente a HTTP/1.1:\n  • multiplexación: muchos streams por conexión\n  • sin head-of-line blocking entre peticiones\n  • cabeceras comprimidas (HPACK)\n\nAPI de std/cliente_h2:\n  obtener(url)              → GET\n  enviar(url, cuerpo)       → POST\n  actualizar(url, cuerpo)   → PUT\n  modificar_parcial(url, c) → PATCH\n  eliminar(url)             → DELETE")

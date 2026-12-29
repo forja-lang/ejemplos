@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Servidor web HTTP
 /// Conceptos: std/servidor_web, rutas, middlewares, respuestas
 /// Nivel: avanzado
@@ -39,4 +41,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (demo offline estable)
+asegurar_salida("=== SERVIDOR WEB ===\n\n  Servidor configurado en el puerto 8080\n  Rutas registradas:\n    GET  /         → html\n    GET  /estado   → texto\n    POST /saludo   → texto\n\n  iniciar(servidor) queda fuera de la demo: bloquea\n  esperando peticiones, y aquí no hay nadie escuchando.\n\n  En un programa real:\n    servidor_web.iniciar(servidor)   // bucle de aceptación\n    servidor_web.detener(servidor)   // apagado ordenado")

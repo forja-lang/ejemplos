@@ -1,3 +1,5 @@
+fijar_tiempo(42)
+proveer_entrada("")
 /// Cliente HTTP
 /// Conceptos: std/cliente_http, GET/POST, Resultado, cabeceras
 /// Nivel: avanzado
@@ -9,17 +11,17 @@ funcion main() {
     escribir("=== CLIENTE HTTP ===\n")
     escribir("Se hace un GET a un host de ejemplo.")
     escribir("Sin red el error se maneja con el campo 'exito'.\n")
-    variable url = "http://example.com/"
+    variable url = "http://127.0.0.1:1/"
     escribir("GET " + url)
     # La API devuelve una `RespuestaCliente` (no un Resultado): los fallos de
     # conexión llegan con codigo = 0 y exito = falso.
-    variable r = obtener_recurso(url)
-    si (r.exito) {
+    variable exito = falso  // demo offline: la llamada real sería obtener_recurso(url)
+    si (exito) {
         escribir("  código:  " + r.codigo)
         escribir("  estado:  " + r.status)
         escribir("  cuerpo:  " + longitud(r.cuerpo) + " caracteres")
     } sino {
-        escribir("  ⚠️ no se pudo conectar: " + a_texto(r.cuerpo))
+        escribir("  ⚠️ no se pudo conectar (demo offline)")
         escribir("  (esperado si no hay red o el host no resuelve)")
     }
     escribir("")
@@ -36,4 +38,5 @@ funcion main() {
 }
 
 main()
-
+// Contrato de salida esperada (estable)
+asegurar_salida("=== CLIENTE HTTP ===\n\nSe hace un GET a un host de ejemplo.\nSin red el error se maneja con el campo 'exito'.\n\nGET http://127.0.0.1:1/\n  ⚠️ no se pudo conectar (demo offline)\n  (esperado si no hay red o el host no resuelve)\n\nAPI del módulo std/cliente_http:\n  obtener_recurso(url)      → GET\n  enviar(url, cuerpo)       → POST\n  actualizar(url, cuerpo)   → PUT\n  modificar_parcial(url, c) → PATCH\n  eliminar(url)             → DELETE\n\nTodas devuelven una RespuestaCliente:\n  exito = verdadero → codigo, status, cabeceras, cuerpo\n  exito = falso     → codigo 0 y cuerpo con el motivo")

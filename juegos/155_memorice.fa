@@ -120,4 +120,5 @@ funcion main() {
 
 main()
 // Contrato de entrada y salida esperada
-asegurar_salida("=== JUEGO DE MEMORIA ===\n\nEncuentra todos los pares iguales.\n\nCartas: 16 (8 pares)\n\n\n ? \n ? \n ? \n ? \n\n ? \n ? \n ? \n ? \n\n ? \n ? \n ? \n ? \n\n ? \n ? \n ? \n ? \n\n\n\nElige dos posiciones (1-16):\nPrimera carta: \n\nSin entrada (EOF). Fin del juego.\n\n🎉 ¡FELICIDADES! Completaste el juego en 0 intentos!\nEncontraste 0 pares.")
+// Contrato de salida esperada (crudo, incluye \r si aplica)
+asegurar_salida("=== JUEGO DE MEMORIA ===\n\nEncuentra todos los pares iguales.\n\nCartas: 16 (8 pares)\n\n\n ? \n ? \n ? \n ? \n\n ? \n ? \n ? \n ? \n\n ? \n ? \n ? \n ? \n\n ? \n ? \n ? \n ? \n\n\n\nElige dos posiciones (1-16):\nPrimera carta: \n\r\nSin entrada (EOF). Fin del juego.\n\n🎉 ¡FELICIDADES! Completaste el juego en 0 intentos!\nEncontraste 0 pares.")

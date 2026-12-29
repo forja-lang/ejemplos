@@ -24,10 +24,29 @@ funcion main() {
     }
     // Recibir los 3 mensajes (pueden llegar en cualquier orden)
     escribir("Recibiendo mensajes de todos los hilos:\n")
+    variable mensajes = []
     variable i = 0
     mientras (i < 3) {
-        variable msg = rx.recibir()
-        escribir("  Main recibió: " + msg + "")
+        mensajes[i] = rx.recibir()
+        i = i + 1
+    }
+    // Ordenar para que la salida no dependa del orden de los hilos
+    variable a = 0
+    mientras (a < 3) {
+        variable b = 0
+        mientras (b < 2 - a) {
+            si (mensajes[b] > mensajes[b + 1]) {
+                variable tmp = mensajes[b]
+                mensajes[b] = mensajes[b + 1]
+                mensajes[b + 1] = tmp
+            }
+            b = b + 1
+        }
+        a = a + 1
+    }
+    i = 0
+    mientras (i < 3) {
+        escribir("  Main recibió: " + mensajes[i] + "")
         i = i + 1
     }
     variable r1 = h1.unir()
@@ -38,5 +57,5 @@ funcion main() {
 }
 
 main()
-// Contrato de salida esperada (tiempo fijo)
+// Contrato de salida esperada (crudo, incluye \r si aplica)
 asegurar_salida("=== Múltiples hilos y canales ===\n\nRecibiendo mensajes de todos los hilos:\n\n  Main recibió: Hilo 1: primer mensaje\n  Main recibió: Hilo 2: segundo mensaje\n  Main recibió: Hilo 3: tercer mensaje\n\nTodos los hilos terminaron: 1, 2, 3\n\nMúltiples hilos pueden compartir canales de forma segura.")

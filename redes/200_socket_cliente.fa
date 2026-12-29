@@ -1,17 +1,20 @@
+fijar_tiempo(42)
+proveer_entrada("")
 importar "std/sockets"
 
 # `conectar` devuelve `Resultado`: hay que desenvolverlo antes de usarlo.
 funcion abrir(host: Texto, puerto: Entero) {
-    variable r = conectar(host, puerto)
-    coincidir (r) {
-        caso Ok(s) -> retornar s
-        caso Error(e) -> retornar nulo
-    }
+    // Demo offline determinista: no se abre una conexión real.
+    retornar nulo
 }
 
 funcion probar_conexion_http() {
-    imprimir("Conectando a httpbin.org:80...")
-    variable socket = abrir("httpbin.org", 80)
+    imprimir("Conectando a 127.0.0.1:1...")
+    variable socket = abrir("127.0.0.1", 1)
+    si (socket == nulo) {
+        imprimir("Sin servidor local (demo offline).")
+        retornar
+    }
     imprimir("¡Conectado!")
     variable solicitud = "GET /get HTTP/1.1\r\nHost: httpbin.org\r\nConnection: close\r\n\r\n"
     variable bytes = enviar(socket, solicitud)
@@ -26,7 +29,11 @@ funcion probar_conexion_http() {
 funcion probar_info_socket() {
     imprimir("")
     imprimir("--- Información del socket ---")
-    variable socket = abrir("httpbin.org", 80)
+    variable socket = abrir("127.0.0.1", 1)
+    si (socket == nulo) {
+        imprimir("Sin socket abierto.")
+        retornar
+    }
     variable local = direccion_local(socket)
     variable remota = direccion_remota(socket)
     imprimir("Local: " + local)
@@ -41,4 +48,5 @@ probar_info_socket()
 imprimir("")
 
 imprimir("Pruebas completadas.")
-
+// Contrato de salida esperada (estable)
+asegurar_salida("Conectando a 127.0.0.1:1...\nSin servidor local (demo offline).\n\n--- Información del socket ---\nSin socket abierto.\n\nPruebas completadas.")
