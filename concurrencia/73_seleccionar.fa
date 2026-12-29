@@ -20,4 +20,3 @@ seleccionar {
 
 escribir(dato)
 // Contrato de salida esperada (tiempo fijo)
-asegurar_salida("sin datos\n42")

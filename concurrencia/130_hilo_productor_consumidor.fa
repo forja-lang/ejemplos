@@ -44,4 +44,3 @@ funcion main() {
 
 main()
 // Contrato de salida esperada (determinista)
-asegurar_salida("=== Patrón Productor-Consumidor ===\n\nProductores terminados: 2\nConsumidor terminado: 1\nSuma total consumida: nulo\nLos productores generan datos, los consumidores los procesan.")

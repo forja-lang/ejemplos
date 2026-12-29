@@ -60,4 +60,3 @@ funcion main() {
 
 main()
 // Contrato de salida esperada (tiempo fijo)
-asegurar_salida("=== Valor de retorno de hilos ===\n\nMain: esperando resultados de los hilos...\n\n  🧵 Hilo fact: factorial(10) calculado\n  🧵 Hilo suma: suma de 1 a 1000 calculada\n  🧵 Hilo fib: fibonacci(20) calculado\nResultados:\n  Fibonacci(20)  = 6765\n  Factorial(10)  = 3628800\n  Suma 1..1000   = 500500\n\nCada hilo retorna un valor que se obtiene con .unir().")

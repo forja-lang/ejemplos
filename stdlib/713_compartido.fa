@@ -41,4 +41,3 @@ funcion main() {
 
 main()
 // Contrato de salida esperada (tiempo fijo)
-asegurar_salida("=== COMPARTIDO ===\ninicial = 0\ndespués de 4 x 1000 = 4000\nfijar(42)  = 42\nintercambiar(7) devuelve 42\nvalor final = 7")

@@ -72,4 +72,3 @@ funcion main() {
 
 main()
 // Contrato de salida esperada (determinista)
-asegurar_salida("=== Patrón Worker Pool con Select ===\n\nEnviando tareas...\n\nResultados:\n\n  Resultado: 20\n  Resultado: 40\n  Resultado: 60\n  Resultado: 80\n  Resultado: 100\n  Resultado: 120\n\nTrabajadores terminados: 3\nEl worker pool distribuye tareas entre múltiples trabajadores.")

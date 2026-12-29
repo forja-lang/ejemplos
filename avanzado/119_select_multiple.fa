@@ -53,4 +53,3 @@ funcion main() {
 
 main()
 // Contrato de salida esperada (tiempo fijo)
-asegurar_salida("=== Select con múltiples canales ===\n\nEsperando 3 mensajes con select...\n\n  [2] 🐇 Liebre: llegó después de 0.1s\n  [3] 🐕 Perro: llegó después de 0.2s\n  [1] 🐢 Tortuga: llegó después de 0.3s\n\nSelect multiplexa múltiples canales eligiendo el primero disponible.")

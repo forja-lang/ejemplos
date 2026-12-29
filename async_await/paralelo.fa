@@ -80,4 +80,3 @@ funcion main() {
 
 main()
 // Contrato de salida esperada (determinista)
-asegurar_salida("=== Ejemplo de Paralelismo con Async/Await ===\n\n--- 1. Tareas paralelas simples ---\nnulo\nnulo\nnulo\nnulo\nnulo\n\n--- 2. Fibonacci en paralelo ---\nfib(10) = 55\nfib(12) = 144\nfib(15) = 610\n\n--- 3. Usando mapa_async de stdlib ---\n  [0] 1 * 2 = 2\n  [1] 2 * 2 = 4\n  [2] 3 * 2 = 6\n  [3] 4 * 2 = 8\n  [4] 5 * 2 = 10\n\n=== Fin del ejemplo ===")

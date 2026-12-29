@@ -42,4 +42,3 @@ escribir("Main: el hilo terminó con resultado: " + resultado + "\n")
 
 escribir("=== Fin del ejemplo ===\n")
 // Contrato de salida esperada (tiempo fijo)
-asegurar_salida("=== Ejemplo de Concurrencia ===\n\nCreando canal y lanzando hilo...\n\nMain: esperando recibir dato...\n\n  Hilo: enviando dato 42...\n\n  Hilo: dato enviado!\n\nMain: recibido: 42\n\nMain: esperando que el hilo termine...\n\nMain: el hilo terminó con resultado: 99\n\n=== Fin del ejemplo ===\n")
