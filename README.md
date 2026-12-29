@@ -24,6 +24,7 @@ Los ejemplos están agrupados por tema:
 - `contratos/` — `requiere`/`asegura`/`siempre`.
 - `async_await/` — ejemplos de `async`/`await`.
 - `otros/` — casos sueltos.
+- `tareas/` — app completa **Tareas · Material 3 Compose** sobre el nuevo `std/ui` y `std/sqlite`: `forja ejecutar ejemplos/tareas/main.fa` (login/registro, tareas, filtros, scroll, perfil y pruebas en `prueba_db.fa`).
 
 El índice completo, generado desde el árbol, está en [`INDICE.md`](INDICE.md).
 
